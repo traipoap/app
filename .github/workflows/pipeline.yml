@@ -85,6 +85,12 @@ jobs:
     name: SonarQube — code quality & security
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    # Dependabot and fork PRs run with a read-only token and no repo secrets,
+    # so SONAR_TOKEN is empty there. Skip the job instead of failing the check.
+    if: >-
+      (github.event_name != 'pull_request' ||
+       (github.event.pull_request.user.login != 'dependabot[bot]' &&
+        github.event.pull_request.head.repo.full_name == github.repository))
     permissions:
       contents: read
       pull-requests: write # inline findings on PRs
@@ -111,11 +117,17 @@ jobs:
 
   build-backend:
     name: Backend — build, Trivy scan, push
-    # Skipped if the security gate (gitleaks/sonarqube) failed.
+    # Build after the security gate. SonarQube is skipped on Dependabot/fork PRs
+    # (no secrets), so use !cancelled() + explicit result checks instead of the
+    # implicit success() that would skip this job when SonarQube is skipped.
     needs: [changes, gitleaks, sonarqube]
     if: >-
-      needs.changes.outputs.backend == 'true' ||
-      (github.event_name == 'workflow_dispatch' && inputs.force_build == 'true')
+      !cancelled() &&
+      needs.changes.result == 'success' &&
+      needs.gitleaks.result == 'success' &&
+      (needs.sonarqube.result == 'success' || needs.sonarqube.result == 'skipped') &&
+      (needs.changes.outputs.backend == 'true' ||
+       (github.event_name == 'workflow_dispatch' && inputs.force_build == 'true'))
     uses: ./.github/workflows/build-and-push.yml
     with:
       service: backend
@@ -129,11 +141,15 @@ jobs:
 
   build-frontend:
     name: Frontend — build, Trivy scan, push
-    # Skipped if the security gate (gitleaks/sonarqube) failed.
+    # Same gate logic as build-backend: run when SonarQube is skipped.
     needs: [changes, gitleaks, sonarqube]
     if: >-
-      needs.changes.outputs.frontend == 'true' ||
-      (github.event_name == 'workflow_dispatch' && inputs.force_build == 'true')
+      !cancelled() &&
+      needs.changes.result == 'success' &&
+      needs.gitleaks.result == 'success' &&
+      (needs.sonarqube.result == 'success' || needs.sonarqube.result == 'skipped') &&
+      (needs.changes.outputs.frontend == 'true' ||
+       (github.event_name == 'workflow_dispatch' && inputs.force_build == 'true'))
     uses: ./.github/workflows/build-and-push.yml
     with:
       service: frontend
