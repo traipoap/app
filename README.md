@@ -207,6 +207,8 @@ flowchart LR
 | Secret | `AWS_S3_REGION` | S3 upload |
 
 > GHCR uses the workflow's built-in `GITHUB_TOKEN` (`packages: write`) — no long-lived PAT. All secrets live in GitHub **Settings → Secrets and variables → Actions**; nothing is hardcoded in the workflow files. The SonarQube project key is not a secret, so it lives in [`sonar-project.properties`](sonar-project.properties).
+>
+> Dependabot and fork PRs cannot read repository secrets, so the SonarQube job is skipped there; gitleaks and the per-service build + Trivy scan still run (without pushing).
 
 ## Deployment
 
