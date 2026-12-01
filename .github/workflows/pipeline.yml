@@ -3,10 +3,10 @@
 # (build → Trivy gate → push GHCR, ECR [backend + frontend] / S3 [frontend]).
 #
 # Config (Settings → Secrets and variables → Actions):
-#   Variable : SONAR_HOST_URL
-#   Secret   : SONAR_TOKEN
-#   Secret   : TOKEN_REGISTRY  (GHCR fine-grained PAT)
+#   Variable : SONAR_HOST_URL, AWS_ECR, AWS_S3_BUCKET
+#   Secret   : SONAR_TOKEN, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_S3_REGION
 #   Project key: committed sonar-project.properties (not a secret)
+#   GHCR uses the built-in GITHUB_TOKEN (packages: write) — no PAT required.
 
 name: Pipeline (Security → Build → Trivy → Push)
 
@@ -33,10 +33,16 @@ on:
 # No top-level permissions on purpose: a caller-level block would cap the
 # reusable build workflow (it needs packages/security-events: write).
 
+# One run per ref; cancel superseded PR runs, but let main deploys finish.
+concurrency:
+  group: pipeline-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   changes:
     name: Detect changed service
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     outputs:
       backend: ${{ steps.filter.outputs.backend }}
       frontend: ${{ steps.filter.outputs.frontend }}
@@ -59,6 +65,7 @@ jobs:
   gitleaks:
     name: Gitleaks — secret scan
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     permissions:
       contents: read
       security-events: write # SARIF upload
@@ -77,6 +84,7 @@ jobs:
   sonarqube:
     name: SonarQube — code quality & security
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       pull-requests: write # inline findings on PRs
@@ -112,7 +120,12 @@ jobs:
     with:
       service: backend
       dockerfile: ./docker/backend/Dockerfile
-    secrets: inherit
+      # PRs build + scan only; pushing images is for push/dispatch runs.
+      push: ${{ github.event_name != 'pull_request' }}
+    secrets:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_S3_REGION: ${{ secrets.AWS_S3_REGION }}
 
   build-frontend:
     name: Frontend — build, Trivy scan, push
@@ -125,9 +138,14 @@ jobs:
     with:
       service: frontend
       dockerfile: ./docker/frontend/Dockerfile
+      # PRs build + scan only; pushing images is for push/dispatch runs.
+      push: ${{ github.event_name != 'pull_request' }}
       # Runtime (nginx) image serves /usr/share/nginx/html; /app/dist is builder-only.
       dist_path: /usr/share/nginx/html
       # Also produce the Lambda variant (read-only-fs configs, writes → /tmp)
       # as frontend-lambda on GHCR + ECR.
       build_lambda_image: true
-    secrets: inherit
+    secrets:
+      AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+      AWS_S3_REGION: ${{ secrets.AWS_S3_REGION }}
