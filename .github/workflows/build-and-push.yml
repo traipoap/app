@@ -17,7 +17,7 @@ on:
         required: false
         type: boolean
         default: false
-        description: Also build the same Dockerfile with --build-arg LAMBDA=true (read-only-fs configs, Lambda can only write to /tmp) and push it as <service>-lambda to GHCR + ECR
+        description: Also build the same Dockerfile with --build-arg LAMBDA=true (read-only-fs configs, Lambda can only write to /tmp) and push it as <service> to GHCR + ECR
       push:
         required: false
         type: boolean
@@ -102,20 +102,11 @@ jobs:
           aws ecr get-login-password --region ap-southeast-1 \
             | docker login --username AWS --password-stdin ${{ vars.AWS_ECR }}
 
-      - name: Tag image to AWS ECR
-        if: success() && inputs.push
-        run: docker tag ghcr.io/traipoap/${{ inputs.service }}:0.0.${{ github.run_number }} ${{ vars.AWS_ECR }}/${{ inputs.service }}:0.0.${{ github.run_number }}
-
-      - name: Push image to AWS ECR
-        if: success() && inputs.push
-        run: docker push ${{ vars.AWS_ECR }}/${{ inputs.service }}:0.0.${{ github.run_number }}
-
       # ---- Lambda variant (only if requested) — same Dockerfile, LAMBDA=true ----
-      # Use a separate -lambda tag: building it with the main tag would overwrite
       # the image already pushed above (local daemon + GHCR/ECR).
       - name: Build Lambda image (LAMBDA=true)
         if: inputs.build_lambda_image && success()
-        run: docker build -t ghcr.io/traipoap/${{ inputs.service }}-lambda:0.0.${{ github.run_number }} --provenance=false --sbom=false --platform linux/amd64 --build-arg LAMBDA=true -f ${{ inputs.dockerfile }} .
+        run: docker build -t ghcr.io/traipoap/${{ inputs.service }}:0.0.${{ github.run_number }} --provenance=false --sbom=false --platform linux/amd64 --build-arg LAMBDA=true -f ${{ inputs.dockerfile }} .
 
       # Same gate as the main image — a fixable HIGH/CRITICAL blocks the Lambda push too.
       - name: Run Trivy vulnerability scanner (Lambda image)
@@ -123,9 +114,9 @@ jobs:
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: 'image'
-          scan-ref: ghcr.io/traipoap/${{ inputs.service }}-lambda:0.0.${{ github.run_number }}
+          scan-ref: ghcr.io/traipoap/${{ inputs.service }}:0.0.${{ github.run_number }}
           format: 'sarif'
-          output: 'trivy-results-lambda.sarif'
+          output: 'trivy-results.sarif'
           severity: 'HIGH,CRITICAL'
           ignore-unfixed: true
           vuln-type: 'os,library'
@@ -137,26 +128,22 @@ jobs:
         if: >-
           inputs.build_lambda_image &&
           (success() || failure()) &&
-          hashFiles('trivy-results-lambda.sarif') != '' &&
+          hashFiles('trivy-results.sarif') != '' &&
           !(github.event_name == 'pull_request' &&
             (github.event.pull_request.user.login == 'dependabot[bot]' ||
              github.event.pull_request.head.repo.full_name != github.repository))
         uses: github/codeql-action/upload-sarif@v4
         with:
-          sarif_file: trivy-results-lambda.sarif
-          category: trivy-${{ inputs.service }}-lambda
-
-      - name: Push Lambda image to GHCR
-        if: inputs.build_lambda_image && success() && inputs.push
-        run: docker push ghcr.io/traipoap/${{ inputs.service }}-lambda:0.0.${{ github.run_number }}
+          sarif_file: trivy-results.sarif
+          category: trivy-${{ inputs.service }}
 
       - name: Tag Lambda image to AWS ECR
         if: inputs.build_lambda_image && success() && inputs.push
-        run: docker tag ghcr.io/traipoap/${{ inputs.service }}-lambda:0.0.${{ github.run_number }} ${{ vars.AWS_ECR }}/${{ inputs.service }}-lambda:0.0.${{ github.run_number }}
+        run: docker tag ghcr.io/traipoap/${{ inputs.service }}:0.0.${{ github.run_number }} ${{ vars.AWS_ECR }}/${{ inputs.service }}:0.0.${{ github.run_number }}
 
       - name: Push Lambda image to AWS ECR
         if: inputs.build_lambda_image && success() && inputs.push
-        run: docker push ${{ vars.AWS_ECR }}/${{ inputs.service }}-lambda:0.0.${{ github.run_number }}
+        run: docker push ${{ vars.AWS_ECR }}/${{ inputs.service }}:0.0.${{ github.run_number }}
 
       # Frontend only: copy dist out of the pushed image so S3 matches the registry artifact.
       # (S3 always gets the main image's dist — the Lambda variant serves the same files.)
