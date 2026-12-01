@@ -4458,12 +4458,19 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     }
                     try {
                         // 1) run ล่าสุดของ pipeline (security → build → trivy → push)
+                        // Prefer a real push/dispatch run over a PR run: PR builds
+                        // scan but do not push, so they make the panel look idle.
                         const runs = await gh("/actions/runs?per_page=30");
                         const all = runs.workflow_runs || [];
+                        const pipelineRuns = all.filter((r) =>
+                            String(r.name || "").startsWith("Pipeline"),
+                        );
                         const run =
-                            all.find((r) =>
-                                String(r.name || "").startsWith("Pipeline"),
-                            ) || all[0];
+                            pipelineRuns.find(
+                                (r) => r.event !== "pull_request",
+                            ) ||
+                            pipelineRuns[0] ||
+                            all[0];
                         if (!run)
                             throw new Error("ยังไม่มี run ของ pipeline ใน repo");
                         if (runLink) runLink.href = run.html_url;
@@ -4502,18 +4509,61 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                                 esc(author) +
                                 " → " +
                                 esc(run.head_branch || "main");
-                        const total = durMS(run.created_at, run.updated_at);
+                        const total = durMS(
+                            run.run_started_at || run.created_at,
+                            run.updated_at,
+                        );
                         if (timeEl) timeEl.textContent = fmtDur(total);
 
                         // steps: status จริงของแต่ละ job
-                        const done = jobs.filter((j) => j.conclusion).length;
-                        const dots = ["⇪", "✓", "✓", "▣", "▣", "▣", "⟳", "⇧"];
+                        // Reusable workflows make the API name look like
+                        // "Frontend — build, Trivy scan, push / build-scan-push",
+                        // and the API does not guarantee workflow order.
+                        const jobName = (n) =>
+                            String(n || "").replace(
+                                /\s*\/\s*build-scan-push\s*$/,
+                                "",
+                            );
+                        const jobOrder = (n) =>
+                            /Detect changed/i.test(n)
+                                ? 0
+                                : /Gitleaks/i.test(n)
+                                  ? 1
+                                  : /SonarQube/i.test(n)
+                                    ? 2
+                                    : /Backend/i.test(n)
+                                      ? 3
+                                      : /Frontend/i.test(n)
+                                        ? 4
+                                        : 9;
+                        const jobDot = (n) =>
+                            /Detect changed/i.test(n)
+                                ? "⇪"
+                                : /Gitleaks|SonarQube/i.test(n)
+                                  ? "✓"
+                                  : "▣";
+                        const jobSmall = (n) =>
+                            /Detect changed/i.test(n)
+                                ? "dorny/paths-filter"
+                                : /Gitleaks/i.test(n)
+                                  ? "full history · SARIF"
+                                  : /SonarQube/i.test(n)
+                                    ? "quality gate"
+                                    : /Backend/i.test(n)
+                                      ? "GHCR + ECR"
+                                      : /Frontend/i.test(n)
+                                        ? "GHCR + S3"
+                                        : "";
+                        const sorted = [...jobs].sort(
+                            (a, b) => jobOrder(a.name) - jobOrder(b.name),
+                        );
+                        const done = sorted.filter((j) => j.conclusion).length;
                         const stepsBox = $("#steps");
                         if (stepsBox) {
                             stepsBox.innerHTML =
                                 '<i id="pipeFill"></i>' +
-                                jobs
-                                    .map((j, i) => {
+                                sorted
+                                    .map((j) => {
                                         const c = j.conclusion || "pending";
                                         const cls =
                                             c === "success"
@@ -4537,14 +4587,21 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                                                   : c === "skipped"
                                                     ? "⊘ skipped"
                                                     : "กำลังทำงาน…";
+                                        const small = jobSmall(j.name);
                                         return (
                                             '<div class="step ' +
                                             cls +
                                             '"><span class="dot">' +
-                                            (dots[i] || "·") +
+                                            jobDot(j.name) +
                                             "</span><b>" +
-                                            esc(j.name) +
-                                            "</b><em>" +
+                                            esc(jobName(j.name)) +
+                                            "</b>" +
+                                            (small
+                                                ? "<small>" +
+                                                  esc(small) +
+                                                  "</small>"
+                                                : "") +
+                                            "<em>" +
                                             label +
                                             "</em></div>"
                                         );
@@ -4552,8 +4609,8 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                                     .join("");
                             const fillEl = document.getElementById("pipeFill");
                             if (fillEl)
-                                fillEl.style.width = jobs.length
-                                    ? Math.round((done / jobs.length) * 84) +
+                                fillEl.style.width = sorted.length
+                                    ? Math.round((done / sorted.length) * 84) +
                                       "%"
                                     : "0";
                         }
@@ -4568,25 +4625,18 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                                 " · เริ่ม " +
                                 clock(run.created_at),
                         );
-                        for (const j of jobs) {
+                        for (const j of sorted) {
+                            const n = esc(jobName(j.name));
                             const d = fmtDur(
                                 durMS(j.started_at, j.completed_at),
                             );
                             if (j.conclusion === "success")
-                                logLine(
-                                    esc(j.name) + " → ✓ ผ่าน (" + d + ")",
-                                    "ok",
-                                );
+                                logLine(n + " → ✓ ผ่าน (" + d + ")", "ok");
                             else if (j.conclusion === "failure")
-                                logLine(
-                                    esc(j.name) + " → ✗ failed (" + d + ")",
-                                    "err",
-                                );
+                                logLine(n + " → ✗ failed (" + d + ")", "err");
                             else if (j.conclusion === "skipped")
-                                logLine(
-                                    esc(j.name) + " → ⊘ skipped (path ไม่เปลี่ยน)",
-                                );
-                            else logLine(esc(j.name) + " → กำลังทำงาน…");
+                                logLine(n + " → ⊘ skipped (path ไม่เปลี่ยน)");
+                            else logLine(n + " → กำลังทำงาน…");
                         }
                         const ok = run.conclusion === "success";
                         logLine(
@@ -4604,7 +4654,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         logBox.innerHTML = "";
                         logLine(
                             "โหลดข้อมูลจาก GitHub ไม่สำเร็จ — " +
-                                (err && err.message ? err.message : ""),
+                                esc(err && err.message ? err.message : ""),
                             "err",
                         );
                         logLine("กด ⟳ รีเฟรช เพื่อลองอีกครั้ง");
