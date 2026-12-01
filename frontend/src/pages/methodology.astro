@@ -33,6 +33,7 @@ const buildStamp = new Date().toLocaleString("th-TH", {
                     <a href="#agile">Agile</a>
                     <a href="#scrum">Scrum</a>
                     <a href="#dx">Transformation</a>
+                    <a href="#week">First Week</a>
                     <a href="#belief">ความเชื่อ</a>
                 </div>
                 <span class="clock" id="clock">
@@ -736,6 +737,130 @@ const buildStamp = new Date().toLocaleString("th-TH", {
                     เปลี่ยนเครื่องมือทำได้ในไม่กี่เดือน แต่การเปลี่ยนวิธีทำงานของคน
                     ใช้เวลานานกว่านั้น — จึงต้องมีแชมเปี้ยนประจำแผนกและวัดผลต่อเนื่อง
                 </blockquote>
+            </div>
+        </section>
+
+        <!-- ================= FIRST WEEK ================= -->
+        <section id="week" style="border-block:1px solid var(--line)">
+            <div class="wrap">
+                <div class="sec-head rv">
+                    <span class="sec-idx">06</span>
+                    <div>
+                        <span class="sec-tag">FIRST WEEK — ONBOARDING</span>
+                        <h2 class="lm">
+                            <span>สัปดาห์แรก — observe ก่อน แล้วค่อยแตะ</span>
+                        </h2>
+                        <p class="sub">
+                            วิธีเริ่มงานเมื่อเข้าทีมใหม่: ตั้ง TOR ของบทบาทให้ชัด แล้วค่อย ๆ
+                            แตะระบบทีละน้อย — ไม่ rewrite อะไรในสัปดาห์แรก
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card rv" style="margin-bottom:34px">
+                    <span class="goal-tag" style="margin-bottom:18px">
+                        TOR — สิ่งที่ควรมีใน job spec
+                    </span>
+                    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px">
+                        <div>
+                            <b>Ownership จริง</b>
+                            <p style="font-size:0.85rem;color:var(--mut);margin-top:5px">
+                                ได้แตะระบบ production จริง ไม่ใช่แค่ถูกเรียกตอน on-call
+                            </p>
+                        </div>
+                        <div>
+                            <b>Access ตั้งแต่วันแรก</b>
+                            <p style="font-size:0.85rem;color:var(--mut);margin-top:5px">
+                                สิทธิ์ที่พอจะใช้ทำงานได้ ไม่ต้องรอขออนุมัติเป็นเดือน
+                            </p>
+                        </div>
+                        <div>
+                            <b>เวลาให้ลองของ</b>
+                            <p style="font-size:0.85rem;color:var(--mut);margin-top:5px">
+                                budget และเวลาทำ POC / ซ่อมสิ่งที่พังอยู่
+                            </p>
+                        </div>
+                        <div>
+                            <b>ทีมที่รับฟัง</b>
+                            <p style="font-size:0.85rem;color:var(--mut);margin-top:5px">
+                                feedback จากคนทำระบบถูกนำไปพิจารณาจริง
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dx-phases rv five">
+                    <div class="dxp">
+                        <time>DAY 1</time>
+                        <b>Observe — ไม่แตะอะไร</b>
+                        <p>
+                            อ่าน ADR, runbook และ postmortems แล้วถามทีมว่าอะไรเป็น
+                            pain point ตอนนี้อยู่
+                        </p>
+                        <span
+                            class="goal-tag"
+                            style="margin-top:14px;margin-bottom:0"
+                        >
+                            ✓ local env ทำงานได้ + ลิสต์คำถามแรก
+                        </span>
+                    </div>
+                    <div class="dxp">
+                        <time>DAY 2</time>
+                        <b>Shadow — ดู ไม่ทำ</b>
+                        <p>
+                            นั่งดู deploy/incident จริงครั้งเดียว แล้ว map ว่าใคร owns
+                            อะไร bus factor อยู่ตรงไหน
+                        </p>
+                        <span
+                            class="goal-tag"
+                            style="margin-top:14px;margin-bottom:0"
+                        >
+                            ✓ system map 1 หน้า
+                        </span>
+                    </div>
+                    <div class="dxp">
+                        <time>DAY 3</time>
+                        <b>Touch — แตะเล็ก ๆ</b>
+                        <p>
+                            ทำ PR แรกของเรื่องเล็กที่เห็นชัด แล้วเสนอ improvement
+                            หนึ่งอย่าง
+                        </p>
+                        <span
+                            class="goal-tag"
+                            style="margin-top:14px;margin-bottom:0"
+                        >
+                            ✓ PR แรก merge + ข้อเสนอ 1 อย่าง
+                        </span>
+                    </div>
+                    <div class="dxp">
+                        <time>DAY 4</time>
+                        <b>Build — เริ่มทำ</b>
+                        <p>
+                            เขียน script / automate งานซ้ำ 1 งาน และ document gap
+                            ที่เจอ
+                        </p>
+                        <span
+                            class="goal-tag"
+                            style="margin-top:14px;margin-bottom:0"
+                        >
+                            ✓ script 1 ตัว + gap doc
+                        </span>
+                    </div>
+                    <div class="dxp">
+                        <time>DAY 5</time>
+                        <b>Reflect — สรุป</b>
+                        <p>
+                            เขียน week-1 retro: เรียนรู้อะไร จะทำอะไรต่อ
+                            และอะไรที่จะไม่แตะในสัปดาห์หน้า
+                        </p>
+                        <span
+                            class="goal-tag"
+                            style="margin-top:14px;margin-bottom:0"
+                        >
+                            ✓ retro doc + 30-day plan
+                        </span>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -2367,6 +2492,9 @@ const buildStamp = new Date().toLocaleString("th-TH", {
             position: relative;
             margin-bottom: 40px;
         }
+        .methodology .dx-phases.five {
+            grid-template-columns: repeat(5, 1fr);
+        }
         .methodology .dx-phases::before {
             content: "";
             position: absolute;
@@ -2377,7 +2505,7 @@ const buildStamp = new Date().toLocaleString("th-TH", {
             background: var(--line2);
         }
         .methodology .dxp {
-            padding: 0 16px;
+            padding: 24px 16px 0;
             position: relative;
         }
         .methodology .dxp::before {
@@ -2534,6 +2662,9 @@ const buildStamp = new Date().toLocaleString("th-TH", {
             .methodology .dx-phases {
                 grid-template-columns: 1fr;
                 gap: 22px;
+            }
+            .methodology .dx-phases.five {
+                grid-template-columns: 1fr;
             }
             .methodology .dx-phases::before {
                 display: none;
