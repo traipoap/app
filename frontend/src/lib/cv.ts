@@ -821,7 +821,6 @@ export function presetShared(): Pick<
             "Vector / Quickwit / Loki",
             "OpenTelemetry / OTel Collector / Grafana Tempo",
             "Prometheus / Grafana / Zabbix",
-            "SLO / error budget / chaos engineering / blameless postmortem",
             "Trivy / Gitleaks / SonarQube",
             "HAProxy / Keepalived / WAF",
             "NFS / Garage (S3)",
@@ -858,7 +857,7 @@ export function sampleDataEN(): CVData {
         location: "Nonthaburi, Thailand",
         ...presetShared(),
         summary:
-            "I have 6 years of experience, mainly in Infrastructure Operations, where I am responsible for production environments. My work includes network troubleshooting, incident management, and maintaining system stability.\nOn the DevOps side, I hold CKA and CKAD certifications from the Linux Foundation. I have also designed and built my own Kubernetes platform in a personal lab using Terraform, Ansible, K3s HA, and Argo CD.\nI have deployed a microservices application consisting of 10 services using Argo CD on Kubernetes. I have also built CI/CD pipelines with security scanning, centralized logging, and monitoring. In addition, I developed a disaster recovery solution on AWS.\nAlthough these DevOps projects are part of my personal lab rather than my company's production environment, I have independently designed, implemented, tested, and troubleshot them. These hands-on projects have given me a good understanding of the entire process, from infrastructure management to application deployment and operations.",
+            "I have 6 years of experience, mainly in Cloud Infrastructure Operations, where I am responsible for production environments. My work includes network troubleshooting, incident management, and maintaining system stability.\nOn the DevOps side, I hold CKA and CKAD certifications from the Linux Foundation. I have also designed and built my own Kubernetes platform in a personal lab using Terraform, Ansible, K3s HA, and Argo CD.\nI have deployed a microservices application consisting of 10 services using Argo CD on Kubernetes. I have also built CI/CD pipelines with security scanning, centralized logging, and monitoring. In addition, I developed a disaster recovery solution on AWS.\nAlthough these DevOps projects are part of my personal lab rather than my company's production environment, I have independently designed, implemented, tested, and troubleshot them. These hands-on projects have given me a good understanding of the entire process, from infrastructure management to application deployment and operations.",
         experience: [
             {
                 id: uid(),
@@ -931,7 +930,7 @@ export function sampleDataTH(): CVData {
         location: "นนทบุรี, ประเทศไทย",
         ...presetShared(),
         summary:
-            "ประสบการณ์ทำงานของผม 6 ปี ส่วนใหญ่อยู่ในด้าน Infrastructure Operations โดยรับผิดชอบระบบ Production เช่น การแก้ไขปัญหาเครือข่าย การจัดการ Incident และการดูแลความเสถียรของระบบ\nในส่วนของ DevOps ผมได้รับการรับรอง CKA และ CKAD จาก Linux Foundation และได้ลงมือออกแบบและสร้าง Kubernetes Platform ใน Lab ส่วนตัว โดยใช้ Terraform, Ansible, K3s HA และ Argo CD\nผมยังได้ทดลอง Deploy Microservices Application ที่มี 10 Services ผ่าน Argo CD บน Kubernetes รวมถึงสร้าง CI/CD Pipeline ที่มี Security Scanning, Centralized Logging และ Monitoring นอกจากนี้ยังพัฒนาระบบ Disaster Recovery บน AWS\nแม้โปรเจกต์ DevOps เหล่านี้จะเป็น Personal Lab ไม่ใช่ Production ของบริษัท แต่ผมได้ลงมือออกแบบ ติดตั้ง ทดสอบ และแก้ไขปัญหาด้วยตัวเอง ทำให้มีความเข้าใจตั้งแต่ Infrastructure ไปจนถึง Application Deployment และการดูแลระบบ",
+            "ประสบการณ์ทำงานของผม 6 ปี ส่วนใหญ่อยู่ในด้าน Cloud Infrastructure Operations โดยรับผิดชอบระบบ Production เช่น การแก้ไขปัญหาเครือข่าย การจัดการ Incident และการดูแลความเสถียรของระบบ\nในส่วนของ DevOps ผมได้รับการรับรอง CKA และ CKAD จาก Linux Foundation และได้ลงมือออกแบบและสร้าง Kubernetes Platform ใน Lab ส่วนตัว โดยใช้ Terraform, Ansible, K3s HA และ Argo CD\nผมยังได้ทดลอง Deploy Microservices Application ที่มี 10 Services ผ่าน Argo CD บน Kubernetes รวมถึงสร้าง CI/CD Pipeline ที่มี Security Scanning, Centralized Logging และ Monitoring นอกจากนี้ยังพัฒนาระบบ Disaster Recovery บน AWS\nแม้โปรเจกต์ DevOps เหล่านี้จะเป็น Personal Lab ไม่ใช่ Production ของบริษัท แต่ผมได้ลงมือออกแบบ ติดตั้ง ทดสอบ และแก้ไขปัญหาด้วยตัวเอง ทำให้มีความเข้าใจตั้งแต่ Infrastructure ไปจนถึง Application Deployment และการดูแลระบบ",
         experience: [
             {
                 id: uid(),
