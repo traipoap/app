@@ -57,9 +57,10 @@ function shotSrc(name: string): string | null {
                 <a href="#gitops">GitOps</a>
                 <a href="#obs">Observability</a>
                 <a href="#process">กระบวนการ</a>
+                <a href="#evidence">หลักฐาน</a>
+                <a href="#resume">เรซูเม่</a>
                 <a href="#learn">เรียนรู้</a>
                 <a href="/methodology/">Mindset</a>
-                <a href="#resume">เรซูเม่</a>
                 <a href="#contact">ติดต่อ</a>
                 <a href="/app/" style="color:var(--grn)">
                     ← LUMINA
@@ -2215,7 +2216,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
             border-color: var(--line);
         }
         .nav-in {
-            max-width: 1300px;
+            max-width: 1600px;
             margin: 0 auto;
             padding: 0 24px;
             height: 58px;
@@ -2234,8 +2235,9 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
         }
         .nav-links {
             display: flex;
-            gap: 4px;
+            gap: 6px;
             margin-left: auto;
+            min-width: 0;
             overflow-x: auto;
             scrollbar-width: none;
         }
@@ -4160,7 +4162,9 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     "gitops",
                     "obs",
                     "process",
+                    "evidence",
                     "resume",
+                    "learn",
                     "contact",
                 ].forEach((id) => {
                     const el = document.getElementById(id);
