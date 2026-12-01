@@ -199,10 +199,14 @@ flowchart LR
 | Type | Name | Used by |
 |---|---|---|
 | Variable | `SONAR_HOST_URL` | SonarQube job |
+| Variable | `AWS_ECR` | ECR registry host (build/push) |
+| Variable | `AWS_S3_BUCKET` | Frontend static upload |
 | Secret | `SONAR_TOKEN` | SonarQube job |
-| Secret | `TOKEN_REGISTRY` | GHCR login (build & push steps) |
+| Secret | `AWS_ACCESS_KEY_ID` | ECR/S3 (OIDC planned) |
+| Secret | `AWS_SECRET_ACCESS_KEY` | ECR/S3 (OIDC planned) |
+| Secret | `AWS_S3_REGION` | S3 upload |
 
-> All secrets live in GitHub **Settings → Secrets and variables → Actions**. Nothing is hardcoded in the workflow files. The SonarQube project key is not a secret, so it lives in [`sonar-project.properties`](sonar-project.properties).
+> GHCR uses the workflow's built-in `GITHUB_TOKEN` (`packages: write`) — no long-lived PAT. All secrets live in GitHub **Settings → Secrets and variables → Actions**; nothing is hardcoded in the workflow files. The SonarQube project key is not a secret, so it lives in [`sonar-project.properties`](sonar-project.properties).
 
 ## Deployment
 
@@ -219,7 +223,8 @@ No cluster manifests in this repo — the pipeline stops at a verified, pushed i
 - Gitleaks secret scanning of the full git history before every build
 - SonarQube quality gate — new security issues fail the pipeline
 - Trivy image scan before push — fixable CRITICAL/HIGH blocks the release
-- Private registry authentication (GHCR fine-grained PAT, no hardcoded credentials)
+- GHCR push via the built-in `GITHUB_TOKEN` (`packages: write`); no long-lived PAT
+- AWS credentials are used only on push runs — PRs build and scan but never push images
 
 **Planned improvements:**
 
