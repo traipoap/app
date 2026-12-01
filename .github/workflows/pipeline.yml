@@ -30,8 +30,9 @@ on:
         type: choice
         options: ['true', 'false']
 
-# No top-level permissions on purpose: a caller-level block would cap the
-# reusable build workflow (it needs packages/security-events: write).
+# Permissions are set per job. The build-* jobs explicitly grant the scopes
+# the reusable workflow needs (packages/security-events: write); without this,
+# the caller's default token permissions cap the called workflow.
 
 # One run per ref; cancel superseded PR runs, but let main deploys finish.
 concurrency:
@@ -117,6 +118,11 @@ jobs:
 
   build-backend:
     name: Backend — build, Trivy scan, push
+    # The caller's token is the ceiling for the reusable workflow.
+    permissions:
+      contents: read
+      packages: write
+      security-events: write
     # Build after the security gate. SonarQube is skipped on Dependabot/fork PRs
     # (no secrets), so use !cancelled() + explicit result checks instead of the
     # implicit success() that would skip this job when SonarQube is skipped.
@@ -141,6 +147,11 @@ jobs:
 
   build-frontend:
     name: Frontend — build, Trivy scan, push
+    # The caller's token is the ceiling for the reusable workflow.
+    permissions:
+      contents: read
+      packages: write
+      security-events: write
     # Same gate logic as build-backend: run when SonarQube is skipped.
     needs: [changes, gitleaks, sonarqube]
     if: >-
