@@ -58,7 +58,7 @@ function shotSrc(name: string): string | null {
                 <a href="#obs">Observability</a>
                 <a href="#process">กระบวนการ</a>
                 <a href="#evidence">หลักฐาน</a>
-                <a href="#resume">เรซูเม่</a>
+                <a href="/cv/">เรซูเม่</a>
                 <a href="#learn">เรียนรู้</a>
                 <a href="/methodology/">Mindset</a>
                 <a href="#contact">ติดต่อ</a>
@@ -1784,7 +1784,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         <span>เรซูเม่ฉบับย่อ</span>
                     </h2>
                     <p class="sub">
-                        เครื่องมือที่ผมใช้จริงในโปรเจกต์นี้ และประสบการณ์ทำงานที่ผ่านมา
+                        สรุปทักษะ ประสบการณ์ การศึกษา และประกาศนียบัตรจาก CV
                     </p>
                 </div>
             </div>
@@ -1794,57 +1794,72 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         <span class="chip">
                             Kubernetes / K8s / K3s / etcd / kubectl
                         </span>
-                        <span class="chip">Helm / Kustomize / ArgoCD</span>
+                        <span class="chip">
+                            Helm / Kustomize / ArgoCD / FluxCD
+                        </span>
                         <span class="chip">
                             Istio / Cilium / Kiali / Gateway API
                         </span>
                         <span class="chip">
-                            cert-manager / Kyverno / External Secrets
+                            cert-manager / Kyverno / External Secrets Operator
                         </span>
                         <span class="chip">Terraform / Ansible</span>
-                        <span class="chip">GitHub Actions / Docker / GHCR</span>
+                        <span class="chip">Proxmox VE / OpenStack</span>
+                        <span class="chip">
+                            AWS (CloudFront / Lambda / ECR / S3 / IAM / ACM /
+                            Secrets Manager) / GHCR / Huawei Cloud Container
+                            Engine
+                        </span>
+                        <span class="chip">
+                            GitHub Actions / GitLab / Docker / Docker Compose
+                        </span>
                         <span class="chip">Vector / Quickwit / Loki</span>
                         <span class="chip">
-                            OpenTelemetry / Prometheus / Grafana / Zabbix
+                            OpenTelemetry / OTel Collector / Grafana Tempo
                         </span>
+                        <span class="chip">Prometheus / Grafana / Zabbix</span>
                         <span class="chip">Trivy / Gitleaks / SonarQube</span>
+                        <span class="chip">HAProxy / Keepalived / WAF</span>
+                        <span class="chip">NFS / Garage (S3)</span>
+                        <span class="chip">Cloudflare Tunnel / Tailscale</span>
+                        <span class="chip">Go / Python / Bash</span>
                         <span class="chip">
-                            SLO / error budget / chaos drills
+                            Investigation / Troubleshooting
                         </span>
-                        <span class="chip">
-                            AWS (CloudFront / Lambda / S3 / IAM / ACM)
-                        </span>
-                        <span class="chip">nginx / HAProxy / Keepalived</span>
-                        <span class="chip">
-                            Proxmox VE / OpenStack / Huawei CCE
-                        </span>
-                        <span class="chip">Go / Python / Bash / Linux</span>
+                        <span class="chip">Linux / Debian / Ubuntu</span>
                     </div>
                 </div>
                 <div class="rv" style="--d:1">
                     <div class="xp">
                         <div class="xp-item">
-                            <time>Jan 2022 — ปัจจุบัน</time>
-                            <b>Tier-2 Network Administrator</b>
+                            <time>ม.ค. 2022 — ปัจจุบัน</time>
+                            <b>Network Administrator (Tier-2)</b>
                             <div class="org">
-                                360 Bizmate Co., Ltd. — NT (National Telecom)
+                                บริษัท 360 Bizmate จำกัด (NT, กสท โทรคมนาคม)
                             </div>
                             <p>
-                                ประสบการณ์ทำงานของผม 6 ปี ส่วนใหญ่อยู่ในด้าน
+                                ประสบการณ์ทำงานของผม 6 ปี ส่วนใหญ่อยู่ในด้าน Cloud
                                 Infrastructure Operations โดยรับผิดชอบระบบ
                                 Production เช่น การแก้ไขปัญหาเครือข่าย การจัดการ
-                                Incident และการดูแลความเสถียรของระบบ ในส่วนของ
-                                DevOps ผมได้รับการรับรอง CKA และ CKAD จาก Linux
-                                Foundation และได้ลงมือออกแบบและสร้าง Kubernetes
-                                Platform ใน Lab ส่วนตัว โดยใช้ Terraform, Ansible,
-                                K3s HA และ Argo CD ผมยังได้ทดลอง Deploy
-                                Microservices Application ที่มี 10 Services ผ่าน
-                                Argo CD บน Kubernetes รวมถึงสร้าง CI/CD Pipeline
-                                ที่มี Security Scanning, Centralized Logging และ
-                                Monitoring นอกจากนี้ยังพัฒนาระบบ Disaster Recovery
-                                บน AWS แม้โปรเจกต์ DevOps เหล่านี้จะเป็น Personal Lab
-                                ไม่ใช่ Production ของบริษัท แต่ผมได้ลงมือออกแบบ ติดตั้ง
-                                ทดสอบ และแก้ไขปัญหาด้วยตัวเอง ทำให้มีความเข้าใจตั้งแต่
+                                Incident และการดูแลความเสถียรของระบบ
+                            </p>
+                            <p>
+                                ในส่วนของ DevOps ผมได้รับการรับรอง CKA และ CKAD จาก
+                                Linux Foundation และได้ลงมือออกแบบและสร้าง
+                                Kubernetes Platform ใน Lab ส่วนตัว โดยใช้
+                                Terraform, Ansible, K3s HA และ Argo CD
+                            </p>
+                            <p>
+                                ผมยังได้ทดลอง Deploy Microservices Application ที่มี
+                                10 Services ผ่าน Argo CD บน Kubernetes รวมถึงสร้าง
+                                CI/CD Pipeline ที่มี Security Scanning, Centralized
+                                Logging และ Monitoring นอกจากนี้ยังพัฒนาระบบ
+                                Disaster Recovery บน AWS
+                            </p>
+                            <p>
+                                แม้โปรเจกต์ DevOps เหล่านี้จะเป็น Personal Lab ไม่ใช่
+                                Production ของบริษัท แต่ผมได้ลงมือออกแบบ ติดตั้ง ทดสอบ
+                                และแก้ไขปัญหาด้วยตัวเอง ทำให้มีความเข้าใจตั้งแต่
                                 Infrastructure ไปจนถึง Application Deployment
                                 และการดูแลระบบ
                             </p>
@@ -1853,7 +1868,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     <div class="edu-cert">
                         <div class="ec">
                             <b>การศึกษา</b>
-                            <p>คณะวิทยาศาสตร์และเทคโนโลยี สาขาวิทยาการคอมพิวเตอร์</p>
+                            <p>วิทยาศาสตรบัณฑิต (วิทยาการคอมพิวเตอร์)</p>
                             <small>
                                 มหาวิทยาลัยเทคโนโลยีราชมงคลพระนคร · ส.ค. 2014 —
                                 พ.ค. 2018
@@ -1862,14 +1877,14 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         <div class="ec">
                             <b>ประกาศนียบัตร</b>
                             <p>CKA: Certified Kubernetes Administrator</p>
-                            <small>Linux Foundation · 2026–2028</small>
+                            <small>Linux Foundation · 2026 – 2028</small>
                         </div>
                         <div class="ec">
                             <b>ประกาศนียบัตร</b>
                             <p>
                                 CKAD: Certified Kubernetes Application Developer
                             </p>
-                            <small>Linux Foundation · 2026–2028</small>
+                            <small>Linux Foundation · 2026 – 2028</small>
                         </div>
                         <div class="ec">
                             <b>ภาษา</b>
