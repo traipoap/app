@@ -3,7 +3,7 @@
 # ---- builder ----
 # Pin linux/amd64 so the image matches the cluster/ECR target no matter
 # which machine builds it (e.g. an Apple Silicon Mac).
-FROM node:26.10.0-alpine3.24 AS builder
+FROM node:26.13.1-alpine3.24 AS builder
 
 WORKDIR /app
 
