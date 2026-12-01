@@ -17,7 +17,7 @@ on:
         required: false
         type: boolean
         default: false
-        description: Also build the same Dockerfile with --build-arg LAMBDA=true (read-only-fs configs, Lambda can only write to /tmp) and push it as <service> to GHCR + ECR
+        description: Also build the same Dockerfile with --build-arg LAMBDA=true (read-only-fs configs, Lambda can only write to /tmp) and push it to the same repo with a -lambda tag (GHCR + ECR)
       push:
         required: false
         type: boolean
@@ -69,6 +69,15 @@ jobs:
           exit-code: '1'
           limit-severities-for-sarif: true
 
+      # Trivy writes runs[].automationDetails.id, which overrides upload-sarif's
+      # `category`. Remove it so the unique category below is used (otherwise the
+      # second upload in this job is aborted as a duplicate tool/category).
+      - name: Normalize SARIF category (main image)
+        if: (success() || failure()) && hashFiles('trivy-results.sarif') != ''
+        run: |
+          jq 'del(.runs[].automationDetails.id)' trivy-results.sarif > trivy-results.sarif.tmp
+          mv trivy-results.sarif.tmp trivy-results.sarif
+
       - name: Upload Trivy results to GitHub Security tab
         # SARIF upload needs security-events: write, which Dependabot/fork PRs
         # do not get (read-only token). Skip there instead of failing the job.
@@ -102,8 +111,17 @@ jobs:
           aws ecr get-login-password --region ap-southeast-1 \
             | docker login --username AWS --password-stdin ${{ vars.AWS_ECR }}
 
+      - name: Tag image to AWS ECR
+        if: success() && inputs.push
+        run: docker tag ghcr.io/traipoap/${{ inputs.service }}:0.0.${{ github.run_number }} ${{ vars.AWS_ECR }}/${{ inputs.service }}:0.0.${{ github.run_number }}
+
+      - name: Push image to AWS ECR
+        if: success() && inputs.push
+        run: docker push ${{ vars.AWS_ECR }}/${{ inputs.service }}:0.0.${{ github.run_number }}
+
       # ---- Lambda variant (only if requested) — same Dockerfile, LAMBDA=true ----
-      # the image already pushed above (local daemon + GHCR/ECR).
+      # Use a -lambda tag in the same repo: building it with the main tag would
+      # overwrite the image already pushed above (local daemon + GHCR/ECR).
       - name: Build Lambda image (LAMBDA=true)
         if: inputs.build_lambda_image && success()
         run: docker build -t ghcr.io/traipoap/${{ inputs.service }}:0.0.${{ github.run_number }} --provenance=false --sbom=false --platform linux/amd64 --build-arg LAMBDA=true -f ${{ inputs.dockerfile }} .
@@ -116,7 +134,7 @@ jobs:
           scan-type: 'image'
           scan-ref: ghcr.io/traipoap/${{ inputs.service }}:0.0.${{ github.run_number }}
           format: 'sarif'
-          output: 'trivy-results.sarif'
+          output: 'trivy-results-lambda.sarif'
           severity: 'HIGH,CRITICAL'
           ignore-unfixed: true
           vuln-type: 'os,library'
@@ -124,17 +142,23 @@ jobs:
           exit-code: '1'
           limit-severities-for-sarif: true
 
+      - name: Normalize SARIF category (Lambda image)
+        if: inputs.build_lambda_image && (success() || failure()) && hashFiles('trivy-results-lambda.sarif') != ''
+        run: |
+          jq 'del(.runs[].automationDetails.id)' trivy-results-lambda.sarif > trivy-results-lambda.sarif.tmp
+          mv trivy-results-lambda.sarif.tmp trivy-results-lambda.sarif
+
       - name: Upload Trivy results (Lambda image) to GitHub Security tab
         if: >-
           inputs.build_lambda_image &&
           (success() || failure()) &&
-          hashFiles('trivy-results.sarif') != '' &&
+          hashFiles('trivy-results-lambda.sarif') != '' &&
           !(github.event_name == 'pull_request' &&
             (github.event.pull_request.user.login == 'dependabot[bot]' ||
              github.event.pull_request.head.repo.full_name != github.repository))
         uses: github/codeql-action/upload-sarif@v4
         with:
-          sarif_file: trivy-results.sarif
+          sarif_file: trivy-results-lambda.sarif
           category: trivy-${{ inputs.service }}
 
       - name: Tag Lambda image to AWS ECR
