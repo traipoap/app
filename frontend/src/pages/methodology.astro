@@ -741,7 +741,7 @@ const buildStamp = new Date().toLocaleString("th-TH", {
         </section>
 
         <!-- ================= FIRST WEEK ================= -->
-        <section id="week" style="border-block:1px solid var(--line)">
+        <section id="week" style="border-top:1px solid var(--line)">
             <div class="wrap">
                 <div class="sec-head rv">
                     <span class="sec-idx">06</span>
@@ -761,7 +761,7 @@ const buildStamp = new Date().toLocaleString("th-TH", {
                     <span class="goal-tag" style="margin-bottom:18px">
                         TOR — สิ่งที่ควรมีใน job spec
                     </span>
-                    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px">
+                    <div class="week-tor">
                         <div>
                             <b>Ownership จริง</b>
                             <p style="font-size:0.85rem;color:var(--mut);margin-top:5px">
@@ -1003,12 +1003,18 @@ const buildStamp = new Date().toLocaleString("th-TH", {
                     },
                     { rootMargin: "-40% 0px -55% 0px" },
                 );
-                ["sdlc", "devops", "agile", "scrum", "dx", "belief"].forEach(
-                    (id) => {
-                        const el = document.getElementById(id);
-                        if (el) secObs.observe(el);
-                    },
-                );
+                [
+                    "sdlc",
+                    "devops",
+                    "agile",
+                    "scrum",
+                    "dx",
+                    "week",
+                    "belief",
+                ].forEach((id) => {
+                    const el = document.getElementById(id);
+                    if (el) secObs.observe(el);
+                });
 
                 /* reveal + fallback */
                 const rObs = new IntersectionObserver(
@@ -2534,6 +2540,11 @@ const buildStamp = new Date().toLocaleString("th-TH", {
             color: var(--mut);
             margin-top: 4px;
         }
+        .methodology .week-tor {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
         .methodology .ba-row {
             display: grid;
             grid-template-columns: 1.1fr 1fr 1fr;
@@ -2692,6 +2703,9 @@ const buildStamp = new Date().toLocaleString("th-TH", {
             }
             .methodology .val .r {
                 text-align: left;
+            }
+            .methodology .week-tor {
+                grid-template-columns: 1fr;
             }
             .methodology .clock {
                 display: none;
