@@ -48,7 +48,7 @@ jobs:
       frontend: ${{ steps.filter.outputs.frontend }}
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
 
       - name: Path filters
         uses: dorny/paths-filter@v4
@@ -71,7 +71,7 @@ jobs:
       security-events: write # SARIF upload
     steps:
       - name: Checkout Code (full history)
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0 # scan full history
 
@@ -90,7 +90,7 @@ jobs:
       pull-requests: write # inline findings on PRs
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0 # full history for new-code analysis
 
