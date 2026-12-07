@@ -819,7 +819,7 @@ export function presetShared(): Pick<
             "VMware (NSX", "Avi", "Load Balancing)",
             "Cisco (L2/L3, BGP, VLAN, IP)",
             "AWS", "CloudFront", "Lambda", "ECR", "S3", "IAM", "ACM", "Secrets Manager", "GHCR", "CCE",
-            "GitHub Actions", "Docker (multi-stage builds)", "Docker Compose",
+            "GitHub Actions", "Docker", "Docker Compose",
             "Vector", "Quickwit", "Loki",
             "OTel Collector", "Grafana Tempo",
             "Prometheus", "Grafana", "Zabbix",
@@ -907,7 +907,7 @@ export function sampleDataEN(): CVData {
                 name: "Cloud-native Infrastructure Engineering",
                 link: "github.com/traipoap/infra · github.com/traipoap/app · github.com/traipoap/argocd-bootstrap · portfolio.traipoap.com",
                 description:
-                    "End-to-end cloud-native platform built and run in a self-managed, production-like homelab environment: IaaS → Kubernetes → GitOps → CI/CD → observability → multi-region DR.\nK3s HA on Proxmox, fully automated with Terraform (VM templates, HCP remote state) + Ansible (6 idempotent playbooks): super-node (HAProxy L7, NFS, S3), 3 control-plane (etcd quorum), 3 workers provisioned from scratch in under an hour; repeatable, torn down via terraform destroy.\nGitOps: Argo CD as the single source of truth, correcting drift; Istio ambient mesh + Gateway API; External Secrets Operator (AWS Secrets Manager) so credentials never live in Git.\nCI/CD: GitHub Actions, Gitleaks, SonarQube SAST gate, Trivy vulnerability scan (CRITICAL/HIGH), GHCR publish, Argo CD auto-deploy; runs Google microservices-demo (10 services) as a real multi-service workload.\nContainerized the Go/GIN API, Astro dashboard, and portfolio with multi-stage Dockerfiles — Trivy-scanned images published to GHCR, deployed via Argo CD.\nObservability: Prometheus + Grafana, logs via Otel → Loki.\nMulti-region DR: K3s as primary CloudFront origin, failing over on 4xx/5xx to a S3 static site across ap-southeast-1/7, validated with monthly failover drills.",
+                    "End-to-end cloud-native platform built and run in a self-managed, production-like homelab environment: IaaS → Kubernetes → GitOps → CI/CD → observability → multi-region DR.\nK3s HA on Proxmox, fully automated with Terraform (VM templates, HCP remote state) + Ansible (6 idempotent playbooks): super-node (HAProxy L7, NFS, S3), 3 control-plane (etcd quorum), 3 workers provisioned from scratch in under an hour; repeatable, torn down via terraform destroy.\nGitOps: Argo CD as the single source of truth, correcting drift; Istio ambient mesh + Gateway API; External Secrets Operator (AWS Secrets Manager) so credentials never live in Git.\nCI/CD: GitHub Actions, Gitleaks, SonarQube SAST gate, Trivy vulnerability scan (CRITICAL/HIGH), GHCR publish, Argo CD auto-deploy; runs Google microservices-demo (10 services) as a real multi-service workload.\nContainerized the Go/GIN API, Astro dashboard, and portfolio with multi-stage Dockerfiles, Trivy-scanned images published to GHCR, deployed via Argo CD.\nObservability: Prometheus + Grafana, logs via Otel → Loki.\nMulti-region DR: K3s as primary CloudFront origin, failing over on 4xx/5xx to a S3 static site across ap-southeast-1/7, validated with monthly failover drills.",
             },
         ],
         education: [
