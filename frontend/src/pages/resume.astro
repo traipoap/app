@@ -1191,6 +1191,13 @@ import "../styles/cv.css";
             );
         }
 
+        function clearTokens() {
+            window.sessionStorage.removeItem("authToken");
+            window.sessionStorage.removeItem("refreshToken");
+            window.localStorage.removeItem("authToken");
+            window.localStorage.removeItem("refreshToken");
+        }
+
         async function tryRefreshToken() {
             const refreshToken = getRefreshToken();
             if (!refreshToken) return false;
@@ -1200,7 +1207,11 @@ import "../styles/cv.css";
                     headers: { "Content-Type": "application/json" },
                     body: JSON.stringify({ refresh_token: refreshToken }),
                 });
-                if (!res.ok) return false;
+                if (!res.ok) {
+                    clearTokens();
+                    window.location.href = "/signin/";
+                    return false;
+                }
                 const body = await res.json();
                 if (body.token) {
                     window.localStorage.setItem("authToken", body.token);
@@ -1215,6 +1226,9 @@ import "../styles/cv.css";
                 }
                 return false;
             } catch {
+                // Network failure / session dead — send back to sign-in.
+                clearTokens();
+                window.location.href = "/signin/";
                 return false;
             }
         }
@@ -1776,7 +1790,8 @@ import "../styles/cv.css";
                     const name = raw.trim();
                     if (!name) {
                         draftStatus.style.color = "var(--danger)";
-                        draftStatus.textContent = "Name the version before saving";
+                        draftStatus.textContent =
+                            "Name the version before saving";
                         return;
                     }
                     if (
@@ -1852,7 +1867,11 @@ import "../styles/cv.css";
                         activeName && versions[activeName]
                             ? activeName
                             : keys[0];
-                    if (!window.confirm(`Delete version "${target}" from your account?`))
+                    if (
+                        !window.confirm(
+                            `Delete version "${target}" from your account?`,
+                        )
+                    )
                         return;
                     delete versions[target];
                     if (activeName === target) activeName = null;

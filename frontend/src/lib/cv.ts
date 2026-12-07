@@ -866,10 +866,10 @@ function sampleData(c: SampleContent): CVData {
 export function sampleDataEN(): CVData {
     return sampleData({
         name: "Traipoap Hunthong",
-        title: "Infrastructure Engineer | DevSecOps & Platform Engineering",
+        title: "Infrastructure Engineer | DevSecOps & Infrastructure Platform Engineering",
         location: "Nonthaburi, Thailand",
         summary:
-            "Infrastructure and Network Operations Engineer with 6+ years of experience in production infrastructure operations, private cloud networking, incident management, and automation. CKA and CKAD certified, with hands-on experience designing and operating highly available Kubernetes platforms using Terraform, Ansible, and K3s. Built GitOps workflows, CI/CD pipelines with integrated security scanning, and cloud-native observability solutions through self-managed infrastructure projects. Strong foundation in Linux, networking, infrastructure automation, and troubleshooting, with a focus on transitioning into DevSecOps and Platform Engineering.",
+            "Infrastructure and Network Operations Engineer with 6+ years of experience in production infrastructure operations, private cloud networking, incident management, and automation. CKA and CKAD certified, with hands-on experience designing and operating highly available Kubernetes platforms using Terraform, Ansible, and K3s. Built GitOps workflows, CI/CD pipelines with integrated security scanning, and cloud-native observability solutions through self-managed infrastructure projects. Strong foundation in Linux, networking, infrastructure automation, and troubleshooting, with a focus on transitioning into DevSecOps and Infrastructure Platform Engineering.",
         experience: [
             {
                 id: uid(),
