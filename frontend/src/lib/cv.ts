@@ -391,7 +391,7 @@ function buildProfile(data: CVData): Sec | null {
     if (!data.summary.trim()) return null;
     return {
         col: "main",
-        title: "Profile",
+        title: "Professional Summary",
         kind: "single",
         nodes: [el("p", { class: "cv-para" }, data.summary.trim())],
     };
@@ -473,7 +473,7 @@ function buildProjects(data: CVData): Sec | null {
     if (!items.length) return null;
     const list: Node[] = [];
     for (const p of items) list.push(buildProjectItem(p));
-    return { col: "main", title: "Projects", kind: "entry", nodes: list };
+    return { col: "main", title: "Personal Projects", kind: "entry", nodes: list };
 }
 
 function buildEducation(data: CVData): Sec | null {
@@ -562,7 +562,7 @@ function buildCertifications(data: CVData): Sec | null {
         );
     return {
         col: "side",
-        title: "Certifications",
+        title: "Licenses & Certifications",
         kind: "pair",
         nodes: pairs,
     };
@@ -747,23 +747,25 @@ export function renderSheetInto(sheet: HTMLElement, data: CVData): void {
     const secs = [
         buildProfile(data),
         buildExperience(data),
-        buildProjects(data),
-        buildEducation(data),
         buildSkills(data),
-        buildLanguages(data),
+        buildProjects(data),
         buildCertifications(data),
+        buildEducation(data),
+        buildLanguages(data),
     ].filter((s): s is Sec => s !== null);
 
     // Canonical order ATS parsers expect.
     if (data.template === "ats") {
         const order: Record<string, number> = {
             Profile: 0,
+            "Professional Summary": 0,
             Experience: 1,
-            Projects: 2,
-            Education: 3,
-            Skills: 4,
-            Languages: 5,
-            Certifications: 6,
+            Skills: 2,
+            "Personal Projects": 3,
+            Certifications: 4,
+            "Licenses & Certifications": 4,
+            Education: 5,
+            Languages: 6,
         };
         secs.sort((a, b) => (order[a.title] ?? 9) - (order[b.title] ?? 9));
     }
@@ -806,18 +808,20 @@ export function presetShared(): Pick<
     return {
         email: "traipoap@hotmail.com",
         phone: "+66 80 638 0921",
-        website: "app.traipoap.com",
+        website: "portfolio.traipoap.com",
         github: "github.com/traipoap",
         linkedin: "linkedin.com/in/traipoap",
         skills: [
-            "Kubernetes / K8s / K3s / etcd / kubectl",
-            "Helm / Kustomize / ArgoCD / FluxCD",
-            "Istio / Cilium / Kiali / Gateway API",
-            "cert-manager / Kyverno / External Secrets Operator",
+            "Kubernetes / K8s / K3s",
+            "Helm / Kustomize / ArgoCD",
+            "Istio / Kiali / Gateway API",
+            "External Secrets Operator",
             "Terraform / Ansible",
-            "Proxmox VE / OpenStack",
-            "AWS (CloudFront / Lambda / ECR / S3 / IAM / ACM / Secrets Manager) / GHCR / Huawei Cloud Container Engine",
-            "GitHub Actions / GitLab / Docker / Docker Compose",
+            "Proxmox VE / OpenStack (VPC / VPN / ELB / ACL / Security Groups / NAT / EIP)",
+            "VMware (NSX / Avi / Load Balancing)",
+            "Cisco (L2/L3, BGP, VLAN, IPv6)",
+            "AWS (CloudFront / Lambda / ECR / S3 / IAM / ACM / Secrets Manager) / GHCR / CCE",
+            "GitHub Actions / Docker (multi-stage builds) / Docker Compose",
             "Vector / Quickwit / Loki",
             "OpenTelemetry / OTel Collector / Grafana Tempo",
             "Prometheus / Grafana / Zabbix",
@@ -826,7 +830,7 @@ export function presetShared(): Pick<
             "NFS / Garage (S3)",
             "Cloudflare Tunnel / Tailscale",
             "Go / Python / Bash",
-            "Investigation / Troubleshooting",
+            "Incident investigation & root-cause analysis",
             "Linux / Debian / Ubuntu",
         ],
         certifications: [
@@ -853,15 +857,15 @@ export function presetShared(): Pick<
 export function sampleDataEN(): CVData {
     return {
         name: "Traipoap Hunthong",
-        title: "DevOps Engineer",
+        title: "Infrastructure Engineer | DevSecOps & Platform Engineering",
         location: "Nonthaburi, Thailand",
         ...presetShared(),
         summary:
-            "I have 6 years of experience, mainly in Cloud Infrastructure Operations, where I am responsible for production environments. My work includes network troubleshooting, incident management, and maintaining system stability.\nOn the DevOps side, I hold CKA and CKAD certifications from the Linux Foundation. I have also designed and built my own Kubernetes platform in a personal lab using Terraform, Ansible, K3s HA, and Argo CD.\nI have deployed a microservices application consisting of 10 services using Argo CD on Kubernetes. I have also built CI/CD pipelines with security scanning, centralized logging, and monitoring. In addition, I developed a disaster recovery solution on AWS.\nAlthough these DevOps projects are part of my personal lab rather than my company's production environment, I have independently designed, implemented, tested, and troubleshot them. These hands-on projects have given me a good understanding of the entire process, from infrastructure management to application deployment and operations.",
+            "Infrastructure and Network Operation with 6 years of experience in production infrastructure operations, private-cloud networking, incident management, and automation. CKA and CKAD certified, with hands-on experience building highly available Kubernetes platforms using Terraform, Ansible, and K3s. Experienced in implementing GitOps workflows, CI/CD pipelines with integrated security scanning, and cloud-native observability through personal infrastructure projects. Strong foundation in Linux, networking, infrastructure automation, and troubleshooting, seeking to contribute to DevSecOps and Platform Engineering projects.",
         experience: [
             {
                 id: uid(),
-                role: "Network Administrator (Tier-2 Support)",
+                role: "Network Administrator (Tier-2)",
                 company:
                     "360 Bizmate Co., Ltd. (NT, National Telecom)",
                 location: "",
@@ -869,37 +873,28 @@ export function sampleDataEN(): CVData {
                 end: "",
                 current: true,
                 description:
-                    "Owned Tier-2 incident escalation, with root-cause analysis, vendor/team coordination to keep SLAs.\nManage the Zabbix stack, including patching against published CVEs, proactive north-south monitoring (Zabbix → Telegram) catches issues east-west alerts miss, reducing MTTR.\nAutomated PSU (power supply) checks for network switches with Ansible, replacing daily manual checks.\nBuilt a scheduled hardware lifecycle automation (Google Apps Script): parses CSV license/EOL records, flags expirations, alerts via Telegram.\nExecuted system changes (load balancing, routing, VLAN) with configuration backups.\nResolved IPv6 policy conflicts by disabling auto-configuration (the IPv6 default) and restoring firewall compliance.\nWorked with the customer on integrating their systems with the cloud Load Balancer.\nTrained Tier-1 staff and prepared monthly operational reports.",
+                    "Owned the private-cloud network layer in day-2 operations: VMware NSX and VCF networking (NSX, Avi, IPsec VPN), and Cisco L2/L3 VLAN, routing (BGP), load balancing, IPv6 with configuration backups on every change.\nRan day-2 support for user-facing OpenStack services via a multi-tenant self-service portal (one per government agency): VPC, VPN, ELB, ACL, security groups, NAT, EIP.\nDelivered 99.99% hybrid-cloud and 99.95% multi-cloud uptime SLAs across GIN (Government Information Network), Public, and Private/VPN access, 24×7.\nOwned Tier-2 incident escalation, with root-cause analysis, vendor/team coordination to keep SLAs.\nManaged the Zabbix stack, including patching against published CVEs; proactive north-south monitoring catches issues east-west alerts miss, reducing MTTR.\nAutomated PSU (power supply) checks for network switches with Ansible, replacing daily manual checks.\nBuilt a scheduled hardware lifecycle automation (Google Apps Script): parses CSV license/EOL records, flags expirations, alerts via Telegram.\nExecuted system changes (load balancing, routing, VLAN) with configuration backups.\nResolved IPv6 policy conflicts by disabling auto-configuration (the IPv6 default) and restoring firewall compliance.\nWorked with the customer on integrating their systems with the cloud Load Balancer.\nTrained Tier-1 staff and prepared monthly utilization reports for NT.",
+            },
+            {
+                id: uid(),
+                role: "NOC (Network Operation Center)",
+                company:
+                    "360 Bizmate Co., Ltd. (NT, National Telecom)",
+                location: "",
+                start: "Oct 2020",
+                end: "Dec 2021",
+                current: false,
+                description:
+                    "Monitored a 5,000+ VM production environment across System, Network, and Security.\nHandled 85–100 tickets daily in a 24×7 support model: initial troubleshooting and root-cause identification, resolving where possible and escalating the rest to the Tier-2 Administrator.",
             },
         ],
         projects: [
             {
                 id: uid(),
-                name: "infra: K3s Platform on Proxmox",
-                link: "github.com/traipoap/infra",
+                name: "Cloud-native Infrastructure Engineering",
+                link: "github.com/traipoap/infra · github.com/traipoap/app · github.com/traipoap/argocd-bootstrap · portfolio.traipoap.com",
                 description:
-                    "Automated K3s platform: Terraform (VM templates, HCP remote state), Ansible (6 idempotent playbooks, kernel tuning), K3s HA (embedded etcd), Istio ambient, Gateway API, Argo CD GitOps via Helm.\nFrom-scratch provisioning in under an hour: super-node (HAProxy L7, NFS, S3), 3 control-plane nodes (etcd quorum), 3 workers; repeatable, torn down via terraform destroy.\nMulti-runtime support: crun as default, youki exposed as a RuntimeClass..",
-            },
-            {
-                id: uid(),
-                name: "app: Go/GIN + Astro Log Platform",
-                link: "app.traipoap.com · github.com/traipoap/app",
-                description:
-                    "Self-hosted log-search platform in a personal production environment: Go API (JWT, Quickwit, CSV export) and Astro dashboard.\nGitHub Actions CI/CD: Gitleaks secret scan, SonarQube SAST gate, path-filtered builds, Trivy CRITICAL/HIGH scans (SARIF), GHCR publish, Argo CD auto-deploy.",
-            },
-            {
-                id: uid(),
-                name: "gitops: ArgoCD GitOps",
-                link: "github.com/traipoap/argocd-bootstrap",
-                description:
-                    "Git as the source of truth: Argo CD reconciles cluster state and corrects configuration drift.\nDeployed Google's microservices-demo (10 services) as Argo CD applications on the Istio cluster, a real multi-service workload for mesh and observability validation.\nExternal Secrets Operator with AWS Secrets Manager, keeping credentials in-cluster, never in Git.\nImage Updater: new image versions → semver tag updates → auto-deploy.\nLimitRange defaults and schema validation for Argo CD Applications.\nObservability with Prometheus and Grafana; logs routed via Otel to Loki.",
-            },
-            {
-                id: uid(),
-                name: "aws: Multi-region Failover DR",
-                link: "github.com/traipoap/infra/tree/main/aws",
-                description:
-                    "Multi-region DR: K3s as the primary CloudFront origin, failing over on 4xx/5xx to a Go/Gin Lambda (ECR) and an S3 static site across ap-southeast-1/7, keeping app.traipoap.com up.\nMonthly origin-failover drills keep the DR path validated.\nTerraform modules for CloudFront, ECR, IAM, S3, ACM + CloudFront Function for clean-URL routing, OAC/SigV4 for private S3.",
+                    "End-to-end cloud-native platform built and run in a personal production environment: IaaS → Kubernetes → GitOps → CI/CD → observability → multi-region DR.\nK3s HA on Proxmox, fully automated with Terraform (VM templates, HCP remote state) + Ansible (6 idempotent playbooks): super-node (HAProxy L7, NFS, S3), 3 control-plane (etcd quorum), 3 workers provisioned from scratch in under an hour; repeatable, torn down via terraform destroy.\nGitOps: Argo CD as the single source of truth, correcting drift; Istio ambient mesh + Gateway API; External Secrets Operator (AWS Secrets Manager) so credentials never live in Git.\nCI/CD: GitHub Actions, Gitleaks, SonarQube SAST gate, Trivy vulnerability scan (CRITICAL/HIGH), GHCR publish, Argo CD auto-deploy; runs Google microservices-demo (10 services) as a real multi-service workload.\nContainerized the Go/GIN API, Astro dashboard, and portfolio with multi-stage Dockerfiles — Trivy-scanned images published to GHCR, deployed via Argo CD.\nObservability: Prometheus + Grafana, logs via Otel → Loki.\nMulti-region DR: K3s as primary CloudFront origin, failing over on 4xx/5xx to a S3 static site across ap-southeast-1/7, validated with monthly failover drills.",
             },
         ],
         education: [
@@ -930,7 +925,7 @@ export function sampleDataTH(): CVData {
         location: "นนทบุรี, ประเทศไทย",
         ...presetShared(),
         summary:
-            "ประสบการณ์ทำงานของผม 6 ปี ส่วนใหญ่อยู่ในด้าน Cloud Infrastructure Operations โดยรับผิดชอบระบบ Production เช่น การแก้ไขปัญหาเครือข่าย การจัดการ Incident และการดูแลความเสถียรของระบบ\nในส่วนของ DevOps ผมได้รับการรับรอง CKA และ CKAD จาก Linux Foundation และได้ลงมือออกแบบและสร้าง Kubernetes Platform ใน Lab ส่วนตัว โดยใช้ Terraform, Ansible, K3s HA และ Argo CD\nผมยังได้ทดลอง Deploy Microservices Application ที่มี 10 Services ผ่าน Argo CD บน Kubernetes รวมถึงสร้าง CI/CD Pipeline ที่มี Security Scanning, Centralized Logging และ Monitoring นอกจากนี้ยังพัฒนาระบบ Disaster Recovery บน AWS\nแม้โปรเจกต์ DevOps เหล่านี้จะเป็น Personal Lab ไม่ใช่ Production ของบริษัท แต่ผมได้ลงมือออกแบบ ติดตั้ง ทดสอบ และแก้ไขปัญหาด้วยตัวเอง ทำให้มีความเข้าใจตั้งแต่ Infrastructure ไปจนถึง Application Deployment และการดูแลระบบ",
+            "ประสบการณ์ทำงานของผม 6 ปี ส่วนใหญ่อยู่ในด้าน Cloud Infrastructure Operations และ Network Operations โดยรับผิดชอบระบบ Production เช่น การดูแล network layer ของ private cloud (VMware NSX, VCF, Cisco L2/L3, BGP) การแก้ไขปัญหาเครือข่าย การจัดการ Incident และการดูแลความเสถียรของระบบ\nในส่วนของ DevOps ผมได้รับการรับรอง CKA และ CKAD จาก Linux Foundation และได้ลงมือออกแบบและสร้าง Kubernetes Platform ใน Lab ส่วนตัว โดยใช้ Terraform, Ansible, K3s HA และ Argo CD\nผมยังได้ทดลอง Deploy Microservices Application ที่มี 10 Services ผ่าน Argo CD บน Kubernetes รวมถึงสร้าง CI/CD Pipeline ที่มี Security Scanning, Centralized Logging และ Monitoring นอกจากนี้ยังพัฒนาระบบ Disaster Recovery บน AWS\nแม้โปรเจกต์ DevOps เหล่านี้จะเป็น Personal Lab ไม่ใช่ Production ของบริษัท แต่ผมได้ลงมือออกแบบ ติดตั้ง ทดสอบ และแก้ไขปัญหาด้วยตัวเอง ทำให้มีความเข้าใจตั้งแต่ Infrastructure ไปจนถึง Application Deployment และการดูแลระบบ",
         experience: [
             {
                 id: uid(),
@@ -942,37 +937,28 @@ export function sampleDataTH(): CVData {
                 end: "",
                 current: true,
                 description:
-                    "ดูแลเหตุขัดข้องระดับ Tier-2 วิเคราะห์สาเหตุที่แท้จริง และประสานทีมภายใน/หน่วยงานภายนอกให้ปิดงานได้ตาม SLA\nดูแลระบบ Zabbix และเฝ้าระวังเชิงรุก, จับปัญหาแฝงฝั่ง North-South ที่ระบบการแจ้งเตือนฝั่ง East-West มองไม่เห็น แจ้งเตือนผ่าน Telegram ช่วยลด MTTR และติดตั้ง patch ตามช่องโหว่ (CVE) ที่ประกาศออกมา\nใช้ Ansible ตรวจสอบ Power supply ของอุปกรณ์ Network switch อัตโนมัติ แทนการ manual\nพัฒนาระบบติดตาม Hardware License และ EOL ด้วย Google Apps Script โดยประมวลผล CSV ตาม schedule ตรวจ License ใกล้หมดอายุและอุปกรณ์ใกล้สิ้นสุดการ Support โดยแจ้งเตือนผ่าน Telegram\nดำเนินการเปลี่ยนแปลงระบบ (change) เช่น Load-Balancing, Routing, VLAN พร้อม Backup configure\nแก้ไข Policy conflict IPv6 โดยปิด auto-configuration ที่เป็นค่าเริ่มของของ IPv6 ทำให้ firewall เป็นไปตามข้อกำหนดความปลอดภัย\nเข้าประชุมกับลูกค้าหารือการ Integrate ระบบของลูกค้ากับระบบ Load-Balance ในระบบ Cloud\nถ่ายทอดความรู้ให้ทีม Tier-1 และจัดทำรายงานประจำเดือน",
+                    "ดูแล network layer ของ private cloud แบบ day-2: VMware NSX และ VCF networking (NSX, Avi, IPsec VPN) และ Cisco L2/L3 VLAN, routing (BGP), load balancing, IPv6 พร้อม backup configuration ทุกครั้งที่เปลี่ยน\nดูแล service ฝั่งผู้ใช้บน OpenStack ผ่าน multi-tenant self-service portal (แยกตามหน่วยงานราชการ): VPC, VPN, ELB, ACL, security group, NAT, EIP\nรักษา uptime SLA 99.99% (Hybrid-Cloud) และ 99.95% (Multi-Cloud) ผ่าน network access หลากทาง (GIN, Public, Private/VPN) รองรับ 24×7\nดูแลเหตุขัดข้องระดับ Tier-2 วิเคราะห์สาเหตุที่แท้จริง และประสานทีมภายใน/หน่วยงานภายนอกให้ปิดงานได้ตาม SLA\nดูแลระบบ Zabbix และเฝ้าระวังเชิงรุก, จับปัญหาแฝงฝั่ง North-South ที่ระบบการแจ้งเตือนฝั่ง East-West มองไม่เห็น แจ้งเตือนผ่าน Telegram ช่วยลด MTTR และติดตั้ง patch ตามช่องโหว่ (CVE) ที่ประกาศออกมา\nใช้ Ansible ตรวจสอบ Power supply ของอุปกรณ์ Network switch อัตโนมัติ แทนการ manual\nพัฒนาระบบติดตาม Hardware License และ EOL ด้วย Google Apps Script โดยประมวลผล CSV ตาม schedule ตรวจ License ใกล้หมดอายุและอุปกรณ์ใกล้สิ้นสุดการ Support โดยแจ้งเตือนผ่าน Telegram\nดำเนินการเปลี่ยนแปลงระบบ (change) เช่น Load-Balancing, Routing, VLAN พร้อม Backup configuration\nแก้ไข Policy conflict IPv6 โดยปิด auto-configuration ที่เป็นค่าเริ่มต้นของ IPv6 ทำให้ firewall เป็นไปตามข้อกำหนดความปลอดภัย\nเข้าประชุมกับลูกค้าหารือการ Integrate ระบบของลูกค้ากับระบบ Load Balancer ในระบบ Cloud\nถ่ายทอดความรู้ให้ทีม Tier-1 และจัดทำรายงานประจำเดือน (operational + utilization) ส่งให้ NT",
+            },
+            {
+                id: uid(),
+                role: "NOC (Network Operation Center)",
+                company:
+                    "บริษัท 360 Bizmate จำกัด (NT, กสท โทรคมนาคม)",
+                location: "",
+                start: "ต.ค. 2020",
+                end: "ธ.ค. 2021",
+                current: false,
+                description:
+                    "เฝ้าระวังระบบ Production ขนาด 5,000+ VM ทั้ง System, Network และ Security\nดูแล ticket 85–100 ต่อวัน แบบ 24×7: ตรวจหาสาเหตุเบื้องต้น วิเคราะห์ root cause แก้ไขได้เองเมื่อทำได้ และส่งต่อให้ Tier-2 Administrator เมื่อเกินขอบเขต",
             },
         ],
         projects: [
             {
                 id: uid(),
-                name: "infra: K3s Platform บน Proxmox",
-                link: "github.com/traipoap/infra",
+                name: "Cloud-native Infrastructure Engineering",
+                link: "github.com/traipoap/infra · github.com/traipoap/app · github.com/traipoap/argocd-bootstrap · portfolio.traipoap.com",
                 description:
-                    "สร้าง K3s platform แบบอัตโนมัติ: Terraform (VM templates, state บน HCP Terraform), Ansible (6 playbooks, kernel tuning), K3s HA (embedded etcd), Istio ambient, Gateway API และ ArgoCD สำหรับ GitOps\nติดตั้งจากศูนย์ได้ภายใน 1 ชั่วโมง: super-node (HAProxy L7, NFS, S3), control plane 3 โหนด (etcd quorum), worker 3 โหนด สร้างซ้ำ/รื้อด้วย terraform destroy\nรองรับ container runtime หลายตัว, ใช้ crun เป็นค่าเริ่มต้น และ youki เป็น RuntimeClass.",
-            },
-            {
-                id: uid(),
-                name: "app: Go/GIN + Astro Log Platform",
-                link: "app.traipoap.com · github.com/traipoap/app",
-                description:
-                    "พัฒนา log search platform บน Go API (JWT, Quickwit, CSV export) กับ Astro dashboard\nCI/CD ด้วย GitHub Actions: Gitleaks สแกน secret, SonarQube SAST, build เฉพาะส่วนที่เปลี่ยน, Trivy สแกน CRITICAL/HIGH (SARIF), push GHCR แล้ว ArgoCD deploy อัตโนมัติ",
-            },
-            {
-                id: uid(),
-                name: "gitops: ArgoCD GitOps",
-                link: "github.com/traipoap/argocd-bootstrap",
-                description:
-                    "ใช้ Git เป็น source of truth ของคลัสเตอร์, ArgoCD ซิงก์สถานะต่อเนื่องและแก้ configuration drift อัตโนมัติ\nรัน Google microservices-demo (10 services) เป็น Argo CD Application บนคลัสเตอร์ Istio, workload multi-service จริงสำหรับตรวจสอบ service mesh และ observability\nเชื่อม External Secrets Operator กับ AWS Secrets Manager, credentials เข้าคลัสเตอร์โดยไม่เก็บใน Git\nArgoCD Image Updater, ตรวจ image ใหม่ อัปเดต tag ตาม semver และ deploy อัตโนมัติ\nกำหนด LimitRange defaults และ schema validation สำหรับ ArgoCD Application\nObservability ด้วย Prometheus และ Grafana ส่ง log ผ่าน Otel ไปยัง Loki",
-            },
-            {
-                id: uid(),
-                name: "aws: Multi-region Failover DR",
-                link: "github.com/traipoap/infra/tree/main/aws",
-                description:
-                    "ระบบ DR ข้าม region: K3s เป็น origin หลักของ CloudFront เมื่อได้ 4xx/5xx failover ไปยัง Lambda (Go/Gin บน ECR) และ static build บน S3 ใน ap-southeast-1/7 ให้ app.traipoap.com ทำงานต่อได้\nซ้อม origin failover รายเดือน ให้มั่นใจว่าเส้นทาง DR ใช้งานได้จริง\nTerraform modules สำหรับ CloudFront, ECR, IAM, S3, ACM พร้อม CloudFront Function (clean-URL routing) และ OAC/SigV4 เข้า S3 แบบส่วนตัว",
+                    "สร้างและรันแพลตฟอร์ม Cloud-native แบบ end-to-end ใน personal production environment: IaaS → Kubernetes → GitOps → CI/CD → observability → multi-region DR\nK3s HA บน Proxmox อัตโนมัติด้วย Terraform (VM templates, HCP remote state) + Ansible (6 playbooks): super-node (HAProxy L7, NFS, S3), control plane 3 โหนด (etcd quorum), worker 3 โหนด ติดตั้งจากศูนย์ในต่ำกว่า 1 ชั่วโมง สร้างซ้ำ/รื้อได้ด้วย terraform destroy\nGitOps: Argo CD เป็น source of truth ซิงก์สถานะและแก้ configuration drift อัตโนมัติ; Istio ambient mesh + Gateway API; External Secrets Operator (AWS Secrets Manager) credentials ไม่เก็บใน Git\nCI/CD: GitHub Actions Gitleaks สแกน secret, SonarQube SAST gate, Trivy สแกน vulnerability (CRITICAL/HIGH), publish GHCR แล้ว Argo CD deploy อัตโนมัติ รัน Google microservices-demo (10 services) เป็น workload จริง\nสร้าง Dockerfile แบบ multi-stage สำหรับ Go/GIN API, Astro dashboard และ portfolio — สแกน image ด้วย Trivy, publish GHCR แล้ว deploy ผ่าน Argo CD\nObservability: Prometheus + Grafana, ส่ง log ผ่าน Otel ไปยัง Loki; log-search platform ส่วนตัว (Go/GIN API + Quickwit, Astro dashboard)\nMulti-region DR: K3s เป็น origin หลักของ CloudFront เมื่อได้ 4xx/5xx failover ไปยัง Lambda (ECR) + S3 static site ใน ap-southeast-1/7 พร้อมซ้อม failover รายเดือน",
             },
         ],
         education: [

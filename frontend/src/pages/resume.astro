@@ -350,9 +350,9 @@ import "../styles/cv.css";
                         <button
                             type="button"
                             class="cv-pagebreak"
-                            data-break="Profile"
+                            data-break="Professional Summary"
                             aria-pressed="false"
-                            title="Start the Profile section on a new page"
+                            title="Start the Professional Summary section on a new page"
                         >
                             ⏎ New page
                         </button>
@@ -400,7 +400,7 @@ import "../styles/cv.css";
                     <div class="cv-card-head">
                         <div>
                             <h2>
-                                Projects
+                                Personal Projects
                                 <span class="cv-count" id="count-projects">
                                     0
                                 </span>
@@ -410,7 +410,7 @@ import "../styles/cv.css";
                         <button
                             type="button"
                             class="cv-pagebreak"
-                            data-break="Projects"
+                            data-break="Personal Projects"
                             aria-pressed="false"
                             title="Start this section on a new page"
                         >
@@ -530,7 +530,7 @@ import "../styles/cv.css";
                         <button
                             type="button"
                             class="cv-pagebreak"
-                            data-break="Certifications"
+                            data-break="Licenses & Certifications"
                             aria-pressed="false"
                             title="Start this section on a new page"
                         >
@@ -1795,7 +1795,7 @@ import "../styles/cv.css";
                     }
                 } else if (action === "save") {
                     const raw = window.prompt(
-                        "ตั้งชื่อเวอร์ชันนี้ (เช่น DevOps, General, Thai)",
+                        "ตั้งชื่อเวอร์ชันนี้ (Resume, DevSecOps, DevOps, Infrastructure)",
                         activeName ?? "",
                     );
                     if (raw === null) return;
