@@ -296,6 +296,12 @@ function appendRun(target: HTMLElement, run: Measured[]): void {
     else nodes.forEach((n) => target.append(n));
 }
 
+function mkColumns(main: Node, side: Node): HTMLElement {
+    const cols = el("div", { class: "cv-cols" });
+    cols.append(main, side);
+    return cols;
+}
+
 // Group a page's units back into <section> blocks; a section that
 // continues onto a new page simply re-opens without its heading.
 function renderSectioned(ms: Measured[]): Node[] {
@@ -387,14 +393,58 @@ function buildSheetHead(data: CVData): HTMLElement | null {
     return head;
 }
 
+// ── Shared section primitives ─────────────────────────────
+function mkSec(
+    col: Sec["col"],
+    title: string,
+    kind: Sec["kind"],
+    nodes: Node[],
+): Sec {
+    return { col, title, kind, nodes };
+}
+
+function bulletList(lines: string[]): HTMLElement {
+    const ul = el("ul", { class: "cv-bullets" });
+    for (const l of lines) ul.append(el("li", null, l));
+    return ul;
+}
+
+function companyPart(
+    text: string | undefined,
+    primary: string | undefined,
+): Node | null {
+    return text
+        ? el("span", { class: "cv-entry-company" }, (primary ? " · " : "") + text)
+        : null;
+}
+
+function entryHead(
+    main: Node,
+    start: string,
+    end: string,
+    current?: boolean,
+): HTMLElement {
+    const headLine = el("div", { class: "cv-entry-head" });
+    headLine.append(main);
+    const date = entryDate(start, end, current);
+    if (date) headLine.append(el("span", { class: "cv-entry-date" }, date));
+    return headLine;
+}
+
+function pairRow(name: string, meta: string | null): HTMLElement {
+    return el(
+        "div",
+        { class: "cv-pair" },
+        el("span", { class: "cv-pair-name" }, name),
+        meta ? el("span", { class: "cv-pair-meta" }, meta) : null,
+    );
+}
+
 function buildProfile(data: CVData): Sec | null {
     if (!data.summary.trim()) return null;
-    return {
-        col: "main",
-        title: "Professional Summary",
-        kind: "single",
-        nodes: [el("p", { class: "cv-para" }, data.summary.trim())],
-    };
+    return mkSec("main", "Professional Summary", "single", [
+        el("p", { class: "cv-para" }, data.summary.trim()),
+    ]);
 }
 
 function buildExperience(data: CVData): Sec | null {
@@ -403,59 +453,43 @@ function buildExperience(data: CVData): Sec | null {
     const list: Node[] = [];
     for (const e of items) {
         const item = el("div", { class: "cv-entry" });
-        const headLine = el("div", { class: "cv-entry-head" });
-        headLine.append(
-            el(
-                "span",
-                { class: "cv-entry-main" },
-                e.role && el("strong", { class: "cv-entry-role" }, e.role),
-                e.company &&
-                    el(
-                        "span",
-                        { class: "cv-entry-company" },
-                        (e.role ? " · " : "") + e.company,
-                    ),
-                e.location &&
-                    el("span", { class: "cv-entry-loc" }, " · " + e.location),
-            ),
-            entryDate(e.start, e.end, e.current) &&
+        item.append(
+            entryHead(
                 el(
                     "span",
-                    { class: "cv-entry-date" },
-                    entryDate(e.start, e.end, e.current),
+                    { class: "cv-entry-main" },
+                    e.role && el("strong", { class: "cv-entry-role" }, e.role),
+                    companyPart(e.company, e.role),
+                    e.location &&
+                        el("span", { class: "cv-entry-loc" }, " · " + e.location),
                 ),
+                e.start,
+                e.end,
+                e.current,
+            ),
         );
-        item.append(headLine);
         const lines = bullets(e.description);
-        if (lines.length) {
-            const ul = el("ul", { class: "cv-bullets" });
-            for (const l of lines) ul.append(el("li", null, l));
-            item.append(ul);
-        }
+        if (lines.length) item.append(bulletList(lines));
         list.push(item);
     }
-    return { col: "main", title: "Experience", kind: "entry", nodes: list };
+    return mkSec("main", "Experience", "entry", list);
 }
 
 function projectMain(p: ProjectItem): Node {
-    const nodes: Node[] = [];
-    if (p.name) nodes.push(el("strong", { class: "cv-entry-role" }, p.name));
-    if (p.link)
-        nodes.push(
-            el("span", { class: "cv-entry-company" }, (p.name ? " · " : "") + p.link),
-        );
-    return el("span", { class: "cv-entry-main" }, ...nodes);
+    return el(
+        "span",
+        { class: "cv-entry-main" },
+        p.name && el("strong", { class: "cv-entry-role" }, p.name),
+        companyPart(p.link, p.name),
+    );
 }
 
 function projectDesc(p: ProjectItem): Node | null {
     if (!p.description.trim()) return null;
     const pLines = bullets(p.description);
-    if (pLines.length > 1) {
-        const ul = el("ul", { class: "cv-bullets" });
-        for (const l of pLines) ul.append(el("li", null, l));
-        return ul;
-    }
-    return el("p", { class: "cv-entry-desc" }, p.description.trim());
+    return pLines.length > 1
+        ? bulletList(pLines)
+        : el("p", { class: "cv-entry-desc" }, p.description.trim());
 }
 
 function buildProjectItem(p: ProjectItem): Node {
@@ -473,7 +507,7 @@ function buildProjects(data: CVData): Sec | null {
     if (!items.length) return null;
     const list: Node[] = [];
     for (const p of items) list.push(buildProjectItem(p));
-    return { col: "main", title: "Personal Projects", kind: "entry", nodes: list };
+    return mkSec("main", "Personal Projects", "entry", list);
 }
 
 function buildEducation(data: CVData): Sec | null {
@@ -482,37 +516,25 @@ function buildEducation(data: CVData): Sec | null {
     );
     if (!items.length) return null;
     const list: Node[] = [];
-    for (const e of items) {
+    for (const e of items)
         list.push(
             el(
                 "div",
                 { class: "cv-entry" },
-                el(
-                    "div",
-                    { class: "cv-entry-head" },
+                entryHead(
                     el(
                         "span",
                         { class: "cv-entry-main" },
                         e.degree &&
                             el("strong", { class: "cv-entry-role" }, e.degree),
-                        e.school &&
-                            el(
-                                "span",
-                                { class: "cv-entry-company" },
-                                (e.degree ? " · " : "") + e.school,
-                            ),
+                        companyPart(e.school, e.degree),
                     ),
-                    entryDate(e.start, e.end) &&
-                        el(
-                            "span",
-                            { class: "cv-entry-date" },
-                            entryDate(e.start, e.end),
-                        ),
+                    e.start,
+                    e.end,
                 ),
             ),
         );
-    }
-    return { col: "side", title: "Education", kind: "entry", nodes: list };
+    return mkSec("side", "Education", "entry", list);
 }
 
 function buildSkills(data: CVData): Sec | null {
@@ -520,23 +542,14 @@ function buildSkills(data: CVData): Sec | null {
     const chips = el("div", { class: "cv-chips" });
     for (const s of data.skills)
         chips.append(el("span", { class: "cv-chip" }, s));
-    return { col: "side", title: "Skills", kind: "single", nodes: [chips] };
+    return mkSec("side", "Skills", "single", [chips]);
 }
 
 function buildLanguages(data: CVData): Sec | null {
     const items = data.languages.filter((l) => l.name || l.level);
     if (!items.length) return null;
-    const pairs: Node[] = [];
-    for (const l of items)
-        pairs.push(
-            el(
-                "div",
-                { class: "cv-pair" },
-                el("span", { class: "cv-pair-name" }, l.name || "—"),
-                l.level ? el("span", { class: "cv-pair-meta" }, l.level) : null,
-            ),
-        );
-    return { col: "side", title: "Languages", kind: "pair", nodes: pairs };
+    const pairs: Node[] = items.map((l) => pairRow(l.name || "—", l.level || null));
+    return mkSec("side", "Languages", "pair", pairs);
 }
 
 function buildCertifications(data: CVData): Sec | null {
@@ -544,28 +557,12 @@ function buildCertifications(data: CVData): Sec | null {
         (c) => c.name || c.issuer || c.year,
     );
     if (!items.length) return null;
-    const pairs: Node[] = [];
-    for (const c of items)
-        pairs.push(
-            el(
-                "div",
-                { class: "cv-pair" },
-                el("span", { class: "cv-pair-name" }, c.name || "—"),
-                [c.issuer, c.year].filter(Boolean).length
-                    ? el(
-                          "span",
-                          { class: "cv-pair-meta" },
-                          [c.issuer, c.year].filter(Boolean).join(" · "),
-                      )
-                    : null,
-            ),
-        );
-    return {
-        col: "side",
-        title: "Licenses & Certifications",
-        kind: "pair",
-        nodes: pairs,
+    const certMeta = (c: CertificationItem): string | null => {
+        const parts = [c.issuer, c.year].filter(Boolean);
+        return parts.length ? parts.join(" · ") : null;
     };
+    const pairs: Node[] = items.map((c) => pairRow(c.name || "—", certMeta(c)));
+    return mkSec("side", "Licenses & Certifications", "pair", pairs);
 }
 
 // ── Layout, measurement, pagination ──────────────────────────────
@@ -640,13 +637,11 @@ function paginateColumn(
     const measureBox = el("div", { class: "cv-measure" });
     if (headNode) measureBox.append(headNode);
     if (modern) {
-        const cols = el("div", { class: "cv-cols" });
         const mainC = el("div", { class: "cv-col-main" });
         attachMeasured(mainC, mainSecs, mainUnits);
         const sideC = el("div", { class: "cv-col-side" });
         attachMeasured(sideC, sideSecs, sideUnits);
-        cols.append(mainC, sideC);
-        measureBox.append(cols);
+        measureBox.append(mkColumns(mainC, sideC));
     } else {
         attachMeasured(measureBox, secs, singleUnits);
     }
@@ -692,13 +687,11 @@ function renderPages(
         page.append(el("span", { class: "cv-a4-num" }, String(k + 1)));
         if (k === 0 && headNode) page.append(headNode);
         if (modern) {
-            const cols = el("div", { class: "cv-cols" });
             const mainC = el("div", { class: "cv-col-main" });
             mainC.append(...renderSectioned(mainPages[k] ?? []));
             const sideC = el("div", { class: "cv-col-side" });
             sideC.append(...renderSectioned(sidePages[k] ?? []));
-            cols.append(mainC, sideC);
-            page.append(cols);
+            page.append(mkColumns(mainC, sideC));
         } else {
             page.append(...renderSectioned(mainPages[k] ?? []));
         }
@@ -854,12 +847,27 @@ export function presetShared(): Pick<
     };
 }
 
+type SampleContent = Pick<
+    CVData,
+    | "name"
+    | "title"
+    | "location"
+    | "summary"
+    | "experience"
+    | "projects"
+    | "education"
+    | "languages"
+>;
+
+function sampleData(c: SampleContent): CVData {
+    return { ...presetShared(), ...c };
+}
+
 export function sampleDataEN(): CVData {
-    return {
+    return sampleData({
         name: "Traipoap Hunthong",
         title: "Infrastructure Engineer | DevSecOps & Platform Engineering",
         location: "Nonthaburi, Thailand",
-        ...presetShared(),
         summary:
             "Infrastructure and Network Operation with 6 years of experience in production infrastructure operations, private-cloud networking, incident management, and automation. CKA and CKAD certified, with hands-on experience building highly available Kubernetes platforms using Terraform, Ansible, and K3s. Experienced in implementing GitOps workflows, CI/CD pipelines with integrated security scanning, and cloud-native observability through personal infrastructure projects. Strong foundation in Linux, networking, infrastructure automation, and troubleshooting, seeking to contribute to DevSecOps and Platform Engineering projects.",
         experience: [
@@ -914,16 +922,15 @@ export function sampleDataEN(): CVData {
                 level: "Working proficiency",
             },
         ],
-    };
+    });
 }
 
 // ── Preset: same profile, Thai wording ────────────────────────────
 export function sampleDataTH(): CVData {
-    return {
+    return sampleData({
         name: "ไตรภพ หุ่นทอง",
         title: "DevOps Engineer",
         location: "นนทบุรี, ประเทศไทย",
-        ...presetShared(),
         summary:
             "ประสบการณ์ทำงานของผม 6 ปี ส่วนใหญ่อยู่ในด้าน Cloud Infrastructure Operations และ Network Operations โดยรับผิดชอบระบบ Production เช่น การดูแล network layer ของ private cloud (VMware NSX, VCF, Cisco L2/L3, BGP) การแก้ไขปัญหาเครือข่าย การจัดการ Incident และการดูแลความเสถียรของระบบ\nในส่วนของ DevOps ผมได้รับการรับรอง CKA และ CKAD จาก Linux Foundation และได้ลงมือออกแบบและสร้าง Kubernetes Platform ใน Lab ส่วนตัว โดยใช้ Terraform, Ansible, K3s HA และ Argo CD\nผมยังได้ทดลอง Deploy Microservices Application ที่มี 10 Services ผ่าน Argo CD บน Kubernetes รวมถึงสร้าง CI/CD Pipeline ที่มี Security Scanning, Centralized Logging และ Monitoring นอกจากนี้ยังพัฒนาระบบ Disaster Recovery บน AWS\nแม้โปรเจกต์ DevOps เหล่านี้จะเป็น Personal Lab ไม่ใช่ Production ของบริษัท แต่ผมได้ลงมือออกแบบ ติดตั้ง ทดสอบ และแก้ไขปัญหาด้วยตัวเอง ทำให้มีความเข้าใจตั้งแต่ Infrastructure ไปจนถึง Application Deployment และการดูแลระบบ",
         experience: [
@@ -978,5 +985,5 @@ export function sampleDataTH(): CVData {
                 level: "สื่อสารเพื่อการทำงาน",
             },
         ],
-    };
+    });
 }
