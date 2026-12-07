@@ -451,6 +451,10 @@
     color: #334155;
 }
 
+.cv-para + .cv-para {
+    margin-top: 8px;
+}
+
 .cv-entry {
     margin-bottom: 12px;
 }

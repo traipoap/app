@@ -441,10 +441,15 @@ function pairRow(name: string, meta: string | null): HTMLElement {
 }
 
 function buildProfile(data: CVData): Sec | null {
-    if (!data.summary.trim()) return null;
-    return mkSec("main", "Summary", "single", [
-        el("p", { class: "cv-para" }, data.summary.trim()),
-    ]);
+    const text = data.summary.trim();
+    if (!text) return null;
+    // Split on newlines so multi-paragraph summaries render as separate <p>s.
+    const nodes: Node[] = [];
+    for (const para of text.split("\n")) {
+        const t = para.trim();
+        if (t) nodes.push(el("p", { class: "cv-para" }, t));
+    }
+    return mkSec("main", "Summary", "single", nodes);
 }
 
 function buildExperience(data: CVData): Sec | null {
@@ -805,26 +810,26 @@ export function presetShared(): Pick<
         github: "github.com/traipoap",
         linkedin: "linkedin.com/in/traipoap",
         skills: [
-            "Kubernetes / K8s / K3s",
-            "Helm / Kustomize / ArgoCD",
-            "Istio / Kiali / Gateway API",
+            "Kubernetes", "K8s", "K3s",
+            "Helm", "Kustomize", "ArgoCD",
+            "Istio", "Kiali", "Gateway API",
             "External Secrets Operator",
-            "Terraform / Ansible",
-            "Proxmox VE / OpenStack (VPC / VPN / ELB / ACL / Security Groups / NAT / EIP)",
-            "VMware (NSX / Avi / Load Balancing)",
-            "Cisco (L2/L3, BGP, VLAN, IPv6)",
-            "AWS (CloudFront / Lambda / ECR / S3 / IAM / ACM / Secrets Manager) / GHCR / CCE",
-            "GitHub Actions / Docker (multi-stage builds) / Docker Compose",
-            "Vector / Quickwit / Loki",
-            "OpenTelemetry / OTel Collector / Grafana Tempo",
-            "Prometheus / Grafana / Zabbix",
-            "Trivy / Gitleaks / SonarQube",
-            "HAProxy / Keepalived / WAF",
-            "NFS / Garage (S3)",
-            "Cloudflare Tunnel / Tailscale",
-            "Go / Python / Bash",
+            "Terraform", "Ansible",
+            "Proxmox VE", "OpenStack", "VPC", "VPN", "ELB", "ACL", "Security Groups", "NAT", "EIP",
+            "VMware (NSX", "Avi", "Load Balancing)",
+            "Cisco (L2/L3, BGP, VLAN, IP)",
+            "AWS", "CloudFront", "Lambda", "ECR", "S3", "IAM", "ACM", "Secrets Manager", "GHCR", "CCE",
+            "GitHub Actions", "Docker (multi-stage builds)", "Docker Compose",
+            "Vector", "Quickwit", "Loki",
+            "OTel Collector", "Grafana Tempo",
+            "Prometheus", "Grafana", "Zabbix",
+            "Trivy", "Gitleaks", "SonarQube",
+            "HAProxy", "Keepalived", "WAF",
+            "NFS", "Garage (S3)",
+            "Cloudflare Tunnel", "Tailscale",
+            "Go", "Python", "Bash",
             "Incident investigation & root-cause analysis",
-            "Linux / Debian / Ubuntu",
+            "Linux", "Debian", "Ubuntu",
         ],
         certifications: [
             {
@@ -866,10 +871,10 @@ function sampleData(c: SampleContent): CVData {
 export function sampleDataEN(): CVData {
     return sampleData({
         name: "Traipoap Hunthong",
-        title: "Infrastructure Engineer | DevSecOps & Infrastructure Platform Engineering",
+        title: "Infrastructure Engineer | Cloud-Native Platforms | DevSecOps",
         location: "Nonthaburi, Thailand",
         summary:
-            "Infrastructure and Network Operations Engineer with 6+ years of experience in production infrastructure operations, private cloud networking, incident management, and automation. CKA and CKAD certified, with hands-on experience designing and operating highly available Kubernetes platforms using Terraform, Ansible, and K3s. Built GitOps workflows, CI/CD pipelines with integrated security scanning, and cloud-native observability solutions through self-managed infrastructure projects. Strong foundation in Linux, networking, infrastructure automation, and troubleshooting, with a focus on transitioning into DevSecOps and Infrastructure Platform Engineering.",
+            "Infrastructure and Network Operations Engineer with 6+ years of experience in production infrastructure operations, private cloud networking, incident management, and automation. CKA and CKAD certified, with hands-on experience building highly available Kubernetes platforms using Terraform, Ansible, and K3s.\nExperienced in building GitOps workflows, CI/CD pipelines with integrated security scanning, containerized applications, and cloud-native monitoring and logging through self-managed infrastructure projects. Strong foundation in Linux, networking, hybrid cloud infrastructure, and troubleshooting, with a focus on DevSecOps and Infrastructure Platform Engineering.",
         experience: [
             {
                 id: uid(),
