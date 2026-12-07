@@ -827,63 +827,100 @@ import "../styles/cv.css";
             return el("label", { class: "cv-check" }, input, label);
         }
 
-        function renderExperience() {
-            const box = document.getElementById("experienceEntries");
+        type InputExtra = Partial<
+            Pick<HTMLInputElement, "disabled" | "inputMode" | "maxLength">
+        >;
+
+        function fieldInput(
+            list: string,
+            index: number,
+            field: string,
+            placeholder: string,
+            value: string,
+            extra?: InputExtra,
+        ): HTMLInputElement {
+            return Object.assign(textInput(list, index, field, placeholder), {
+                value,
+                ...extra,
+            });
+        }
+
+        function fieldBlock(label: string, input: Node): HTMLElement {
+            return el(
+                "div",
+                { class: "cv-field" },
+                el("label", null, label),
+                input,
+            );
+        }
+
+        function renderList<T>(
+            boxId: string,
+            items: T[],
+            emptyMsg: string,
+            render: (item: T, i: number) => Node,
+        ): void {
+            const box = document.getElementById(boxId);
             if (!box) return;
-            box.replaceChildren(
-                ...data.experience.map((e, i) =>
+            box.replaceChildren(...items.map(render));
+            if (!box.childElementCount)
+                box.append(el("p", { class: "entry-empty" }, emptyMsg));
+        }
+
+        function renderExperience() {
+            renderList(
+                "experienceEntries",
+                data.experience,
+                "No positions yet — add your most recent role first.",
+                (e, i) =>
                     entryShell(
                         "experience",
                         i,
                         fieldRow(
                             "Role",
-                            Object.assign(
-                                textInput(
-                                    "experience",
-                                    i,
-                                    "role",
-                                    "Site Reliability Engineer",
-                                ),
-                                { value: e.role },
+                            fieldInput(
+                                "experience",
+                                i,
+                                "role",
+                                "Site Reliability Engineer",
+                                e.role,
                             ),
                             "Company",
-                            Object.assign(
-                                textInput(
-                                    "experience",
-                                    i,
-                                    "company",
-                                    "Acme Corp",
-                                ),
-                                { value: e.company },
+                            fieldInput(
+                                "experience",
+                                i,
+                                "company",
+                                "Acme Corp",
+                                e.company,
                             ),
                         ),
                         fieldRow(
                             "Location",
-                            Object.assign(
-                                textInput(
-                                    "experience",
-                                    i,
-                                    "location",
-                                    "Bangkok",
-                                ),
-                                { value: e.location },
+                            fieldInput(
+                                "experience",
+                                i,
+                                "location",
+                                "Bangkok",
+                                e.location,
                             ),
                         ),
                         fieldRow(
                             "Start",
-                            Object.assign(
-                                textInput("experience", i, "start", "Jan 2022"),
-                                { value: e.start },
+                            fieldInput(
+                                "experience",
+                                i,
+                                "start",
+                                "Jan 2022",
+                                e.start,
                             ),
                             "End",
-                            Object.assign(
-                                textInput(
-                                    "experience",
-                                    i,
-                                    "end",
-                                    "Dec 2024 (leave empty if current)",
-                                ),
-                                { value: e.end, disabled: e.current },
+                            fieldInput(
+                                "experience",
+                                i,
+                                "end",
+                                "Dec 2024 (leave empty if current)",
+                                e.end,
+                                { disabled: e.current },
                             ),
                         ),
                         checkboxInput(
@@ -893,10 +930,8 @@ import "../styles/cv.css";
                             e.current,
                             "Currently work here",
                         ),
-                        el(
-                            "div",
-                            { class: "cv-field" },
-                            el("label", null, "Highlights (one per line)"),
+                        fieldBlock(
+                            "Highlights (one per line)",
                             Object.assign(
                                 textareaInput(
                                     "experience",
@@ -908,52 +943,38 @@ import "../styles/cv.css";
                             ),
                         ),
                     ),
-                ),
             );
-            if (!box.childElementCount)
-                box.append(
-                    el(
-                        "p",
-                        { class: "entry-empty" },
-                        "No positions yet — add your most recent role first.",
-                    ),
-                );
         }
 
         function renderProjects() {
-            const box = document.getElementById("projectEntries");
-            if (!box) return;
-            box.replaceChildren(
-                ...data.projects.map((p, i) =>
+            renderList(
+                "projectEntries",
+                data.projects,
+                "No projects yet — OSS, side projects, or things you shipped.",
+                (p, i) =>
                     entryShell(
                         "projects",
                         i,
                         fieldRow(
                             "Project",
-                            Object.assign(
-                                textInput(
-                                    "projects",
-                                    i,
-                                    "name",
-                                    "LUMINA Log Platform",
-                                ),
-                                { value: p.name },
+                            fieldInput(
+                                "projects",
+                                i,
+                                "name",
+                                "LUMINA Log Platform",
+                                p.name,
                             ),
                             "Link",
-                            Object.assign(
-                                textInput(
-                                    "projects",
-                                    i,
-                                    "link",
-                                    "github.com/you/project",
-                                ),
-                                { value: p.link },
+                            fieldInput(
+                                "projects",
+                                i,
+                                "link",
+                                "github.com/you/project",
+                                p.link,
                             ),
                         ),
-                        el(
-                            "div",
-                            { class: "cv-field" },
-                            el("label", null, "Description"),
+                        fieldBlock(
+                            "Description",
                             Object.assign(
                                 textareaInput(
                                     "projects",
@@ -965,66 +986,50 @@ import "../styles/cv.css";
                             ),
                         ),
                     ),
-                ),
             );
-            if (!box.childElementCount)
-                box.append(
-                    el(
-                        "p",
-                        { class: "entry-empty" },
-                        "No projects yet — OSS, side projects, or things you shipped.",
-                    ),
-                );
         }
 
         function renderEducation() {
-            const box = document.getElementById("educationEntries");
-            if (!box) return;
-            box.replaceChildren(
-                ...data.education.map((e, i) =>
+            renderList(
+                "educationEntries",
+                data.education,
+                "No education yet — degree, school and period.",
+                (e, i) =>
                     entryShell(
                         "education",
                         i,
                         fieldRow(
                             "Degree",
-                            Object.assign(
-                                textInput(
-                                    "education",
-                                    i,
-                                    "degree",
-                                    "B.Eng. Computer Engineering",
-                                ),
-                                { value: e.degree },
+                            fieldInput(
+                                "education",
+                                i,
+                                "degree",
+                                "B.Eng. Computer Engineering",
+                                e.degree,
                             ),
                             "School",
-                            Object.assign(
-                                textInput("education", i, "school", "KMUTT"),
-                                { value: e.school },
+                            fieldInput(
+                                "education",
+                                i,
+                                "school",
+                                "KMUTT",
+                                e.school,
                             ),
                         ),
                         fieldRow(
                             "Start",
-                            Object.assign(
-                                textInput("education", i, "start", "2014"),
-                                { value: e.start },
+                            fieldInput(
+                                "education",
+                                i,
+                                "start",
+                                "2014",
+                                e.start,
                             ),
                             "End",
-                            Object.assign(
-                                textInput("education", i, "end", "2018"),
-                                { value: e.end },
-                            ),
+                            fieldInput("education", i, "end", "2018", e.end),
                         ),
                     ),
-                ),
             );
-            if (!box.childElementCount)
-                box.append(
-                    el(
-                        "p",
-                        { class: "entry-empty" },
-                        "No education yet — degree, school and period.",
-                    ),
-                );
         }
 
         const LEVELS = [
@@ -1036,10 +1041,11 @@ import "../styles/cv.css";
         ];
 
         function renderLanguages() {
-            const box = document.getElementById("languageEntries");
-            if (!box) return;
-            box.replaceChildren(
-                ...data.languages.map((l, i) => {
+            renderList(
+                "languageEntries",
+                data.languages,
+                "No languages yet — add what you work in.",
+                (l, i) => {
                     const select = document.createElement("select");
                     for (const lv of LEVELS)
                         select.append(el("option", { value: lv }, lv));
@@ -1057,78 +1063,55 @@ import "../styles/cv.css";
                         i,
                         fieldRow(
                             "Language",
-                            Object.assign(
-                                textInput("languages", i, "name", "Thai"),
-                                { value: l.name },
-                            ),
+                            fieldInput("languages", i, "name", "Thai", l.name),
                             "Level",
                             select,
                         ),
                     );
-                }),
+                },
             );
-            if (!box.childElementCount)
-                box.append(
-                    el(
-                        "p",
-                        { class: "entry-empty" },
-                        "No languages yet — add what you work in.",
-                    ),
-                );
         }
 
         function renderCertifications() {
-            const box = document.getElementById("certEntries");
-            if (!box) return;
-            box.replaceChildren(
-                ...data.certifications.map((c, i) =>
+            renderList(
+                "certEntries",
+                data.certifications,
+                "No certifications yet — add the ones that carry weight.",
+                (c, i) =>
                     entryShell(
                         "certifications",
                         i,
                         fieldRow(
                             "Certification",
-                            Object.assign(
-                                textInput(
-                                    "certifications",
-                                    i,
-                                    "name",
-                                    "Certified Kubernetes Administrator",
-                                ),
-                                { value: c.name },
+                            fieldInput(
+                                "certifications",
+                                i,
+                                "name",
+                                "Certified Kubernetes Administrator",
+                                c.name,
                             ),
                             "Issuer",
-                            Object.assign(
-                                textInput(
-                                    "certifications",
-                                    i,
-                                    "issuer",
-                                    "CNCF",
-                                ),
-                                { value: c.issuer },
+                            fieldInput(
+                                "certifications",
+                                i,
+                                "issuer",
+                                "CNCF",
+                                c.issuer,
                             ),
                         ),
                         fieldRow(
                             "Year",
-                            Object.assign(
-                                textInput("certifications", i, "year", "2024"),
-                                {
-                                    value: c.year,
-                                    inputMode: "numeric",
-                                    maxLength: 4,
-                                },
+                            fieldInput(
+                                "certifications",
+                                i,
+                                "year",
+                                "2024",
+                                c.year,
+                                { inputMode: "numeric", maxLength: 4 },
                             ),
                         ),
                     ),
-                ),
             );
-            if (!box.childElementCount)
-                box.append(
-                    el(
-                        "p",
-                        { class: "entry-empty" },
-                        "No certifications yet — add the ones that carry weight.",
-                    ),
-                );
         }
 
         function renderSkills() {
