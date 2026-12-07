@@ -128,24 +128,16 @@ import "../styles/cv.css";
                 <select
                     id="cvVersions"
                     class="cv-select"
-                    title="เวอร์ชัน resume ที่บันทึกไว้ในบัญชี — เลือกเพื่อโหลด"
-                    aria-label="เลือกเวอร์ชัน resume"
+                    title="Saved resume versions in your account — select to load"
+                    aria-label="Select resume version"
                 ></select>
                 <button
                     type="button"
                     class="cv-btn"
                     data-action="sample-en"
-                    title="โหลดโปรไฟล์เป็นภาษาอังกฤษ"
+                    title="Load my saved profile"
                 >
-                    Load my data · EN
-                </button>
-                <button
-                    type="button"
-                    class="cv-btn"
-                    data-action="sample-th"
-                    title="โหลดโปรไฟล์เป็นภาษาไทย"
-                >
-                    โหลดข้อมูลของฉัน · TH
+                    Load my data
                 </button>
                 <button type="button" class="cv-btn" data-action="clear">
                     New
@@ -154,31 +146,31 @@ import "../styles/cv.css";
                     type="button"
                     class="cv-btn"
                     data-action="save"
-                    title="บันทึกข้อมูลปัจจุบันไว้ในบัญชีของคุณ"
+                    title="Save the current form to your account"
                 >
-                    บันทึก
+                    Save
                 </button>
                 <button
                     type="button"
                     class="cv-btn"
                     data-action="load"
-                    title="โหลดข้อมูลที่บันทึกไว้ในบัญชีของคุณ"
+                    title="Load a saved version from your account"
                 >
-                    โหลด
+                    Load
                 </button>
                 <button
                     type="button"
                     class="cv-btn cv-btn-danger"
                     data-action="delete"
-                    title="ลบข้อมูล resume ที่บันทึกไว้ในบัญชี (ล้างฟอร์มปัจจุบันด้วย)"
+                    title="Delete saved resume versions from your account (also clears the current form)"
                 >
-                    ลบ
+                    Delete
                 </button>
                 <button
                     type="button"
                     class="cv-btn"
                     data-action="publish"
-                    title="เผยแพร่เวอร์ชันที่บันทึกไว้ไปยังหน้า /cv เพื่อให้ HR ดูและดาวน์โหลดได้"
+                    title="Publish the saved version to /cv so HR can view and download it"
                 >
                     Publish
                 </button>
@@ -188,7 +180,7 @@ import "../styles/cv.css";
                     data-action="unpublish"
                     id="unpublishBtn"
                     hidden
-                    title="ยกเลิกการเผยแพร่ — หน้า /cv จะกลับไปใช้ข้อมูลตัวอย่าง"
+                    title="Unpublish — /cv will fall back to the sample data"
                 >
                     Unpublish
                 </button>
@@ -568,7 +560,6 @@ import "../styles/cv.css";
             presetShared,
             renderSheetInto,
             sampleDataEN,
-            sampleDataTH,
             uid,
         } from "../lib/cv";
         import type {
@@ -1428,7 +1419,7 @@ import "../styles/cv.css";
                 }
                 if (!activeName) {
                     draftStatus.style.color = "";
-                    draftStatus.textContent = `Saved locally at ${t} — new version: press "บันทึก" to store it in your account.`;
+                    draftStatus.textContent = `Saved locally at ${t} — new version: press "Save" to store it in your account.`;
                     return;
                 }
                 draftStatus.style.color = "";
@@ -1778,26 +1769,26 @@ import "../styles/cv.css";
                     }
                 } else if (action === "save") {
                     const raw = window.prompt(
-                        "ตั้งชื่อเวอร์ชันนี้ (Resume, DevSecOps, DevOps, Infrastructure)",
+                        "Name this version (Resume, DevSecOps, DevOps, Infrastructure)",
                         activeName ?? "",
                     );
                     if (raw === null) return;
                     const name = raw.trim();
                     if (!name) {
                         draftStatus.style.color = "var(--danger)";
-                        draftStatus.textContent = "ต้องตั้งชื่อเวอร์ชันก่อนบันทึก";
+                        draftStatus.textContent = "Name the version before saving";
                         return;
                     }
                     if (
                         versions[name] &&
                         activeName !== name &&
                         !window.confirm(
-                            `มีเวอร์ชัน "${name}" อยู่แล้ว — ต้องการเขียนทับไหม?`,
+                            `Version "${name}" already exists — overwrite?`,
                         )
                     )
                         return;
                     draftStatus.style.color = "";
-                    draftStatus.textContent = "กำลังบันทึก…";
+                    draftStatus.textContent = "Saving…";
                     versions[name] = clone(data);
                     activeName = name;
                     const ok = await persist();
@@ -1808,17 +1799,17 @@ import "../styles/cv.css";
                             minute: "2-digit",
                         });
                         draftStatus.style.color = "";
-                        draftStatus.textContent = `บันทึกเป็นเวอร์ชัน "${name}" แล้ว เมื่อ ${t}`;
+                        draftStatus.textContent = `Saved as version "${name}" at ${t}`;
                     } else {
                         draftStatus.style.color = "var(--danger)";
-                        draftStatus.textContent = "บันทึกไม่สำเร็จ — ลองอีกครั้ง";
+                        draftStatus.textContent = "Save failed — try again";
                     }
                 } else if (action === "load") {
                     const keys = Object.keys(versions);
                     if (!keys.length) {
                         draftStatus.style.color = "var(--danger)";
                         draftStatus.textContent =
-                            'ยังไม่มีเวอร์ชันที่บันทึกไว้ — กด "บันทึก" ก่อน';
+                            'No saved versions yet — press "Save" first';
                         return;
                     }
                     let name =
@@ -1827,11 +1818,11 @@ import "../styles/cv.css";
                             : keys[0];
                     if (keys.length > 1) {
                         const answer = window.prompt(
-                            "โหลดเวอร์ชันไหน?\n" +
+                            "Which version to load?\n" +
                                 keys
                                     .map(
                                         (k, i) =>
-                                            `${i + 1}. ${k}${k === name ? " (ปัจจุบัน)" : ""}`,
+                                            `${i + 1}. ${k}${k === name ? " (current)" : ""}`,
                                     )
                                     .join("\n"),
                             String(keys.indexOf(name) + 1),
@@ -1848,25 +1839,25 @@ import "../styles/cv.css";
                     }
                     if (loadVersion(name)) {
                         draftStatus.style.color = "";
-                        draftStatus.textContent = `โหลดเวอร์ชัน "${name}" แล้ว`;
+                        draftStatus.textContent = `Loaded version "${name}"`;
                     }
                 } else if (action === "delete") {
                     const keys = Object.keys(versions);
                     if (!keys.length) {
                         draftStatus.style.color = "var(--danger)";
-                        draftStatus.textContent = "ยังไม่มีเวอร์ชันที่บันทึกไว้";
+                        draftStatus.textContent = "No saved versions yet";
                         return;
                     }
                     const target =
                         activeName && versions[activeName]
                             ? activeName
                             : keys[0];
-                    if (!window.confirm(`ลบเวอร์ชัน "${target}" ออกจากบัญชี?`))
+                    if (!window.confirm(`Delete version "${target}" from your account?`))
                         return;
                     delete versions[target];
                     if (activeName === target) activeName = null;
                     draftStatus.style.color = "";
-                    draftStatus.textContent = "กำลังลบ…";
+                    draftStatus.textContent = "Deleting…";
                     const ok = await persist();
                     if (ok) {
                         if (
@@ -1884,29 +1875,29 @@ import "../styles/cv.css";
                         }
                         syncVersionUI();
                         draftStatus.style.color = "";
-                        draftStatus.textContent = `ลบเวอร์ชัน "${target}" แล้ว`;
+                        draftStatus.textContent = `Deleted version "${target}"`;
                     } else {
                         syncVersionUI();
                         draftStatus.style.color = "var(--danger)";
-                        draftStatus.textContent = "ลบไม่สำเร็จ — ลองอีกครั้ง";
+                        draftStatus.textContent = "Delete failed — try again";
                     }
                 } else if (action === "publish") {
                     const keys = Object.keys(versions);
                     if (!keys.length) {
                         draftStatus.style.color = "var(--danger)";
                         draftStatus.textContent =
-                            'ยังไม่มีเวอร์ชันที่บันทึกไว้ — กด "บันทึก" อย่างน้อยหนึ่งเวอร์ชัน (เช่น EN, TH) ก่อน แล้วค่อย Publish"';
+                            'No saved versions yet — press "Save" for at least one version (e.g. EN, TH) first, then Publish';
                         return;
                     }
                     if (
                         !window.confirm(
-                            `เผยแพร่เวอร์ชัน ${keys.length} (เช่น ${keys.join(", ")}) ไปยังหน้า /cv เพื่อใช้? ` +
-                                "(จะทับข้อมูลสาธารณะปัจจุบัน)",
+                            `Publish ${keys.length} version(s) (e.g. ${keys.join(", ")}) to /cv? ` +
+                                "(This will replace the current public copy)",
                         )
                     )
                         return;
                     draftStatus.style.color = "";
-                    draftStatus.textContent = "กำลังเผยแพร่…";
+                    draftStatus.textContent = "Publishing…";
                     const res = await authenticatedFetch(
                         "/api/resume/published",
                         {
@@ -1922,20 +1913,20 @@ import "../styles/cv.css";
                             minute: "2-digit",
                         });
                         draftStatus.style.color = "";
-                        draftStatus.textContent = `เผยแพร่แล้ว เมื่อ ${t} — ดูได้ที่ app.traipoap.com/cv`;
+                        draftStatus.textContent = `Published at ${t} — view at portfolio.traipoap.com/cv`;
                     } else {
                         draftStatus.style.color = "var(--danger)";
-                        draftStatus.textContent = "เผยแพร่ไม่สำเร็จ — ลองอีกครั้ง";
+                        draftStatus.textContent = "Publish failed — try again";
                     }
                 } else if (action === "unpublish") {
                     if (
                         !window.confirm(
-                            "ยกเลิกการเผยแพร่? หน้า /cv จะกลับไปใช้ข้อมูลตัวอย่าง",
+                            "Unpublish? /cv will fall back to the sample data",
                         )
                     )
                         return;
                     draftStatus.style.color = "";
-                    draftStatus.textContent = "กำลังยกเลิกการเผยแพร่…";
+                    draftStatus.textContent = "Unpublishing…";
                     const res = await authenticatedFetch(
                         "/api/resume/published",
                         { method: "DELETE" },
@@ -1944,22 +1935,19 @@ import "../styles/cv.css";
                         setPublishedState(false);
                         draftStatus.style.color = "";
                         draftStatus.textContent =
-                            "ยกเลิกการเผยแพร่แล้ว — หน้า /cv ใช้ข้อมูลตัวอย่าง";
+                            "Unpublished — /cv now uses the sample data";
                     } else {
                         draftStatus.style.color = "var(--danger)";
                         draftStatus.textContent =
-                            "ยกเลิกการเผยแพร่ไม่สำเร็จ — ลองอีกครั้ง";
+                            "Unpublish failed — try again";
                     }
-                } else if (action === "sample-en" || action === "sample-th") {
-                    const isTH = action === "sample-th";
+                } else if (action === "sample-en") {
                     if (
-                        isTH
-                            ? confirm("แทนที่ข้อมูลปัจจุบันด้วยโปรไฟล์ (เวอร์ชันภาษาไทย)?")
-                            : confirm(
-                                  "Replace the current form with the saved profile (Traipoap Hunthong)?",
-                              )
+                        confirm(
+                            "Replace the current form with the saved profile (Traipoap Hunthong)?",
+                        )
                     ) {
-                        data = isTH ? sampleDataTH() : sampleDataEN();
+                        data = sampleDataEN();
                         activeName = null; // sample = fresh working copy
                         syncVersionUI();
                         syncTemplateButtons();
@@ -1980,7 +1968,7 @@ import "../styles/cv.css";
                 if (name && versions[name]) {
                     loadVersion(name);
                     draftStatus.style.color = "";
-                    draftStatus.textContent = `โหลดเวอร์ชัน "${name}" แล้ว`;
+                    draftStatus.textContent = `Loaded version "${name}"`;
                 }
             });
 
