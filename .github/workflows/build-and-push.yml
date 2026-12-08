@@ -51,7 +51,7 @@ jobs:
         run: echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
       - name: Build image
-        run: docker build -t ghcr.io/traipoap/${{ inputs.service }}:0.0.${{ github.run_number }} --provenance=false --sbom=false --platform linux/amd64 --build-arg VERSION=0.0.${{ github.run_number }} -f ${{ inputs.dockerfile }} .
+        run: docker build -t ghcr.io/traipoap/${{ inputs.service }}-portfolio:0.0.${{ github.run_number }} --provenance=true --sbom=true --platform linux/amd64 --build-arg VERSION=0.0.${{ github.run_number }} -f ${{ inputs.dockerfile }} .
 
       # Scan local image before push — if the gate fails, push is skipped.
       - name: Run Trivy vulnerability scanner (local image mode)
@@ -94,7 +94,7 @@ jobs:
 
       - name: Push image
         if: success() && inputs.push
-        run: docker push ghcr.io/traipoap/${{ inputs.service }}:0.0.${{ github.run_number }}
+        run: docker push ghcr.io/traipoap/${{ inputs.service }}-portfolio:0.0.${{ github.run_number }}
 
       # ECR: backend + frontend · S3: frontend only
       - name: Set up AWS CLI
