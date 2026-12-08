@@ -1,4 +1,6 @@
-FROM golang:1.27.4-alpine3.24 AS backend-builder
+ARG BUILDPLATFORM=linux/amd64
+
+FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine3.24 AS backend-builder
 
 WORKDIR /src
 
@@ -22,7 +24,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 
 # =====================================================
 
-FROM alpine:3.25.0
+FROM --platform=$BUILDPLATFORM alpine:3.25.0
 
 RUN apk add --no-cache ca-certificates sqlite-libs tzdata \
  && addgroup -g 10001 app \
