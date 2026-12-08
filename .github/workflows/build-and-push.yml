@@ -40,6 +40,15 @@ jobs:
       packages: write
       security-events: write
 
+    env:
+      # Tag = first 7 chars of the commit SHA — content-addressable: the tag
+      # always identifies the exact code the image was built from (a
+      # run_number tag would differ on every re-run of the same commit).
+      IMAGE_TAG: ${{ github.sha[0:7] }}
+      # One canonical name per registry so every step references the same image.
+      GHCR_IMAGE: ghcr.io/traipoap/${{ inputs.service }}-portfolio
+      ECR_IMAGE: ${{ vars.AWS_ECR }}/${{ inputs.service }}
+
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -51,14 +60,14 @@ jobs:
         run: echo "$GH_TOKEN" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
 
       - name: Build image
-        run: docker build -t ghcr.io/traipoap/${{ inputs.service }}-portfolio:0.0.${{ github.run_number }} --provenance=true --sbom=true --platform linux/amd64 --build-arg VERSION=0.0.${{ github.run_number }} -f ${{ inputs.dockerfile }} .
+        run: docker build -t "$GHCR_IMAGE:$IMAGE_TAG" --provenance=true --sbom=true --platform linux/amd64 --build-arg VERSION=$IMAGE_TAG -f ${{ inputs.dockerfile }} .
 
       # Scan local image before push — if the gate fails, push is skipped.
       - name: Run Trivy vulnerability scanner (local image mode)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: 'image'
-          scan-ref: ghcr.io/traipoap/${{ inputs.service }}:0.0.${{ github.run_number }}
+          scan-ref: ${{ env.GHCR_IMAGE }}:${{ env.IMAGE_TAG }}
           format: 'sarif'
           output: 'trivy-results.sarif'
           severity: 'HIGH,CRITICAL'
@@ -94,7 +103,7 @@ jobs:
 
       - name: Push image
         if: success() && inputs.push
-        run: docker push ghcr.io/traipoap/${{ inputs.service }}-portfolio:0.0.${{ github.run_number }}
+        run: docker push "$GHCR_IMAGE:$IMAGE_TAG"
 
       # ECR: backend + frontend · S3: frontend only
       - name: Set up AWS CLI
@@ -113,11 +122,11 @@ jobs:
 
       - name: Tag image to AWS ECR
         if: success() && inputs.push
-        run: docker tag ghcr.io/traipoap/${{ inputs.service }}:0.0.${{ github.run_number }} ${{ vars.AWS_ECR }}/${{ inputs.service }}:0.0.${{ github.run_number }}
+        run: docker tag "$GHCR_IMAGE:$IMAGE_TAG" "$ECR_IMAGE:$IMAGE_TAG"
 
       - name: Push image to AWS ECR
         if: success() && inputs.push
-        run: docker push ${{ vars.AWS_ECR }}/${{ inputs.service }}:0.0.${{ github.run_number }}
+        run: docker push "$ECR_IMAGE:$IMAGE_TAG"
 
       # Frontend only: copy dist out of the pushed image so S3 matches the registry artifact.
       # (S3 always gets the main image's dist — the Lambda variant serves the same files.)
@@ -125,7 +134,7 @@ jobs:
         id: extract-dist
         if: inputs.service == 'frontend' && success() && inputs.dist_path != '' && inputs.push
         run: |
-          container_id=$(docker create ghcr.io/traipoap/${{ inputs.service }}:0.0.${{ github.run_number }})
+          container_id=$(docker create "$GHCR_IMAGE:$IMAGE_TAG")
           docker cp "${container_id}:${{ inputs.dist_path }}" dist-upload
           docker rm "${container_id}"
           test -d dist-upload || { echo "::error::${{ inputs.dist_path }} not found in image"; exit 1; }
