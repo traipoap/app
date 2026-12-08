@@ -174,7 +174,7 @@ GitHub Actions (`.github/workflows/pipeline.yml`) runs on every push to `main` a
 1. **Security gate** — Gitleaks (secrets, full history) + SonarQube (quality gate). Either failure skips the builds.
 2. **Build** — only for changed services (`backend/**` + `docker/backend/**`, `frontend/**` + `docker/frontend/**`).
 3. **Trivy scan** — scan the image before push; fixable CRITICAL/HIGH findings block the push (SARIF lands in the GitHub Security tab).
-4. **Push** — to GHCR (`ghcr.io/traipoap/backend`, `ghcr.io/traipoap/frontend`, tag `0.0.<run_number>`).
+4. **Push** — to GHCR (`ghcr.io/traipoap/backend-portfolio`, `ghcr.io/traipoap/frontend-portfolio`, tag = first 7 chars of the commit SHA).
 
 Manual trigger: `workflow_dispatch` with `force_build = true` rebuilds both services (e.g., after docs-only changes).
 

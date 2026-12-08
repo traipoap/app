@@ -169,9 +169,6 @@ jobs:
       push: ${{ github.event_name != 'pull_request' }}
       # Runtime (nginx) image serves /usr/share/nginx/html; /app/dist is builder-only.
       dist_path: /usr/share/nginx/html
-      # Also produce the Lambda variant (read-only-fs configs, writes → /tmp)
-      # in the same repo with a -lambda tag (GHCR + ECR).
-      build_lambda_image: true
     secrets:
       AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
       AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}

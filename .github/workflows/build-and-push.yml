@@ -13,11 +13,6 @@ on:
         required: false
         type: string
         description: Path of the built dist/ inside the image to upload to S3 (leave empty to skip)
-      build_lambda_image:
-        required: false
-        type: boolean
-        default: false
-        description: Also build the same Dockerfile with --build-arg LAMBDA=true (read-only-fs configs, Lambda can only write to /tmp) and push it to the same repo with a -lambda tag (GHCR + ECR)
       push:
         required: false
         type: boolean
@@ -41,10 +36,6 @@ jobs:
       security-events: write
 
     env:
-      # Tag = first 7 chars of the commit SHA — content-addressable: the tag
-      # always identifies the exact code the image was built from (a
-      # run_number tag would differ on every re-run of the same commit).
-      IMAGE_TAG: ${{ github.sha[0:7] }}
       # One canonical name per registry so every step references the same image.
       GHCR_IMAGE: ghcr.io/traipoap/${{ inputs.service }}-portfolio
       ECR_IMAGE: ${{ vars.AWS_ECR }}/${{ inputs.service }}
@@ -52,6 +43,13 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
+
+      # IMAGE_TAG = first 7 chars of the commit SHA — content-addressable: the
+      # tag identifies the exact code it was built from (a run_number tag would
+      # differ on every re-run of the same commit). GitHub expressions have no
+      # string slicing, so trim the SHA in the shell instead.
+      - name: Set image tag (short SHA)
+        run: echo "IMAGE_TAG=${GITHUB_SHA:0:7}" >> "$GITHUB_ENV"
 
       - name: Log in to GHCR
         if: inputs.push
@@ -129,7 +127,6 @@ jobs:
         run: docker push "$ECR_IMAGE:$IMAGE_TAG"
 
       # Frontend only: copy dist out of the pushed image so S3 matches the registry artifact.
-      # (S3 always gets the main image's dist — the Lambda variant serves the same files.)
       - name: Extract dist from image
         id: extract-dist
         if: inputs.service == 'frontend' && success() && inputs.dist_path != '' && inputs.push
