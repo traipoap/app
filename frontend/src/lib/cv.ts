@@ -512,7 +512,7 @@ function buildProjects(data: CVData): Sec | null {
     if (!items.length) return null;
     const list: Node[] = [];
     for (const p of items) list.push(buildProjectItem(p));
-    return mkSec("main", "Personal Production Environment", "entry", list);
+    return mkSec("main", "Selected Projects: Self-Managed Cloud-Native Platform", "entry", list);
 }
 
 function buildEducation(data: CVData): Sec | null {
@@ -759,7 +759,7 @@ export function renderSheetInto(sheet: HTMLElement, data: CVData): void {
             "Summary": 0,
             "Experience": 1,
             Skills: 2,
-            "Personal Production Environment": 3,
+            "Selected Projects: Self-Managed Cloud-Native Platform": 3,
             Certifications: 4,
             "Licenses & Certifications": 4,
             Education: 5,
