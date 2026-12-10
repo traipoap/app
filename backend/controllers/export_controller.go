@@ -33,16 +33,16 @@ var exportDirPath string
 var activeExports int32
 
 const (
-	exportPageSize  = 10000 // Quickwit's per-request hit cap
+	exportPageSize = 10000 // Quickwit's per-request hit cap
 	exportPagePause = 100 * time.Millisecond
-	exportMaxAge    = 30 * time.Minute // hard cap for a single export job
+	exportMaxAge = 30 * time.Minute // hard cap for a single export job
 )
 
 // HashRecord models the JSON Lines hash registry entry (same as Rust's HashRecord).
 type HashRecord struct {
-	Hash      string `json:"hash"`
+	Hash string `json:"hash"`
 	Timestamp string `json:"timestamp"`
-	Source    string `json:"source"`
+	Source string `json:"source"`
 }
 
 func InitExportController() error {
@@ -110,7 +110,7 @@ func HandleExport(c *gin.Context) {
 	}()
 
 	c.JSON(http.StatusAccepted, gin.H{
-		"status":  "processing",
+		"status": "processing",
 		"message": "Export started. Check the export queue for progress.",
 	})
 }
@@ -128,7 +128,7 @@ func runExport(ctx context.Context, params models.SearchParams) error {
 	}
 	defer file.Close()
 
-	// One 1MB buffer shared by the CSV writer and the file — rows are
+	// One 1MB buffer shared by the CSV writer and the file · rows are
 	// flushed in chunks instead of one syscall per row.
 	bufw := bufio.NewWriterSize(file, 1<<20)
 	wtr := csv.NewWriter(bufw)
@@ -186,27 +186,27 @@ func csvRowSink(wtr *csv.Writer) func(map[string]json.RawMessage) error {
 	}
 }
 
-// exportRows streams the matched rows — whole-index offset paging when no
+// exportRows streams the matched rows · whole-index offset paging when no
 // time window is supplied, windowed export otherwise.
 func exportRows(ctx context.Context, params models.SearchParams, pageSize int, wtr *csv.Writer) (int, error) {
 	sink := csvRowSink(wtr)
 	from, okFrom := parseMS(params.FromTimestamp)
 	to, okTo := parseMS(params.ToTimestamp)
 	if !okFrom || !okTo {
-		// No time window supplied — the whole index is capped by Quickwit's
+		// No time window supplied · the whole index is capped by Quickwit's
 		// 10k start_offset limit (newest ~20k rows).
-		fmt.Printf("export: no time window — capped at %d rows (Quickwit start_offset limit)\n", pageSize+quickwitOffsetCap)
+		fmt.Printf("export: no time window · capped at %d rows (Quickwit start_offset limit)\n", pageSize+quickwitOffsetCap)
 		return writeOffsetPages(ctx, buildLuceneQuery(params), params.IndexID, pageSize, sink)
 	}
 	// Windowed export: chunk + bounded offset paging (fully covered, no
-	// dups, no skips — see exportWindow).
+	// dups, no skips · see exportWindow).
 	job := windowJob{
-		params:   params,
-		indexID:  params.IndexID,
-		fromMs:   from,
-		toMs:     to,
+		params: params,
+		indexID: params.IndexID,
+		fromMs: from,
+		toMs: to,
 		pageSize: pageSize,
-		sink:     sink,
+		sink: sink,
 	}
 	return exportWindow(ctx, job)
 }
@@ -237,7 +237,7 @@ func finalizeExport(file *os.File, bufw *bufio.Writer, wtr *csv.Writer, filePath
 
 // csvMessage pulls the human-readable message out of a hit. Syslog-style
 // indexes store it under `message`; OTel log records carry it as an embedded
-// `body.message` object — the old code only read the former, so OTel exports
+// `body.message` object · the old code only read the former, so OTel exports
 // produced an empty column for every row.
 func csvMessage(hit map[string]json.RawMessage) string {
 	if raw, ok := hit["message"]; ok {
@@ -259,18 +259,18 @@ func csvMessage(hit map[string]json.RawMessage) string {
 	return ""
 }
 
-// quickwitOffsetCap — Quickwit rejects start_offset > 10_000, so offset
+// quickwitOffsetCap · Quickwit rejects start_offset > 10_000, so offset
 // paging can never reach beyond (offset 10_000 + one page) rows per window.
 const quickwitOffsetCap = 10000
 
 // minExportWindowMs is the smallest time slice exportWindow recurses to.
-// Must be 1 ms (the datetime fields' resolution) — high-density indexes can
+// Must be 1 ms (the datetime fields' resolution) · high-density indexes can
 // hold >20k rows even in sub-minute slices, so a larger floor would
 // silently cap those slices and lose rows.
 const minExportWindowMs = 1
 
 // writeOffsetPages streams at most (pageSize + quickwitOffsetCap) rows of
-// `query` in oldest-first order — the deep-paging ceiling Quickwit enforces
+// `query` in oldest-first order · the deep-paging ceiling Quickwit enforces
 // (start_offset max 10_000).
 func writeOffsetPages(ctx context.Context, query string, indexID *string, pageSize int, sink func(map[string]json.RawMessage) error) (int, error) {
 	rows := 0
@@ -304,18 +304,18 @@ func writeOffsetPages(ctx context.Context, query string, indexID *string, pageSi
 // windowJob bundles everything exportWindow needs, so the recursion
 // passes one value instead of a long argument list.
 type windowJob struct {
-	params   models.SearchParams
-	indexID  *string
-	fromMs   int64
-	toMs     int64
+	params models.SearchParams
+	indexID *string
+	fromMs int64
+	toMs int64
 	pageSize int
-	sink     func(map[string]json.RawMessage) error
+	sink func(map[string]json.RawMessage) error
 }
 
 // exportWindow fully exports [job.fromMs, job.toMs]: it counts the window and, when
 // the row count exceeds Quickwit's deep-paging ceiling, splits the window
 // in half and recurses on both halves. The slices are disjoint and together
-// cover the range exactly, so no row is lost or duplicated — unlike timestamp
+// cover the range exactly, so no row is lost or duplicated · unlike timestamp
 // cursors, which are unreliable here because these indexes store event times
 // at ms resolution (a bound-1 cursor re-includes the boundary row).
 func exportWindow(ctx context.Context, job windowJob) (int, error) {
@@ -430,9 +430,9 @@ func HandleDownload(c *gin.Context) {
 // This mirrors Rust's append_hash_record function.
 func appendHashRecord(hash, source string) error {
 	record := HashRecord{
-		Hash:      hash,
+		Hash: hash,
 		Timestamp: time.Now().Format(time.RFC3339),
-		Source:    source,
+		Source: source,
 	}
 
 	jsonLine, err := json.Marshal(record)

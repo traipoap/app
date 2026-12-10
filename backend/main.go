@@ -42,7 +42,7 @@ func main() {
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
 	go func() {
 		<-quit
-		log.Println("shutdown signal received — flushing traces and draining connections…")
+		log.Println("shutdown signal received · flushing traces and draining connections…")
 		ctx, cancel := context.WithTimeout(context.Background(), 8*time.Second)
 		defer cancel()
 		if tracingEnabled {
@@ -104,14 +104,14 @@ func seedDemoUsers(db *gorm.DB) {
 		log.Fatalf("failed to hash password: %v", err)
 	}
 	db.Create(&models.User{
-		Username:     "admin@traipoap.com",
+		Username: "admin@traipoap.com",
 		PasswordHash: string(adminHash),
-		Role:         "admin",
+		Role: "admin",
 	})
 	db.Create(&models.User{
-		Username:     "user@traipoap.com",
+		Username: "user@traipoap.com",
 		PasswordHash: string(userHash),
-		Role:         "user",
+		Role: "user",
 	})
 	log.Println("Seeded demo admin user")
 }
@@ -127,8 +127,8 @@ func newServer(db *gorm.DB) *http.Server {
 	r := gin.Default()
 	routers.SetupRoutes(r, db)
 	return &http.Server{
-		Addr:              ":" + config.AppConfig.Port,
-		Handler:           r,
+		Addr: ":" + config.AppConfig.Port,
+		Handler: r,
 		ReadHeaderTimeout: 10 * time.Second,
 	}
 }

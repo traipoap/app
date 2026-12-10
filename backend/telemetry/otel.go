@@ -1,7 +1,7 @@
 // Package telemetry initializes the OpenTelemetry tracing stack and exposes
 // helpers used by the Gin middleware (server spans) and the outbound HTTP
 // clients (client spans). Spans are exported over OTLP/HTTP to the cluster's
-// OTel Collector — or Tempo directly — for storage and querying in Grafana.
+// OTel Collector · or Tempo directly · for storage and querying in Grafana.
 //
 // Tracing is best-effort: if the collector is unreachable the API keeps
 // serving, spans are dropped, and a single log line explains why.
@@ -51,12 +51,12 @@ func w3c() propagation.TextMapPropagator {
 //
 // Configuration (standard OTel environment variables):
 //
-//	OTEL_SERVICE_NAME            default "lumina-backend"
-//	OTEL_SERVICE_VERSION         default "dev"
-//	OTEL_EXPORTER_OTLP_ENDPOINT  e.g. "http://tempo.observability.svc:4318"
+//	OTEL_SERVICE_NAME default "lumina-backend"
+//	OTEL_SERVICE_VERSION default "dev"
+//	OTEL_EXPORTER_OTLP_ENDPOINT e.g. "http://tempo.observability.svc:4318"
 //	                             default "http://127.0.0.1:4318"
-//	OTEL_TRACES_SAMPLER_RATIO    0.0–1.0 head-based sampling, default 1.0
-//	OTEL_TRACES_DISABLED         "true"/"1" forces the no-op provider
+//	OTEL_TRACES_SAMPLER_RATIO 0.0–1.0 head-based sampling, default 1.0
+//	OTEL_TRACES_DISABLED "true"/"1" forces the no-op provider
 func Init(ctx context.Context) (func(context.Context) error, bool) {
 	noop := func(context.Context) error { return nil }
 
@@ -68,7 +68,7 @@ func Init(ctx context.Context) (func(context.Context) error, bool) {
 
 	raw := envOr("OTEL_EXPORTER_OTLP_ENDPOINT", "http://127.0.0.1:4318")
 	// Accept both OTel-spec "host:port" (no scheme) and full URLs like
-	// "http://host:port" — a scheme-less value must NOT be parsed as a URL
+	// "http://host:port" · a scheme-less value must NOT be parsed as a URL
 	// or the first dot-segment is mistaken for the scheme and host ends up
 	// empty (which silently disabled tracing).
 	scheme := "http"
@@ -80,11 +80,11 @@ func Init(ctx context.Context) (func(context.Context) error, bool) {
 	}
 	u, err := url.Parse(endpoint)
 	if err != nil || u.Host == "" {
-		log.Printf("[telemetry] invalid OTEL_EXPORTER_OTLP_ENDPOINT %q — continuing without tracing", raw)
+		log.Printf("[telemetry] invalid OTEL_EXPORTER_OTLP_ENDPOINT %q · continuing without tracing", raw)
 		return noop, false
 	}
 	// WithEndpoint (not WithEndpointURL) so the default "/v1/traces" path is
-	// appended — WithEndpointURL silently POSTs to "/", which Tempo answers
+	// appended · WithEndpointURL silently POSTs to "/", which Tempo answers
 	// with 404.
 	opts := []otlptracehttp.Option{otlptracehttp.WithEndpoint(u.Host)}
 	if scheme == "https" {
@@ -94,7 +94,7 @@ func Init(ctx context.Context) (func(context.Context) error, bool) {
 	}
 	exporter, err := otlptracehttp.New(ctx, opts...)
 	if err != nil {
-		log.Printf("[telemetry] OTLP exporter init failed (%v) — continuing without tracing", err)
+		log.Printf("[telemetry] OTLP exporter init failed (%v) · continuing without tracing", err)
 		return noop, false
 	}
 
@@ -103,7 +103,7 @@ func Init(ctx context.Context) (func(context.Context) error, bool) {
 		attribute.String("service.version", envOr("OTEL_SERVICE_VERSION", "dev")),
 	))
 	if err != nil {
-		log.Printf("[telemetry] resource build failed (%v) — falling back to defaults", err)
+		log.Printf("[telemetry] resource build failed (%v) · falling back to defaults", err)
 		res = resource.Default()
 	}
 

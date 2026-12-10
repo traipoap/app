@@ -13,14 +13,14 @@ import (
 )
 
 const (
-	apiPrefix       = "/api/v1/"
-	searchSuffix    = "/search"
-	contentTypeKey  = "Content-Type"
+	apiPrefix = "/api/v1/"
+	searchSuffix = "/search"
+	contentTypeKey = "Content-Type"
 	contentTypeJSON = "application/json"
 )
 
 type QuickwitClient struct {
-	baseURL    string
+	baseURL string
 	httpClient *http.Client
 }
 
@@ -28,14 +28,14 @@ func NewQuickwitClient(baseURL string) *QuickwitClient {
 	// Reuse connections (HTTP keep-alive) for better perf.
 	// Go's http.Transport auto-decompresses gzip responses by default.
 	transport := &http.Transport{
-		MaxIdleConns:        10,
+		MaxIdleConns: 10,
 		MaxIdleConnsPerHost: 5,
-		IdleConnTimeout:     90 * time.Second,
+		IdleConnTimeout: 90 * time.Second,
 	}
 	return &QuickwitClient{
 		baseURL: baseURL,
 		httpClient: &http.Client{
-			Timeout:   30 * time.Second,
+			Timeout: 30 * time.Second,
 			Transport: &telemetry.OTelTransport{Base: transport}, // client spans for Tempo
 		},
 	}
@@ -52,8 +52,8 @@ func NewQuickwitClient(baseURL string) *QuickwitClient {
 //	  "took_ms": 45
 //	}
 type quickwitSearchResponse struct {
-	Hits    []map[string]interface{} `json:"hits"`
-	NumHits uint64                   `json:"num_hits"`
+	Hits []map[string]interface{} `json:"hits"`
+	NumHits uint64 `json:"num_hits"`
 }
 
 // sortFieldForIndex returns the fast integer timestamp field each index
@@ -73,9 +73,9 @@ func sortFieldForIndex(indexID string) string {
 func (c *QuickwitClient) Search(ctx context.Context, query string, maxHits *int, indexId *string) (*models.SearchResponse, error) {
 	sortBy := "+" + sortFieldForIndex(derefString(indexId))
 	payload := models.QuickwitSearchRequest{
-		Query:   query,
+		Query: query,
 		MaxHits: *maxHits,
-		SortBy:  sortBy, // "+" = newest first
+		SortBy: sortBy, // "+" = newest first
 	}
 
 	body, err := json.Marshal(payload)
@@ -113,14 +113,14 @@ func (c *QuickwitClient) Search(ctx context.Context, query string, maxHits *int,
 	}
 
 	return &models.SearchResponse{
-		Hits:  qwResp.Hits,
+		Hits: qwResp.Hits,
 		Total: qwResp.NumHits,
 	}, nil
 }
 
 // SearchRaw fetches a search page and returns the `hits` array as raw JSON
 // bytes plus the total count. Because the hits are never decoded into Go
-// values, the caller can splice them straight into its response — no
+// values, the caller can splice them straight into its response · no
 // per-field interface{} boxes on the way in, no reflection-based re-encode
 // on the way out (cheaper even than the Rust handler, which re-serializes
 // its serde_json::Value tree).
@@ -132,9 +132,9 @@ func (c *QuickwitClient) SearchRaw(ctx context.Context, query string, maxHits *i
 
 	sortBy := "+" + sortFieldForIndex(derefString(indexID))
 	payload := models.QuickwitSearchRequest{
-		Query:   query,
+		Query: query,
 		MaxHits: limit,
-		SortBy:  sortBy, // "+" = newest first
+		SortBy: sortBy, // "+" = newest first
 	}
 
 	body, err := json.Marshal(payload)
@@ -166,8 +166,8 @@ func (c *QuickwitClient) SearchRaw(ctx context.Context, query string, maxHits *i
 	// `hits` stays raw: the decoder skips over the array instead of building
 	// a Go value for every field of every log line.
 	var raw struct {
-		Hits  json.RawMessage `json:"hits"`
-		Total uint64          `json:"num_hits"`
+		Hits json.RawMessage `json:"hits"`
+		Total uint64 `json:"num_hits"`
 	}
 	if err := json.NewDecoder(resp.Body).Decode(&raw); err != nil {
 		return nil, 0, fmt.Errorf("decode response: %w", err)
@@ -184,8 +184,8 @@ func (c *QuickwitClient) SearchRaw(ctx context.Context, query string, maxHits *i
 // path can render CSV cells without boxing every value into interface{}
 // (cheaper decode, far less GC pressure on large exports).
 type QuickwitPage struct {
-	Hits    []map[string]json.RawMessage `json:"hits"`
-	NumHits uint64                       `json:"num_hits"`
+	Hits []map[string]json.RawMessage `json:"hits"`
+	NumHits uint64 `json:"num_hits"`
 }
 
 // SearchPage fetches a single page of hits from Quickwit.
@@ -197,9 +197,9 @@ func (c *QuickwitClient) SearchPage(ctx context.Context, query string, maxHits i
 		dir = "-"
 	}
 	payload := models.QuickwitSearchRequest{
-		Query:       query,
-		MaxHits:     maxHits,
-		SortBy:      dir + sortFieldForIndex(derefString(indexID)),
+		Query: query,
+		MaxHits: maxHits,
+		SortBy: dir + sortFieldForIndex(derefString(indexID)),
 		StartOffset: startOffset,
 	}
 

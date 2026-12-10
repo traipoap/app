@@ -16,7 +16,7 @@ import (
 // Route paths for the owner's CV backend. Kept as constants so the
 // registered paths cannot drift from one another.
 const (
-	resumePath          = "/resume"
+	resumePath = "/resume"
 	resumePublishedPath = "/resume/published"
 )
 
@@ -29,12 +29,12 @@ func HandleHome(c *gin.Context) {
 
 func setupCORS() cors.Config {
 	return cors.Config{
-		AllowOrigins:     config.AppConfig.CorsOrigins,
-		AllowMethods:     []string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
-		AllowHeaders:     []string{"Origin", "Content-Type", "Accept", "Authorization", "traceparent"},
-		ExposeHeaders:    []string{"Content-Length", "traceparent"},
+		AllowOrigins: config.AppConfig.CorsOrigins,
+		AllowMethods: []string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
+		AllowHeaders: []string{"Origin", "Content-Type", "Accept", "Authorization", "traceparent"},
+		ExposeHeaders: []string{"Content-Length", "traceparent"},
 		AllowCredentials: true,
-		MaxAge:           12 * time.Hour,
+		MaxAge: 12 * time.Hour,
 	}
 }
 
@@ -48,7 +48,7 @@ func setupAuthRoutes(r *gin.Engine, jwtService *services.JWTService, db *gorm.DB
 		auth.POST("/register", controllers.HandleRegister(db))
 	}
 
-	// Public: the owner's published CV — read by the /cv page, which
+	// Public: the owner's published CV · read by the /cv page, which
 	// HR visitors open without any token.
 	r.GET("/api/resume/published", controllers.HandlePublishedGet(db))
 
@@ -60,7 +60,7 @@ func setupAuthRoutes(r *gin.Engine, jwtService *services.JWTService, db *gorm.DB
 		api.GET("/admin", middleware.RoleAuth("admin"), controllers.HandleAdmin)
 		api.POST("/logout", controllers.HandleLogout(db, jwtService))
 
-		// Admin-only CV backend — the owner's resume builder data.
+		// Admin-only CV backend · the owner's resume builder data.
 		api.GET(resumePath, middleware.RoleAuth("admin"), controllers.HandleResumeGet(db))
 		api.PUT(resumePath, middleware.RoleAuth("admin"), controllers.HandleResumePut(db))
 		api.DELETE(resumePath, middleware.RoleAuth("admin"), controllers.HandleResumeDelete(db))
@@ -97,7 +97,7 @@ func SetupRoutes(r *gin.Engine, db *gorm.DB) {
 
 	jwtService := services.NewJWTService()
 
-	// Configure middleware — OTel tracing first so every request (including
+	// Configure middleware · OTel tracing first so every request (including
 	// rejected auth attempts) lands in the trace.
 	r.Use(middleware.HTTP(), cors.New(setupCORS()))
 

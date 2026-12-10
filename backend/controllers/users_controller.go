@@ -10,12 +10,12 @@ import (
 	"gorm.io/gorm"
 )
 
-// userSummary is the public representation of an account — it never
+// userSummary is the public representation of an account · it never
 // exposes the password hash.
 type userSummary struct {
-	ID       uint   `json:"id"`
+	ID uint `json:"id"`
 	Username string `json:"username"`
-	Role     string `json:"role"`
+	Role string `json:"role"`
 }
 
 func toUserSummary(u models.User) userSummary {

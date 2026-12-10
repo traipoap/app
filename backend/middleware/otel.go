@@ -13,12 +13,12 @@ import (
 )
 
 // HTTP creates a server span per request:
-//   - extracts the W3C traceparent/baggage from incoming headers, so a trace
-//     started upstream (nginx, the browser, another service) continues here
-//   - records standard HTTP attributes plus the matched route (not the raw
-//     path, so /users/42 doesn't create a unique span name per ID)
-//   - reflects the response status into the span (5xx → ERROR)
-//   - echoes `traceparent` back to the client for log/UI correlation
+// - extracts the W3C traceparent/baggage from incoming headers, so a trace
+// started upstream (nginx, the browser, another service) continues here
+// - records standard HTTP attributes plus the matched route (not the raw
+// path, so /users/42 doesn't create a unique span name per ID)
+// - reflects the response status into the span (5xx → ERROR)
+// - echoes `traceparent` back to the client for log/UI correlation
 func HTTP() gin.HandlerFunc {
 	tracer := otel.Tracer("lumina/http")
 	return func(c *gin.Context) {
@@ -28,7 +28,7 @@ func HTTP() gin.HandlerFunc {
 		)
 
 		route := c.FullPath()
-		if route == "" { // unmatched routes (404) — fall back to the raw path
+		if route == "" { // unmatched routes (404) · fall back to the raw path
 			route = c.Request.URL.Path
 		}
 
@@ -53,7 +53,7 @@ func HTTP() gin.HandlerFunc {
 		)
 		c.Request = c.Request.WithContext(ctx)
 
-		// Inject the trace ID BEFORE the handler writes the response — once
+		// Inject the trace ID BEFORE the handler writes the response · once
 		// the body is flushed the header can no longer be added. The span
 		// context already exists here, so the ID is final.
 		hdr := http.Header{}
@@ -79,7 +79,7 @@ func HTTP() gin.HandlerFunc {
 			}
 		}
 
-		// (traceparent was injected before c.Next — see above)
+		// (traceparent was injected before c.Next · see above)
 
 		span.End()
 	}

@@ -23,7 +23,7 @@ func JWTAuth() gin.HandlerFunc {
 			}
 		}
 
-		// Fallback: ?token= query param — needed for native browser file
+		// Fallback: ?token= query param · needed for native browser file
 		// downloads (a plain <a href> cannot carry an Authorization header).
 		if tokenString == "" {
 			tokenString = c.Query("token")

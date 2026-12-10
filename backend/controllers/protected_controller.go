@@ -31,7 +31,7 @@ type logoutRequest struct {
 func HandleLogout(db *gorm.DB, jwtService *services.JWTService) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var req logoutRequest
-		_ = c.ShouldBindJSON(&req) // body optional — logout must never hard-fail
+		_ = c.ShouldBindJSON(&req) // body optional · logout must never hard-fail
 
 		if req.RefreshToken != "" {
 			if claims, err := jwtService.ParseRefreshToken(req.RefreshToken); err == nil && claims.ID != "" {

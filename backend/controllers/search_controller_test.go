@@ -20,9 +20,9 @@ func TestBuildLuceneQuery_TenantPin(t *testing.T) {
 
 func TestBuildLuceneQuery_TenantWithFilters(t *testing.T) {
 	q := buildLuceneQuery(models.SearchParams{
-		Tenant:   strPtr("tenant1"),
+		Tenant: strPtr("tenant1"),
 		SourceIP: strPtr("10.0.0.5"),
-		Message:  strPtr("boot"),
+		Message: strPtr("boot"),
 	})
 	for _, want := range []string{`tenant_id:"tenant1"`, `source_ip:10.0.0.5`, `message:boot`} {
 		if !strings.Contains(q, want) {
@@ -36,10 +36,10 @@ func TestBuildLuceneQuery_TenantWithFilters(t *testing.T) {
 
 func TestBuildLuceneQuery_TenantWithRawQuery(t *testing.T) {
 	q := buildLuceneQuery(models.SearchParams{
-		Tenant:        strPtr("tenant1"),
-		RawQuery:      strPtr("level:ERROR"),
+		Tenant: strPtr("tenant1"),
+		RawQuery: strPtr("level:ERROR"),
 		FromTimestamp: strPtr("1000"),
-		ToTimestamp:   strPtr("2000"),
+		ToTimestamp: strPtr("2000"),
 	})
 	for _, want := range []string{`tenant_id:"tenant1"`, `timestamp:[1000 TO 2000]`, `level:ERROR`} {
 		if !strings.Contains(q, want) {

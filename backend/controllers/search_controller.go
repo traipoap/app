@@ -18,8 +18,8 @@ import (
 
 var (
 	quickwitClient *services.QuickwitClient
-	lokiEngine     *services.LokiEngine
-	esEngine       *services.ElasticsearchEngine
+	lokiEngine *services.LokiEngine
+	esEngine *services.ElasticsearchEngine
 )
 
 func InitSearchController() error {
@@ -100,7 +100,7 @@ func firstParam(vals ...string) string {
 func HandleIndices(c *gin.Context) {
 	switch strings.ToLower(strings.TrimSpace(c.DefaultQuery("engine", "quickwit"))) {
 	case "loki":
-		// Loki has no index concept — one "all streams" entry.
+		// Loki has no index concept · one "all streams" entry.
 		c.JSON(http.StatusOK, []gin.H{{"index_config": gin.H{"index_id": "loki:all"}}})
 		return
 	case "elasticsearch", "es":
@@ -135,7 +135,7 @@ func HandleIndices(c *gin.Context) {
 	}
 
 	// Pass Quickwit's JSON through as-is. Decoding it into []interface{}
-	// and re-encoding it bought nothing — only CPU time and GC churn.
+	// and re-encoding it bought nothing · only CPU time and GC churn.
 	c.Data(http.StatusOK, "application/json; charset=utf-8", bodyBytes)
 }
 
@@ -163,7 +163,7 @@ func HandleSearch(c *gin.Context) {
 
 	// Non-Quickwit engines (Loki / Elasticsearch) go through the generic
 	// Engine interface with normalized hits. Unknown engines are a hard
-	// error — never fall through to Quickwit with a wrong engine value.
+	// error · never fall through to Quickwit with a wrong engine value.
 	switch eng := strings.ToLower(strings.TrimSpace(c.Query("engine"))); eng {
 	case "loki", "elasticsearch", "es":
 		engine, err := engineFor(c)
@@ -237,10 +237,10 @@ func tenantClause(p models.SearchParams) string {
 // single static query shape cannot serve all of them.
 type indexFields struct {
 	messageField string // field matched by the `message` filter param
-	sourceField  string // field matched by the `source_ip` filter param
-	timeField    string // field used for the time-range clause
-	timeUnit     int64  // multiplier from ms (API units) to this field's units
-	cursorField  string // integer ns field used for export cursor pagination
+	sourceField string // field matched by the `source_ip` filter param
+	timeField string // field used for the time-range clause
+	timeUnit int64 // multiplier from ms (API units) to this field's units
+	cursorField string // integer ns field used for export cursor pagination
 }
 
 // fieldsForIndex returns the field mapping for an index family. Verified

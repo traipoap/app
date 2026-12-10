@@ -14,16 +14,16 @@ import (
 
 // ElasticsearchEngine searches Elasticsearch (7.x / 8.x) via the _search API.
 //
-// Query mapping: the UI query becomes a `query_string` (Lucene syntax —
+// Query mapping: the UI query becomes a `query_string` (Lucene syntax ·
 // the same family as the Quickwit/Lucene queries users already write).
 // The time window is applied as a range filter on the configured time
 // field (default @timestamp).
 type ElasticsearchEngine struct {
-	baseURL   string
-	username  string
-	password  string
+	baseURL string
+	username string
+	password string
 	timeField string
-	http      *http.Client
+	http *http.Client
 }
 
 func NewElasticsearchEngine(baseURL, username, password, timeField string) *ElasticsearchEngine {
@@ -31,11 +31,11 @@ func NewElasticsearchEngine(baseURL, username, password, timeField string) *Elas
 		timeField = "@timestamp"
 	}
 	return &ElasticsearchEngine{
-		baseURL:   strings.TrimRight(baseURL, "/"),
-		username:  username,
-		password:  password,
+		baseURL: strings.TrimRight(baseURL, "/"),
+		username: username,
+		password: password,
 		timeField: timeField,
-		http:      &http.Client{Timeout: 30 * time.Second},
+		http: &http.Client{Timeout: 30 * time.Second},
 	}
 }
 
@@ -90,10 +90,10 @@ func (e *ElasticsearchEngine) ListIndices(ctx context.Context) ([]string, error)
 
 // esSearchParams are the concrete values for one _search call.
 type esSearchParams struct {
-	index  string
-	size   int
+	index string
+	size int
 	fromMS int64
-	toMS   int64
+	toMS int64
 }
 
 // esHit is one hit of an ES _search response.
@@ -127,7 +127,7 @@ func (e *ElasticsearchEngine) searchParams(req EngineRequest) esSearchParams {
 	return esSearchParams{index: index, size: size, fromMS: from, toMS: to}
 }
 
-// buildBody assembles the _search body — query_string plus an optional
+// buildBody assembles the _search body · query_string plus an optional
 // time-range filter and newest-first sort.
 func (e *ElasticsearchEngine) buildBody(p esSearchParams, query string, withTime bool) []byte {
 	must := []interface{}{}
@@ -176,7 +176,7 @@ func (e *ElasticsearchEngine) Search(ctx context.Context, req EngineRequest) (*E
 	}
 	defer resp.Body.Close()
 
-	// The configured time field may not exist on every index (400) — retry
+	// The configured time field may not exist on every index (400) · retry
 	// once without the range filter / sort so a plain full-text search works.
 	if resp.StatusCode == http.StatusBadRequest {
 		resp.Body.Close()
@@ -195,7 +195,7 @@ func (e *ElasticsearchEngine) Search(ctx context.Context, req EngineRequest) (*E
 	var parsed struct {
 		Hits struct {
 			Total interface{} `json:"total"` // number (ES<7) or {value: n} (ES7+)
-			Hits  []esHit     `json:"hits"`
+			Hits []esHit `json:"hits"`
 		} `json:"hits"`
 	}
 	if err := json.Unmarshal(body, &parsed); err != nil {

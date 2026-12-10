@@ -19,16 +19,16 @@ import (
 )
 
 type ExportService struct {
-	quickwit    *QuickwitClient
-	storagePath string   // local temp dir or S3 bucket
-	pdpaFields  []string // fields to mask: ["source_ip", "user_id", ...]
+	quickwit *QuickwitClient
+	storagePath string // local temp dir or S3 bucket
+	pdpaFields []string // fields to mask: ["source_ip", "user_id", ...]
 }
 
 func NewExportService(qw *QuickwitClient, storagePath string, pdpaFields []string) *ExportService {
 	return &ExportService{
-		quickwit:    qw,
+		quickwit: qw,
 		storagePath: storagePath,
-		pdpaFields:  pdpaFields,
+		pdpaFields: pdpaFields,
 	}
 }
 
@@ -157,9 +157,9 @@ func (s *ExportService) Export(ctx context.Context, params models.ExportParams) 
 
 	return &models.ExportResponse{
 		DownloadURL: "/exports/" + filepath.Base(outputPath),
-		Status:      "ready",
+		Status: "ready",
 		RecordCount: recordCount,
-		FileSize:    fileSize,
+		FileSize: fileSize,
 	}, nil
 }
 

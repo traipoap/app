@@ -19,16 +19,16 @@ type Engine interface {
 // EngineRequest is the engine-agnostic search request built from the API
 // params. FromMS/ToMS are 0 when the client did not set a bound.
 type EngineRequest struct {
-	Query   string // free-text / raw query from the search box
-	Source  string // optional index name / stream selector (engine-specific)
+	Query string // free-text / raw query from the search box
+	Source string // optional index name / stream selector (engine-specific)
 	MaxHits int
-	FromMS  int64
-	ToMS    int64
+	FromMS int64
+	ToMS int64
 }
 
 // EngineResult is a normalized search result.
 type EngineResult struct {
-	Hits  []map[string]interface{}
+	Hits []map[string]interface{}
 	Total uint64
 }
 
@@ -37,8 +37,8 @@ type EngineResult struct {
 func normHit(tsMS int64, level, message, source, host, service, index string) map[string]interface{} {
 	h := map[string]interface{}{
 		"timestamp": tsMS,
-		"message":   message,
-		"index":     index,
+		"message": message,
+		"index": index,
 	}
 	if level != "" {
 		h["level"] = level

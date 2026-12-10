@@ -21,16 +21,16 @@ func NewJWTService() *JWTService {
 
 func (s *JWTService) GenerateToken(userID, username, role string) (string, error) {
 	claims := models.CustomClaims{
-		UserID:   userID,
+		UserID: userID,
 		Username: username,
-		Role:     role,
+		Role: role,
 		RegisteredClaims: jwt.RegisteredClaims{
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(config.Config.Expiration)),
-			IssuedAt:  jwt.NewNumericDate(time.Now()),
+			IssuedAt: jwt.NewNumericDate(time.Now()),
 			NotBefore: jwt.NewNumericDate(time.Now()),
-			Issuer:    config.Config.Issuer,
-			Subject:   userID,
-			ID:        uuid.New().String(),
+			Issuer: config.Config.Issuer,
+			Subject: userID,
+			ID: uuid.New().String(),
 		},
 	}
 
@@ -41,10 +41,10 @@ func (s *JWTService) GenerateToken(userID, username, role string) (string, error
 func (s *JWTService) GenerateRefreshToken(userID string) (string, error) {
 	claims := jwt.RegisteredClaims{
 		ExpiresAt: jwt.NewNumericDate(time.Now().Add(config.Config.RefreshExpiration)),
-		IssuedAt:  jwt.NewNumericDate(time.Now()),
-		Issuer:    config.Config.Issuer,
-		Subject:   userID,
-		ID:        uuid.New().String(),
+		IssuedAt: jwt.NewNumericDate(time.Now()),
+		Issuer: config.Config.Issuer,
+		Subject: userID,
+		ID: uuid.New().String(),
 	}
 
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)

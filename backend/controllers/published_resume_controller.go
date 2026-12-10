@@ -35,8 +35,8 @@ func validPublishedPayload(raw json.RawMessage) bool {
 	return len(store.Versions) > 0
 }
 
-// HandlePublishedGet returns the published CV document. It is public —
-// HR visitors have no token — or 404 when nothing has been published.
+// HandlePublishedGet returns the published CV document. It is public ·
+// HR visitors have no token · or 404 when nothing has been published.
 func HandlePublishedGet(db *gorm.DB) gin.HandlerFunc {
 	return func(c *gin.Context) {
 		var pub models.PublishedResume
@@ -49,7 +49,7 @@ func HandlePublishedGet(db *gorm.DB) gin.HandlerFunc {
 			return
 		}
 		c.JSON(http.StatusOK, gin.H{
-			"data":      json.RawMessage(pub.Data),
+			"data": json.RawMessage(pub.Data),
 			"updatedAt": pub.UpdatedAt,
 		})
 	}

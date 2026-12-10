@@ -16,7 +16,7 @@ import (
 )
 
 // targetBCryptCost is the cost we want for new password hashes.
-// Cost 10 ≈ 10ms per verify on modern hardware — fast enough for login,
+// Cost 10 ≈ 10ms per verify on modern hardware · fast enough for login,
 // still secure against brute-force for short passwords.
 const targetBCryptCost = 10
 
@@ -112,7 +112,7 @@ func HandleSignIn(db *gorm.DB, jwtService *services.JWTService) gin.HandlerFunc 
 		}
 
 		c.JSON(http.StatusOK, gin.H{
-			"token":         accessToken,
+			"token": accessToken,
 			"refresh_token": refreshToken,
 		})
 	}
@@ -162,8 +162,8 @@ func findUserByID(db *gorm.DB, userID string) (*models.User, error) {
 	return &user, nil
 }
 
-// refreshSubject validates a refresh token — signature/expiry, single-use
-// check, user lookup — and returns the JTI + expiry needed for the
+// refreshSubject validates a refresh token · signature/expiry, single-use
+// check, user lookup · and returns the JTI + expiry needed for the
 // revocation record.
 func refreshSubject(db *gorm.DB, jwtService *services.JWTService, token string) (string, time.Time, *models.User, error) {
 	claims, err := jwtService.ParseRefreshToken(token)
@@ -205,7 +205,7 @@ func recordRevocation(db *gorm.DB, jti string, expiry time.Time) error {
 //
 // Refresh tokens are single-use: the presented token is recorded as revoked
 // BEFORE its replacement is issued, so a stolen, stale or replayed copy can
-// never be exchanged again — and logout (which revokes the same way) is
+// never be exchanged again · and logout (which revokes the same way) is
 // authoritative.
 func HandleRefresh(db *gorm.DB, jwtService *services.JWTService) gin.HandlerFunc {
 	return func(c *gin.Context) {
@@ -228,7 +228,7 @@ func HandleRefresh(db *gorm.DB, jwtService *services.JWTService) gin.HandlerFunc
 		}
 
 		// 4. Revoke the presented token (single-use rotation) + prune
-		//    expired revocation rows.
+		// expired revocation rows.
 		if err := recordRevocation(db, jti, expiry); err != nil {
 			c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to record token revocation"})
 			return
@@ -242,7 +242,7 @@ func HandleRefresh(db *gorm.DB, jwtService *services.JWTService) gin.HandlerFunc
 		}
 
 		c.JSON(http.StatusOK, gin.H{
-			"token":         accessToken,
+			"token": accessToken,
 			"refresh_token": refreshToken,
 		})
 	}

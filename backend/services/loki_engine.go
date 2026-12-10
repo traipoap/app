@@ -16,15 +16,15 @@ import (
 // LokiEngine searches Grafana Loki via its HTTP API.
 //
 // Query mapping (kept deliberately simple and predictable):
-//   - a query starting with "{" (or containing " |"/"|~"/"|=") is used as
-//     LogQL as-is — power users write real LogQL
-//   - anything else becomes a case-insensitive line filter on top of the
-//     configured stream selector:  {job=~".+"} |~ "(?i)<quoted text>"
+// - a query starting with "{" (or containing " |"/"|~"/"|=") is used as
+// LogQL as-is · power users write real LogQL
+// - anything else becomes a case-insensitive line filter on top of the
+// configured stream selector: {job=~".+"} |~ "(?i)<quoted text>"
 type LokiEngine struct {
-	baseURL  string
-	tenant   string
+	baseURL string
+	tenant string
 	selector string // default stream selector
-	http     *http.Client
+	http *http.Client
 }
 
 func NewLokiEngine(baseURL, tenant, selector string) *LokiEngine {
@@ -32,10 +32,10 @@ func NewLokiEngine(baseURL, tenant, selector string) *LokiEngine {
 		selector = `{service_name=~".+"}`
 	}
 	return &LokiEngine{
-		baseURL:  strings.TrimRight(baseURL, "/"),
-		tenant:   strings.TrimSpace(tenant),
+		baseURL: strings.TrimRight(baseURL, "/"),
+		tenant: strings.TrimSpace(tenant),
 		selector: selector,
-		http:     &http.Client{Timeout: 30 * time.Second},
+		http: &http.Client{Timeout: 30 * time.Second},
 	}
 }
 
@@ -44,7 +44,7 @@ func (e *LokiEngine) ID() string { return "loki" }
 // lokiStream is one result stream of a Loki query_range response.
 type lokiStream struct {
 	Stream map[string]string `json:"stream"`
-	Values [][]string        `json:"values"`
+	Values [][]string `json:"values"`
 }
 
 // queryRangePath returns the (tenant) query_range path for this engine.
@@ -68,7 +68,7 @@ func lokiWindow(req EngineRequest) (start, end int64, limit int) {
 	}
 	limit = req.MaxHits
 	if limit <= 0 {
-		// Count mode (dashboard totals): fetch up to Loki's per-request cap —
+		// Count mode (dashboard totals): fetch up to Loki's per-request cap ·
 		// best-effort total, capped at 5000 lines.
 		limit = 5000
 	}

@@ -19,10 +19,10 @@ var (
 )
 
 type exportFile struct {
-	Name    string `json:"name"`
+	Name string `json:"name"`
 	ModTime string `json:"time"`
-	Size    uint64 `json:"size"`
-	Hash    string `json:"hash"`
+	Size uint64 `json:"size"`
+	Hash string `json:"hash"`
 }
 
 func hashRegistryPath() string {
@@ -35,7 +35,7 @@ func readHashRegistry() ([]HashRecord, error) {
 	var records []HashRecord
 	f, err := os.Open(hashRegistryPath())
 	if os.IsNotExist(err) {
-		return nil, nil // no registry yet — not an error
+		return nil, nil // no registry yet · not an error
 	}
 	if err != nil {
 		return nil, err
@@ -81,7 +81,7 @@ func rewriteHashRegistry(records []HashRecord) error {
 
 // HandleExportsList returns metadata for every export file (sorted newest-first).
 // Hashes come from .hash_registry.jsonl (computed once at export time) instead
-// of re-hashing every file on each request — that was the slow part. Files with
+// of re-hashing every file on each request · that was the slow part. Files with
 // no registry entry (e.g. created before the registry existed) show "unknown".
 func HandleExportsList(c *gin.Context) {
 	records, _ := readHashRegistry()
@@ -117,10 +117,10 @@ func HandleExportsList(c *gin.Context) {
 		}
 
 		result = append(result, exportFile{
-			Name:    name,
+			Name: name,
 			ModTime: info.ModTime().Format(time.RFC3339),
-			Size:    uint64(info.Size()),
-			Hash:    hash,
+			Size: uint64(info.Size()),
+			Hash: hash,
 		})
 	}
 

@@ -65,7 +65,7 @@ func HandleResumeGet(db *gorm.DB) gin.HandlerFunc {
 }
 
 // bindResumePayload returns the trimmed JSON object from the request
-// envelope, or an error describing the bad input — respond with 400.
+// envelope, or an error describing the bad input · respond with 400.
 func bindResumePayload(c *gin.Context) (string, error) {
 	var input resumeInput
 	if err := c.ShouldBindJSON(&input); err != nil {
