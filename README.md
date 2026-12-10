@@ -1,4 +1,4 @@
-# App — Log-Search Platform · live: [app.traipoap.com](https://app.traipoap.com)
+# App — Log-Search Platform · live: [portfolio.traipoap.com](https://portfolio.traipoap.com)
 
 [![Pipeline](https://github.com/traipoap/app/actions/workflows/pipeline.yml/badge.svg)](https://github.com/traipoap/app/actions/workflows/pipeline.yml)
 ![Go](https://img.shields.io/badge/Backend-Go%20%7C%20Gin-00ADD8)
@@ -270,4 +270,5 @@ curl "$QUICKWIT_URL/api/v1/indexes"
 | [traipoap/traipoap](https://github.com/traipoap) | Summary — platform overview and documentation |
 | [traipoap/infra](https://github.com/traipoap/infra) | Infrastructure — Proxmox VMs (Terraform) + K3s cluster setup (Ansible) |
 | [traipoap/app](https://github.com/traipoap/app) | Application — this repository (Go/Gin API + Astro dashboard) |
+| [traipoap/microservices-demo](https://github.com/traipoap/microservices-demo) | DevSecOps — CI/CD pipeline for the Google microservices demo (Gitleaks, SonarQube, Trivy, cosign, GHCR, GitOps) |
 | [traipoap/gitops](https://github.com/traipoap/gitops) | GitOps — ArgoCD manifests (Applications, AppProjects) |
