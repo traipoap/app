@@ -4,8 +4,8 @@ import "../styles/cv.css";
 ---
 
 <Layout
-    title="CV / Resume — Traipoap Hunthong · DevOps Engineer"
-    description="Preview and download the resume of Traipoap Hunthong (DevOps Engineer) — all published versions, print-ready A4 PDF."
+    title="CV / Resume: Traipoap Hunthong · DevOps Engineer"
+    description="Preview and download the resume of Traipoap Hunthong (DevOps Engineer), all published versions, print-ready A4 PDF."
 >
     <div class="cv-page">
         <header class="cv-head">
@@ -114,13 +114,13 @@ import "../styles/cv.css";
             if (typeof updatedAt === "string") {
                 const d = new Date(updatedAt);
                 if (!isNaN(d.getTime())) {
-                    return `Latest — published ${d.toLocaleString([], {
+                    return `Latest published ${d.toLocaleString([], {
                         dateStyle: "medium",
                         timeStyle: "short",
                     })}`;
                 }
             }
-            return "Latest — published from CV Builder";
+            return "Latest published from CV Builder";
         }
 
         async function loadStore(): Promise<Store> {
@@ -155,10 +155,10 @@ import "../styles/cv.css";
                     }
                 }
             } catch {
-                // Offline / API down — fall back to the bundled sample.
+                // Offline / API down fall back to the bundled sample.
             }
             sourceNote.textContent =
-                "Sample data — not yet published, or server unreachable (this page still works normally)";
+                "Sample data: not yet published, or server unreachable (this page still works normally)";
             return fallbackStore();
         }
 
@@ -169,7 +169,7 @@ import "../styles/cv.css";
                 const b = document.createElement("button");
                 b.type = "button";
                 b.className = "seg-btn";
-                b.textContent = n; // text node — safe for any name
+                b.textContent = n; // text node safe for any name
                 b.addEventListener("click", () => {
                     versionSeg
                         .querySelectorAll(".seg-btn")

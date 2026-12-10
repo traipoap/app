@@ -6,7 +6,7 @@ interface Props {
 }
 ---
 
-<Layout title="Sign In — LUMINA" bodyClass="auth">
+<Layout title="Sign In LUMINA" bodyClass="auth">
     <a href="/app/" class="back-link">
         <svg
             viewBox="0 0 24 24"
@@ -24,7 +24,7 @@ interface Props {
     <main class="auth-card">
         <!-- Logo Section -->
         <div class="auth-header">
-            <a href="/" class="logo" aria-label="LUMINA — home">
+            <a href="/" class="logo" aria-label="LUMINA home">
                 <span class="logo-mark">
                     <svg
                         viewBox="0 0 24 24"
@@ -425,7 +425,7 @@ interface Props {
             // Make actual API call to backend (with 10s timeout)
             // Use a SAME-ORIGIN relative URL (/api/auth/login). The Vite
             // dev proxy (astro.config.mjs) forwards it to
-            // http://localhost:8080 — so the browser sees a same-origin
+            // http://localhost:8080 so the browser sees a same-origin
             // request and CORS is not involved. (This inline <script> is
             // not a module, so import.meta is unavailable here.)
             const apiUrl = `/api/auth/login`;
@@ -473,7 +473,7 @@ interface Props {
                             target = "/setting/";
                         }
                     } catch {
-                        // Unreadable token claims — keep the default target.
+                        // Unreadable token claims keep the default target.
                     }
 
                     const searchParams = new URLSearchParams();
@@ -572,7 +572,7 @@ interface Props {
                     btn.classList.add("copied");
                     setTimeout(() => btn.classList.remove("copied"), 1500);
                 } catch {
-                    // clipboard unavailable — ignore
+                    // clipboard unavailable ignore
                 }
             });
         });
@@ -932,7 +932,7 @@ interface Props {
         }
 
         .checkbox-wrapper input[type="checkbox"]:checked ~ .checkmark {
-            /* white check glyph — #3d49dd gives 5.3:1 */
+            /* white check glyph #3d49dd gives 5.3:1 */
             background: #3d49dd;
             border-color: #3d49dd;
         }
@@ -969,7 +969,7 @@ interface Props {
             padding: 0.8125rem 1.5rem;
             border: none;
             border-radius: 10px;
-            /* white text needs ≥4.5:1 — #3d49dd gives 5.3:1 */
+            /* white text needs ≥4.5:1 #3d49dd gives 5.3:1 */
             background: #3d49dd;
             color: #fff;
             font-size: 0.9375rem;

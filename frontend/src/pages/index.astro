@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import Layout from "../layouts/Layout.astro";
 
-// เวลา build จริงสำหรับแสดงใน footer — หน้า static ถูก generate ตอนรัน
+// เวลา build จริงสำหรับแสดงใน footer หน้า static ถูก generate ตอนรัน
 // build/dev ดังนั้น new Date() ใน frontmatter คือเวลาตอน generate พอดี
 const buildStamp = new Date().toLocaleString("th-TH", {
     hour12: false,
@@ -12,7 +12,7 @@ const buildStamp = new Date().toLocaleString("th-TH", {
     timeStyle: "short",
 });
 
-// Evidence screenshots — drop the file into public/shots/ (webp/png/jpg)
+// Evidence screenshots drop the file into public/shots/ (webp/png/jpg)
 // and the matching card picks it up automatically at build time.
 function shotSrc(name: string): string | null {
     for (const ext of ["webp", "png", "jpg"]) {
@@ -28,7 +28,7 @@ function shotSrc(name: string): string | null {
 ---
 
 <Layout
-    title="TRAIPOAP HUNTHONG — DevOps Engineer Portfolio"
+    title="TRAIPOAP HUNTHONG DevOps Engineer Portfolio"
     description="พอร์ตโฟลิโอ DevOps: K3s cluster บน Proxmox, GitOps ด้วย ArgoCD, CI/CD และ AWS DR"
     lang="th"
     bodyClass="pf"
@@ -111,8 +111,8 @@ function shotSrc(name: string): string | null {
                     </div>
                     <div class="hstat">
                         <b>
-                            <span class="count" data-to="4" data-dec="0">
-                                4
+                            <span class="count" data-to="5" data-dec="0">
+                                5
                             </span>
                         </b>
                         <span>โครงการหลัก</span>
@@ -151,7 +151,7 @@ function shotSrc(name: string): string | null {
                     <i></i>
                     <i></i>
                     <i></i>
-                    <em>traipoap@super-node: ~/cluster — ssh</em>
+                    <em>traipoap@super-node: ~/cluster ssh</em>
                 </div>
                 <div class="term-body" id="term">
                     <div class="tl-cmd">kubectl get nodes</div>
@@ -167,7 +167,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     </div>
                     <div class="tl-out">14</div>
                     <div class="tl-cmd">
-                        curl -s https://app.traipoap.com/healthz
+                        curl -s https://portfolio.traipoap.com/healthz
                     </div>
                     <div class="tl-ok">&#123;"status":"ok"&#125;</div>
                     <div class="tl-dim">
@@ -187,7 +187,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                 <b>◆</b>
                 VECTOR<b>◆</b>TRIVY<b>◆</b>SONARQUBE<b>◆</b>GITLEAKS<b>◆</b>
                 ZABBIX
-                <b>◆</b>AWS<b>◆</b>GO<b>◆</b>ASTRO<b>◆</b>
+                <b>◆</b>AWS<b>◆</b>COSIGN<b>◆</b>GO<b>◆</b>ASTRO<b>◆</b>
             </span>
             <span>
                 PROXMOX VE<b>◆</b>TERRAFORM<b>◆</b>ANSIBLE<b>◆</b>K3S<b>◆</b>
@@ -195,7 +195,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                 <b>◆</b>
                 VECTOR<b>◆</b>TRIVY<b>◆</b>SONARQUBE<b>◆</b>GITLEAKS<b>◆</b>
                 ZABBIX
-                <b>◆</b>AWS<b>◆</b>GO<b>◆</b>ASTRO<b>◆</b>
+                <b>◆</b>AWS<b>◆</b>COSIGN<b>◆</b>GO<b>◆</b>ASTRO<b>◆</b>
             </span>
         </div>
     </div>
@@ -290,7 +290,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                                     y="116"
                                     text-anchor="middle"
                                 >
-                                    resolves app.traipoap.com
+                                    resolves portfolio.traipoap.com
                                 </text>
                             </g>
                             <path
@@ -443,7 +443,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                                     rx="9"
                                 />
                                 <text class="sub" x="76" y="424">
-                                    K3S CLUSTER — 3 CP (ETCD QUORUM) + 3 WORKERS
+                                    K3S CLUSTER: 3 CP (ETCD QUORUM) + 3 WORKERS
                                 </text>
                                 <rect
                                     class="node"
@@ -704,24 +704,24 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                             <span class="mono">LAYER 01</span>
                         </h3>
                         <p>
-                            Cloudflare resolve app.traipoap.com แล้วส่งเข้า
+                            Cloudflare resolve portfolio.traipoap.com แล้วส่งเข้า
                             CloudFront ซึ่งแยกทางตาม behavior: request ปกติไปที่
                             k3s-origin ผ่าน Cloudflare Tunnel ส่วน DR ไปที่ static
                             site บน S3 + Lambda
                         </p>
                         <ul>
                             <li>
-                                <b>AWS CloudFront · behaviors</b> — จุดเข้าเดียว
+                                <b>AWS CloudFront · behaviors</b> จุดเข้าเดียว
                                 ของทั้งระบบ เลือก origin ตาม condition เครื่อง lab
                                 ไม่ต้องเปิด public IP
                             </li>
                             <li>
-                                <b>Main — portfolio-origin.traipoap.com</b> →
+                                <b>Main portfolio-origin.traipoap.com</b> →
                                 Cloudflare Tunnel วิ่งเข้า super-node
                                 โดยไม่เปิดพอร์ตสาธารณะ TLS จบที่ edge
                             </li>
                             <li>
-                                <b>DR — S3 web static + Lambda</b> — เมื่อ origin
+                                <b>DR: S3 web static + Lambda</b> เมื่อ origin
                                 หลักล่ม CloudFront สลับไป static site บน S3 โดยมี
                                 Lambda ช่วย routing/fallback
                             </li>
@@ -752,8 +752,8 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         </h3>
                         <p>
                             K3s 6 โหนดบน VM ของ Proxmox: 3 control-plane (etcd
-                            quorum) + 3 worker — Terraform clone จาก template
-                            และ scale จำนวนโหนดด้วยตัวแปร count จากนั้น teardown
+                            quorum) + 3 worker, Terraform clone จาก template และ
+                            scale จำนวนโหนดด้วยตัวแปร count จากนั้น teardown
                             ทั้งระบบด้วย terraform destroy
                         </p>
                         <ul>
@@ -782,15 +782,15 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         </p>
                         <ul>
                             <li>
-                                <b>app</b> — Go/Gin + Astro log-search platform
-                                ที่ app.traipoap.com
+                                <b>app</b>: Go/Gin + Astro log-search platform ที่
+                                portfolio.traipoap.com
                             </li>
                             <li>
                                 <b>Prometheus + Grafana</b> เก็บ metric และ
                                 OpenTelemetry ส่ง log ไป Loki
                             </li>
                             <li>
-                                <b>ArgoCD</b> reconcile จาก Git ต่อเนื่อง — drift
+                                <b>ArgoCD</b> reconcile จาก Git ต่อเนื่อง, drift
                                 ถูกแก้กลับอัตโนมัติ ไม่ต้อง deploy ด้วยมือ
                             </li>
                         </ul>
@@ -919,7 +919,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         <li>
                             <span class="n">01</span>
                             <div>
-                                <b>Terraform — กำเนิดโหนด</b>
+                                <b>Terraform: กำเนิดโหนด</b>
                                 <p>
                                     สั่งสร้าง VM บน Proxmox ทั้งฝูงจากไฟล์เดียว พร้อม
                                     network, disk และ cloud-init ครบ
@@ -929,7 +929,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         <li>
                             <span class="n">02</span>
                             <div>
-                                <b>Ansible — ปรับค่าโหนดให้ตรงกันทุกเครื่อง</b>
+                                <b>Ansible: ปรับค่าโหนดให้ตรงกันทุกเครื่อง</b>
                                 <p>
                                     SSH hardening, ติดตั้ง containerd, bootstrap
                                     K3s ทั้ง control-plane และ worker ในรอบเดียว
@@ -939,9 +939,9 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         <li>
                             <span class="n">03</span>
                             <div>
-                                <b>ArgoCD — แอปและ config ทั้งหมดอยู่ใน Git</b>
+                                <b>ArgoCD: แอปและ config ทั้งหมดอยู่ใน Git</b>
                                 <p>
-                                    ทุก state อยู่ใน Git — ArgoCD reconcile ต่อเนื่อง
+                                    ทุก state อยู่ใน Git, ArgoCD reconcile ต่อเนื่อง
                                     drift เมื่อไหร่ ระบบ heal เองโดยอัตโนมัติ
                                 </p>
                             </div>
@@ -984,34 +984,34 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     </div>
                     <div class="codebox">
                         <div class="codep on" data-p="tf">
-                            <pre><span class="c"># proxmox/cluster.tf — clone VM จาก template แล้ว scale ด้วยตัวแปรเดียว</span>
+                            <pre><span class="c"># proxmox/cluster.tf clone VM จาก template แล้ว scale ด้วยตัวแปรเดียว</span>
 <span class="k">resource</span> <span class="f">"proxmox_virtual_environment_vm"</span> <span class="v">"k3s_node"</span> &#123;
-  count     = <span class="v">var.node_count</span>      <span class="c"># 3 cp + 3 workers</span>
-  name      = <span class="s">"k3s-&#36;&#123;count.index + 1&#125;"</span>
+  count = <span class="v">var.node_count</span> <span class="c"># 3 cp + 3 workers</span>
+  name = <span class="s">"k3s-&#36;&#123;count.index + 1&#125;"</span>
 
   clone &#123;
-    template_id = <span class="s">"local:100"</span>  <span class="c"># base template</span>
-    full        = <span class="s">true</span>
+    template_id = <span class="s">"local:100"</span> <span class="c"># base template</span>
+    full = <span class="s">true</span>
   &#125;
 
-  cpu    &#123; cores = <span class="v">2</span> &#125;
+  cpu &#123; cores = <span class="v">2</span> &#125;
   memory = <span class="v">4096</span>
 
   agent &#123; enabled = <span class="s">true</span> &#125;
 
   <span class="c"># remote state บน HCP → render Ansible inventory + HAProxy config</span>
-  <span class="c"># terraform destroy — teardown ทั้งระบบอย่างสะอาด</span>
+  <span class="c"># terraform destroy teardown ทั้งระบบอย่างสะอาด</span>
 &#125;</pre>
                         </div>
                         <div class="codep" data-p="an">
-                            <pre><span class="c"># site.yml — ปรับโหนดให้เหมือนกันทุกเครื่องแบบทำซ้ำได้</span>
+                            <pre><span class="c"># site.yml ปรับโหนดให้เหมือนกันทุกเครื่องแบบทำซ้ำได้</span>
 - <span class="k">hosts</span>: k3s_cluster
   <span class="k">become</span>: <span class="s">true</span>
   <span class="k">roles</span>:
-    - common            <span class="c"># timezone, ssh hardening, fail2ban</span>
+    - common <span class="c"># timezone, ssh hardening, fail2ban</span>
     - containerd
     - &#123; <span class="k">role</span>: k3s_control_plane, <span class="k">when</span>: <span class="s">"'cp' in group_names"</span> &#125;
-    - &#123; <span class="k">role</span>: k3s_agent,         <span class="k">when</span>: <span class="s">"'worker' in group_names"</span> &#125;
+    - &#123; <span class="k">role</span>: k3s_agent, <span class="k">when</span>: <span class="s">"'worker' in group_names"</span> &#125;
 
   <span class="k">tasks</span>:
     - <span class="k">name</span>: ติด label ให้ scheduler
@@ -1021,7 +1021,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
           traipoap.local/tier: <span class="s">"&#123;&#123; node_tier &#125;&#125;"</span></pre>
                         </div>
                         <div class="codep" data-p="hm">
-                            <pre><span class="c"># gitops/apps — ArgoCD Application: sync จาก Git ต่อเนื่อง</span>
+                            <pre><span class="c"># gitops/apps ArgoCD Application: sync จาก Git ต่อเนื่อง</span>
 <span class="k">apiVersion</span>: <span class="s">argoproj.io/v1alpha1</span>
 <span class="k">kind</span>: <span class="s">Application</span>
 <span class="k">metadata</span>:
@@ -1038,7 +1038,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
   syncPolicy:
     automated:
       prune: <span class="v">true</span>
-      selfHeal: <span class="v">true</span>  <span class="c"># drift ถูก sync กลับจาก Git อัตโนมัติ</span></pre>
+      selfHeal: <span class="v">true</span> <span class="c"># drift ถูก sync กลับจาก Git อัตโนมัติ</span></pre>
                         </div>
                     </div>
                 </div>
@@ -1055,32 +1055,35 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
             <div class="sec-head rv">
                 <span class="sec-idx">04</span>
                 <div>
-                    <span class="sec-tag">CI/CD · LIVE FROM GITHUB</span>
+                    <span class="sec-tag">
+                        DEVSECOPS · CI/CD · LIVE FROM GITHUB
+                    </span>
                     <h2 class="lm">
-                        <span>ทุก commit ผ่าน pipeline เดียวกัน</span>
+                        <span>ทุก commit ผ่าน security gate ก่อนถึง registry</span>
                     </h2>
                     <p class="sub">
                         ข้อมูลจริงจาก GitHub Actions ของ{" "}
                         <code class="mono" style="color:var(--grn)">
-                            traipoap/app
+                            traipoap/microservices-demo
                         </code>{" "}
-                        — commit ล่าสุด ผลของแต่ละ job และเวลาที่ใช้จริง
+                        12 services · 5 ภาษา: Gitleaks → SAST → Trivy → cosign →
+                        GitOps
                     </p>
                 </div>
             </div>
             <div class="pipe-panel rv">
                 <div class="pipe-top">
                     <span class="commit" id="pipeCommit">
-                        commit <span class="hash">—</span> ·{" "}
+                        commit <span class="hash"> </span> ·{" "}
                         <b>กำลังโหลดข้อมูลจริงจาก GitHub…</b>
                     </span>
                     <span class="pipe-total">
-                        เวลาทั้งหมด <b id="pipeTime">—</b>
+                        เวลาทั้งหมด <b id="pipeTime"> </b>
                     </span>
                     <a
                         class="btn"
                         id="pipeRunLink"
-                        href="https://github.com/traipoap/app/actions/workflows/pipeline.yml"
+                        href="https://github.com/traipoap/microservices-demo/actions/workflows/ci-cd-pipeline.yml"
                         target="_blank"
                         rel="noopener"
                     >
@@ -1093,36 +1096,31 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                 <div class="steps" id="steps">
                     <i id="pipeFill"></i>
                     <div class="step">
+                        <span class="dot">✓</span>
+                        <b>Gitleaks secret scan</b>
+                        <small>HARD GATE · full history</small>
+                        <em>กำลังโหลด…</em>
+                    </div>
+                    <div class="step">
                         <span class="dot">⇪</span>
-                        <b>Detect changed service</b>
-                        <small>dorny/paths-filter</small>
-                        <em>กำลังโหลด…</em>
-                    </div>
-                    <div class="step">
-                        <span class="dot">✓</span>
-                        <b>Gitleaks — secret scan</b>
-                        <small>full history · SARIF</small>
-                        <em>กำลังโหลด…</em>
-                    </div>
-                    <div class="step">
-                        <span class="dot">✓</span>
-                        <b>SonarQube — quality &amp; security</b>
-                        <small>quality gate</small>
+                        <b>Detect changed services</b>
+                        <small>build เฉพาะ service ที่เปลี่ยน</small>
                         <em>กำลังโหลด…</em>
                     </div>
                     <div class="step">
                         <span class="dot">▣</span>
-                        <b>Backend — build, Trivy, push</b>
-                        <small>GHCR + ECR</small>
+                        <b>Lane security gates ต่อ service</b>
+                        <small>test · SAST · Trivy · cosign</small>
                         <em>กำลังโหลด…</em>
                     </div>
                     <div class="step">
-                        <span class="dot">▣</span>
-                        <b>Frontend — build, Trivy, push</b>
-                        <small>GHCR + S3</small>
+                        <span class="dot">⇪</span>
+                        <b>Deploy promote → ArgoCD sync</b>
+                        <small>green services only</small>
                         <em>กำลังโหลด…</em>
                     </div>
                 </div>
+                <div class="gate-strip" id="gateStrip"></div>
                 <div class="pipe-log" id="pipeLog">
                     <div>
                         <span class="lt">[--:--:--]</span>กำลังโหลดข้อมูลจริงจาก
@@ -1134,7 +1132,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                 <div class="pn rv">
                     <b>ทำไมต้อง GitOps?</b>
                     <p>
-                        Git เป็น source of truth เดียว — สิ่งที่อยู่ในคลัสเตอร์
+                        Git เป็น source of truth เดียว สิ่งที่อยู่ในคลัสเตอร์
                         ควรตรงกับที่อยู่ใน repo ถ้าไม่ตรง ArgoCD จะ sync กลับให้
                     </p>
                 </div>
@@ -1148,8 +1146,9 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                 <div class="pn rv" style="--d:2">
                     <b>ถ้า build ล้มเหลวกลางทาง?</b>
                     <p>
-                        pipeline หยุดก่อน push — image ที่ติด secret scanning
-                        หรือมีช่องโหว่ CRITICAL/HIGH จะไม่ถูกส่งขึ้น registry
+                        pipeline หยุดก่อน push service ที่ติด secret scan หรือมี ช่องโหว่
+                        CRITICAL จะไม่ถูกส่งขึ้น registry (SARIF เข้า code scanning
+                        ทุกครั้ง)
                     </p>
                 </div>
             </div>
@@ -1167,7 +1166,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         <span>สถานะแอปใน ArgoCD (ตัวอย่าง)</span>
                     </h2>
                     <p class="sub">
-                        แอปทั้งหมดในคลัสเตอร์ — รวมถึง Google microservices-demo (10
+                        แอปทั้งหมดในคลัสเตอร์ รวมถึง Google microservices-demo (10
                         services) · แถว grafana เป็นตัวอย่าง drift พร้อมเดโมการ sync
                     </p>
                 </div>
@@ -1252,7 +1251,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                                     style="font-size:12px"
                                     id="certSync"
                                 >
-                                    — image ใหม่ใน git ยังไม่ได้เข้าคลัสเตอร์
+                                    image ใหม่ใน git ยังไม่ได้เข้าคลัสเตอร์
                                 </td>
                                 <td>
                                     <button
@@ -1309,7 +1308,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         <span>ระบบที่ดี ต้องส่องเห็นข้างใน</span>
                     </h2>
                     <p class="sub">
-                        กราฟด้านล่างเป็นข้อมูลจำลองเพื่อการสาธิต —
+                        กราฟด้านล่างเป็นข้อมูลจำลองเพื่อการสาธิต.
                         ส่วนด้านล่างสุดเป็นบันทึกการซ้อม failover DR ที่ทำจริง
                     </p>
                 </div>
@@ -1317,7 +1316,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
             <div class="graf-grid">
                 <div class="gpanel p-cpu rv">
                     <header>
-                        <b>CPU — CLUSTER</b>
+                        <b>CPU CLUSTER</b>
                         <span id="cpuVal">36%</span>
                     </header>
                     <div class="gbody">
@@ -1405,7 +1404,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
 
             <div class="chaos rv">
                 <h3>
-                    Chaos Drill — ซ้อม Failover DR site AWS{" "}
+                    Chaos Drill: ซ้อม Failover DR site AWS{" "}
                     <span class="mono">GAME-DAY</span>
                 </h3>
                 <p>
@@ -1417,13 +1416,14 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         <time>10:02:00</time>
                         <b>Primary origin ล่ม</b>
                         <p>
-                            จำลอง K3s origin ของ app.traipoap.com ตอบ 5xx ต่อเนื่อง
+                            จำลอง K3s origin ของ portfolio.traipoap.com ตอบ 5xx
+                            ต่อเนื่อง
                         </p>
                     </div>
                     <div class="tl-item">
                         <time>10:02:04</time>
                         <b>CloudFront origin group สลับ</b>
-                        <p>ตรวจเจอ 4xx/5xx — failover ไป origin สำรอง</p>
+                        <p>ตรวจเจอ 4xx/5xx failover ไป origin สำรอง</p>
                     </div>
                     <div class="tl-item">
                         <time>10:02:08</time>
@@ -1436,7 +1436,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     <div class="tl-item">
                         <time>10:03:00</time>
                         <b>บริการกลับมาครบ</b>
-                        <p>ผู้ใช้งานแทบไม่รู้สึก — ไม่มีข้อมูลสูญหาย</p>
+                        <p>ผู้ใช้งานแทบไม่รู้สึก ไม่มีข้อมูลสูญหาย</p>
                     </div>
                 </div>
                 <div class="chaos-result">
@@ -1452,8 +1452,8 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                 </div>
                 <div class="lesson">
                     <b>บทเรียนที่ได้:</b> รอบแรก failover ช้าเพราะ edge cache ยังถือ
-                    origin เก่าไว้ — หลังปรับ origin groups + CloudFront Function
-                    เหลือ 6 วินาที
+                    origin เก่าไว้ หลังปรับ origin groups + CloudFront Function เหลือ
+                    6 วินาที
                 </div>
             </div>
         </div>
@@ -1467,7 +1467,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                 <div>
                     <span class="sec-tag">WORKING PROCESS</span>
                     <h2 class="lm">
-                        <span>กว่าจะเป็นระบบนี้ — 6 ขั้นตอน</span>
+                        <span>กว่าจะเป็นระบบนี้ 6 ขั้นตอน</span>
                     </h2>
                     <p class="sub">
                         ลำดับงานตั้งแต่ตัดสินใจจนระบบรัน รวมช่วงที่ล้มเหลว และวิธีแก้
@@ -1496,8 +1496,8 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         </div>
                         <p>
                             Terraform ครั้งแรกใช้เวลาหลายวัน หลังจากนั้นสร้างโหนดใหม่
-                            ได้ในไม่กี่นาทีและได้ผลเหมือนเดิมทุกครั้ง — state อยู่บน HCP
-                            และใช้ render inventory กับ HAProxy config
+                            ได้ในไม่กี่นาทีและได้ผลเหมือนเดิมทุกครั้ง, state อยู่บน HCP และใช้
+                            render inventory กับ HAProxy config
                         </p>
                     </div>
                 </article>
@@ -1521,7 +1521,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         <p>
                             ทุกการเปลี่ยนแปลงผ่าน pipeline เดียว: Gitleaks +
                             SonarQube → build → Trivy gate → GHCR → ArgoCD
-                            deploy — ไม่มีขั้นตอน deploy ด้วยมือ
+                            deploy, ไม่มีขั้นตอน deploy ด้วยมือ
                         </p>
                     </div>
                 </article>
@@ -1532,8 +1532,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         <div class="tool">PROMETHEUS + GRAFANA</div>
                         <p>
                             เก็บ metric ตั้งแต่ระดับโหนดถึง service mesh และส่ง log ผ่าน
-                            OpenTelemetry ไป Loki — ตั้ง alert
-                            เฉพาะเรื่องที่ต้องเข้าไปแก้
+                            OpenTelemetry ไป Loki ตั้ง alert เฉพาะเรื่องที่ต้องเข้าไปแก้
                         </p>
                     </div>
                 </article>
@@ -1543,8 +1542,8 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         <h3>ทุบเพื่อเรียนรู้</h3>
                         <div class="tool">CHAOS DRILL + ADR</div>
                         <p>
-                            ทุกเดือนจะปิดอะไรสักอย่างโดยตั้งใจ — ซ้อม failover AWS
-                            หรือถอดโหนด — แล้วจดสิ่งที่เรียนรู้ไว้
+                            ทุกเดือนจะปิดอะไรสักอย่างโดยตั้งใจ, ซ้อม failover AWS
+                            หรือถอดโหนด แล้วจดสิ่งที่เรียนรู้ไว้
                         </p>
                     </div>
                 </article>
@@ -1560,11 +1559,11 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                 <div>
                     <span class="sec-tag">EVIDENCE · CHECK IT YOURSELF</span>
                     <h2 class="lm">
-                        <span>หลักฐาน 5 ด้าน — ตรวจสอบได้เอง</span>
+                        <span>หลักฐาน 6 ด้าน ตรวจสอบได้เอง</span>
                     </h2>
                     <p class="sub">
-                        แต่ละด้านมี link ไปที่ระบบจริง — repo ทั้ง 3 เป็น public กดดู
-                        commit และ pipeline ได้เลย
+                        แต่ละด้านมี link ไปที่ระบบจริง repo ทั้ง 4 เป็น public กดดู commit
+                        และ pipeline ได้เลย
                     </p>
                 </div>
             </div>
@@ -1586,12 +1585,12 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         )}
                     </div>
                     <div class="ev-body">
-                        <span class="ev-tag">01 · CI/CD — SECURITY GATES</span>
+                        <span class="ev-tag">01 · CI/CD SECURITY GATES</span>
                         <h3>pipeline ที่ gate ด้วย security จริงทุก commit</h3>
                         <p>
                             Gitleaks สแกน secret ที่รั่ว → SonarQube ตรวจ SAST →
                             Trivy สแกนช่องโหว่ระดับ CRITICAL/HIGH (SARIF) → build
-                            เฉพาะส่วนที่เปลี่ยน → push GHCR → Argo CD deploy —
+                            เฉพาะส่วนที่เปลี่ยน → push GHCR → Argo CD deploy
                             ดูการรันล่าสุดของ traipoap/app ได้เลย
                         </p>
                         <a
@@ -1626,7 +1625,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         )}
                     </div>
                     <div class="ev-body">
-                        <span class="ev-tag">02 · GITOPS — ARGO CD</span>
+                        <span class="ev-tag">02 · GITOPS ARGO CD</span>
                         <h3>Git คือแหล่งความจริงของคลัสเตอร์</h3>
                         <p>
                             Argo CD sync ต่อเนื่องและแก้ configuration drift เอง ·
@@ -1671,7 +1670,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         <h3>K3s HA ที่รัน workload จริงบน platform นี้</h3>
                         <p>
                             K3s แบบ HA (etcd quorum 3 โหนด) + Istio ambient +
-                            Gateway API — รันทั้ง log platform และ Google
+                            Gateway API รันทั้ง log platform และ Google
                             microservices-demo (10 services) บน platform เดียวกัน
                             สร้างทั้งหมดจากโค้ด
                         </p>
@@ -1706,11 +1705,11 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     </div>
                     <div class="ev-body">
                         <span class="ev-tag">04 · OBSERVABILITY</span>
-                        <h3>เห็นระบบจากข้างใน — metrics · traces · logs</h3>
+                        <h3>เห็นระบบจากข้างใน metrics · traces · logs</h3>
                         <p>
                             Prometheus + Grafana ติดตามสถานะระบบ · OpenTelemetry
                             ส่ง trace และ log ไปยัง Loki · Grafana ค้นหา log ทั้งหมด
-                            — ลองเองได้ที่หน้า Query ของเว็บนี้
+                            ลองเองได้ที่หน้า Query ของเว็บนี้
                         </p>
                         <a
                             class="ev-link"
@@ -1742,15 +1741,15 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         )}
                     </div>
                     <div class="ev-body">
-                        <span class="ev-tag">05 · IaC — MULTI-REGION DR</span>
-                        <h3>สร้างใหม่จากโค้ดได้ทั้งหมด — และรอดเมื่อ region ล่ม</h3>
+                        <span class="ev-tag">05 · IaC MULTI-REGION DR</span>
+                        <h3>สร้างใหม่จากโค้ดได้ทั้งหมด และรอดเมื่อ region ล่ม</h3>
                         <p>
                             Terraform modules (CloudFront · ECR · IAM · S3 ·
                             ACM) + CloudFront Function จัดการ clean-URL routing +
                             OAC/SigV4 เข้าถึง S3 แบบส่วนตัว · CloudFront origin
                             groups failover จาก K3s ไปยัง Go API บน Lambda (ECR)
-                            และ static site บน S3 ข้าม ap-southeast-1 / 7 —
-                            app.traipoap.com ไม่หยุดแม้ region หลักขัดข้อง
+                            และ static site บน S3 ข้าม ap-southeast-1 / 7
+                            portfolio.traipoap.com ไม่หยุดแม้ region หลักขัดข้อง
                         </p>
                         <a
                             class="ev-link"
@@ -1761,6 +1760,57 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                             <span>ตรวจสอบ</span>
                             <span class="mono">
                                 github.com/traipoap/infra · aws/
+                            </span>
+                            <span aria-hidden="true">→</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="ev wide rv" style="--d:5">
+                    <div class="ev-shot">
+                        {shotSrc("06-devsecops") ? (
+                            <img
+                                src={shotSrc("06-devsecops")}
+                                alt="GitHub Actions pipeline ของ traipoap/microservices-demo · 12 lanes ผ่าน security gates"
+                                loading="lazy"
+                            />
+                        ) : (
+                            <span class="ev-ph">
+                                AWAITING SCREENSHOT
+                                <br />
+                                public/shots/06-devsecops.webp
+                            </span>
+                        )}
+                    </div>
+                    <div class="ev-body">
+                        <span class="ev-tag">
+                            06 · DEVSECOPS 12-SERVICE PIPELINE
+                        </span>
+                        <h3>
+                            pipeline 12 services 5 ภาษา ทุก stage ผ่าน security
+                            gate ก่อนถึง registry
+                        </h3>
+                        <p>
+                            Google microservices-demo (Go · C# · Node.js ·
+                            Python · Java): Gitleaks hard gate ทั้ง repo → change
+                            detection build เฉพาะ service ที่เปลี่ยน (parallel
+                            lanes) → unit test + coverage → SonarQube SAST
+                            quality gate → Trivy FS (vuln + misconfig + secret)
+                            → buildx → Trivy image scan (CRITICAL block) → push
+                            GHCR → cosign keyless signing (Sigstore OIDC) →
+                            fan-in promote เฉพาะ lane ที่ green เข้า main (bump
+                            tag) → Argo CD sync อัตโนมัติ SARIF เข้า code scanning
+                            แม้ scan จะ fail
+                        </p>
+                        <a
+                            class="ev-link"
+                            href="https://github.com/traipoap/microservices-demo"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <span>ตรวจสอบ</span>
+                            <span class="mono">
+                                github.com/traipoap/microservices-demo
                             </span>
                             <span aria-hidden="true">→</span>
                         </a>
@@ -1832,7 +1882,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                 <div class="rv" style="--d:1">
                     <div class="xp">
                         <div class="xp-item">
-                            <time>ม.ค. 2022 — ปัจจุบัน</time>
+                            <time>ม.ค. 2022 ปัจจุบัน</time>
                             <b>Network Administrator (Tier-2)</b>
                             <div class="org">
                                 บริษัท 360 Bizmate จำกัด (NT, กสท โทรคมนาคม)
@@ -1870,8 +1920,8 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                             <b>การศึกษา</b>
                             <p>วิทยาศาสตรบัณฑิต (วิทยาการคอมพิวเตอร์)</p>
                             <small>
-                                มหาวิทยาลัยเทคโนโลยีราชมงคลพระนคร · ส.ค. 2014 —
-                                พ.ค. 2018
+                                มหาวิทยาลัยเทคโนโลยีราชมงคลพระนคร · ส.ค. 2014 พ.ค.
+                                2018
                             </small>
                         </div>
                         <div class="ec">
@@ -1923,13 +1973,13 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         <li class="course">
                             <span class="ck">✓</span>
                             <div>
-                                <b>CKA / CKAD Exam Prep — Hands-on labs</b>
+                                <b>CKA / CKAD Exam Prep Hands-on labs</b>
                                 <span class="prov">
                                     KILLER.SH + LINUX ACADEMY
                                 </span>
                                 <p>
                                     เตรียมสอบ CKA/CKAD ด้วย lab แบบ hands-on ทุกข้อ
-                                    — สไตล์การทำ lab เดียวกันถูกนำไปใช้ตั้ง cluster
+                                    สไตล์การทำ lab เดียวกันถูกนำไปใช้ตั้ง cluster
                                     ใหม่จริงบน Proxmox ทุกครั้ง
                                 </p>
                             </div>
@@ -2006,7 +2056,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                             <p>
                                 คู่มือภาคปฏิบัติสำหรับ Reskill/Upskill ด้าน DevOps และ
                                 Cloud ผ่าน workshop และแนวคิด Microservices
-                                (Design–Develop–Deploy)
+                                (Design · Develop · Deploy)
                             </p>
                         </li>
                     </ul>
@@ -2037,7 +2087,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                 <span class="sec-tag">CONTACT</span>
                 <h2 class="lm">
                     <span>
-                        สนใจคุยเรื่องระบบ หรือตำแหน่ง DevOps —{" "}
+                        สนใจคุยเรื่องระบบ หรือตำแหน่ง DevOps{" "}
                         <mark>ติดต่อได้ด้านล่าง</mark>
                     </span>
                 </h2>
@@ -2075,7 +2125,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
             </div>
             <div style="margin-top:34px" class="rv">
                 <a class="btn" href="/cv/">
-                    ⇩ เปิดหน้า Resume — เลือกเวอร์ชัน EN/TH แล้ว Download PDF
+                    ⇩ เปิดหน้า Resume เลือกเวอร์ชัน EN/TH แล้ว Download PDF
                 </a>{" "}
                 <a class="btn prime" href="#top" style="margin-left:10px">
                     ↑ กลับขึ้นด้านบน
@@ -2339,7 +2389,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
             font-size: clamp(2.4rem, 6.2vw, 4.6rem);
             letter-spacing: -0.02em;
             line-height: 1.05;
-            /* สำรองที่ 2 บรรทัดไว้เลย — ระหว่างที่ scramble เปลี่ยนตัวอักษร
+            /* สำรองที่ 2 บรรทัดไว้เลย ระหว่างที่ scramble เปลี่ยนตัวอักษร
                ถ้าจำนวนบรรทัดกระเด้ง 1↔2 บรรทัดจะทำให้ทั้งหน้าสั่น */
             min-height: calc(2 * 1.05em);
             color: #f2f7fa;
@@ -2604,7 +2654,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
             overflow: hidden;
         }
 
-        /* — reveal states: เปิดใช้เฉพาะเมื่อ JS พร้อม และไม่ปิดกั้นการเคลื่อนไหว — */
+        /* reveal states: เปิดใช้เฉพาะเมื่อ JS พร้อม และไม่ปิดกั้นการเคลื่อนไหว */
         @media (prefers-reduced-motion: no-preference) {
             html.js .rv {
                 opacity: 0;
@@ -2668,7 +2718,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
             position: relative;
         }
         .arch-frame::after {
-            content: "LIVE — อ่านถึงชั้นไหน ไดอะแกรมไฮไลต์ตาม";
+            content: "LIVE อ่านถึงชั้นไหน ไดอะแกรมไฮไลต์ตาม";
             position: absolute;
             bottom: -11px;
             left: 18px;
@@ -3036,7 +3086,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
         }
         .steps {
             display: grid;
-            grid-template-columns: repeat(6, 1fr);
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
             position: relative;
         }
         .steps::before {
@@ -3148,6 +3198,65 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
         }
         .step.skip em {
             color: var(--dim);
+        }
+        .gate-strip {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 22px;
+            border-bottom: 1px solid var(--line);
+            background: rgba(52, 211, 153, 0.04);
+        }
+        .gate-strip:empty {
+            display: none;
+        }
+        .gs-label {
+            font-family: var(--mono);
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            color: var(--grn);
+            border: 1px solid var(--grn);
+            border-radius: 999px;
+            padding: 3px 10px;
+            margin-right: 4px;
+            white-space: nowrap;
+        }
+        .gate {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            font-family: var(--mono);
+            font-size: 10.5px;
+            border: 1px solid var(--line2);
+            border-radius: 999px;
+            padding: 4px 11px;
+            color: var(--mut);
+            white-space: nowrap;
+        }
+        .gate i {
+            font-style: normal;
+            color: var(--dim);
+        }
+        .gate em {
+            font-style: normal;
+            color: var(--dim);
+        }
+        .gate.ok {
+            border-color: rgba(52, 211, 153, 0.45);
+            background: rgba(52, 211, 153, 0.08);
+        }
+        .gate.ok i,
+        .gate.ok em {
+            color: var(--grn);
+        }
+        .gate.bad {
+            border-color: rgba(255, 92, 87, 0.5);
+            background: rgba(255, 92, 87, 0.08);
+        }
+        .gate.bad i,
+        .gate.bad em {
+            color: var(--red);
         }
         .pipe-log .err {
             color: var(--red);
@@ -4110,7 +4219,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
     </style>
 
     <script>
-        // @ts-nocheck — ported as-is from the standalone portfolio.html (untyped
+        // @ts-nocheck ported as-is from the standalone portfolio.html (untyped
         // vanilla JS). Runtime behavior is unchanged; a typed rewrite can follow.
         document.documentElement.classList.add("js");
         (function () {
@@ -4186,7 +4295,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     if (el) secObs.observe(el);
                 });
 
-                /* reveal — เริ่มแบบมองเห็นได้ทันทีเมื่อโผล่พ้นขอบล่างเล็กน้อย */
+                /* reveal เริ่มแบบมองเห็นได้ทันทีเมื่อโผล่พ้นขอบล่างเล็กน้อย */
                 const rObs = new IntersectionObserver(
                     (es) => {
                         es.forEach((e) => {
@@ -4210,7 +4319,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     ),
                 );
 
-                /* counters (ค่าจริงอยู่ใน markup แล้ว — นับใหม่เฉพาะเมื่อมองเห็น) */
+                /* counters (ค่าจริงอยู่ใน markup แล้ว นับใหม่เฉพาะเมื่อมองเห็น) */
                 const cObs = new IntersectionObserver(
                     (es) => {
                         es.forEach((e) => {
@@ -4265,7 +4374,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     })();
                 })();
 
-                /* terminal typing — markup มีเนื้อหาอยู่แล้ว ถ้าจะพิมพ์ใหม่ค่อยล้าง */
+                /* terminal typing markup มีเนื้อหาอยู่แล้ว ถ้าจะพิมพ์ใหม่ค่อยล้าง */
                 (function () {
                     const TERM = [
                         ["cmd", "kubectl get nodes"],
@@ -4302,7 +4411,10 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                             "kubectl get pods -A --no-headers | grep -c Running",
                         ],
                         ["out", "14"],
-                        ["cmd", "curl -s https://app.traipoap.com/healthz"],
+                        [
+                            "cmd",
+                            "curl -s https://portfolio.traipoap.com/healthz",
+                        ],
                         ["ok", '{"status":"ok"}'],
                         ["dim", "────────────────────────────────────────────"],
                         ["dim", "หน้านี้เสิร์ฟจากคลัสเตอร์เดียวกัน"],
@@ -4343,7 +4455,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     })();
                 })();
 
-                /* arch layer sync — เลือก card ที่ center ใกล้เคียงกับกลางจอที่สุด
+                /* arch layer sync เลือก card ที่ center ใกล้เคียงกับกลางจอที่สุด
                    (ใช้ scroll handler แทน IntersectionObserver: band แคบ 16% +
                    event batching ของ IO ทำให้ card สั้น ๆ อย่าง LAYER 02 โดนข้าม
                    ตอนไถเร็ว ตอนนี้ลำดับ 01→02→03→04 ติดกันเสมอ) */
@@ -4365,7 +4477,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                                 best = c;
                             }
                         }
-                        if (!best) return; // ไม่มี card ในจอ — คงสถานะเดิม
+                        if (!best) return; // ไม่มี card ในจอ คงสถานะเดิม
                         archSvg.dataset.active = best.dataset.layer;
                         cards.forEach((c) =>
                             c.classList.toggle("on", c === best),
@@ -4398,8 +4510,9 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     }),
                 );
 
-                /* pipeline — live data from GitHub (public repo traipoap/app) */
-                const GH = "https://api.github.com/repos/traipoap/app";
+                /* pipeline live data from GitHub (public repo traipoap/microservices-demo) */
+                const GH =
+                    "https://api.github.com/repos/traipoap/microservices-demo";
                 let pipeBusy = false,
                     pipeLoaded = false;
                 const btnPipe = $("#btnPipe"),
@@ -4463,7 +4576,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     });
                     if (res.status === 403 || res.status === 429)
                         throw new Error(
-                            "ถูก rate limit ของ GitHub — ลองใหม่ในสักครู่",
+                            "ถูก rate limit ของ GitHub, ลองใหม่ในสักครู่",
                         );
                     if (!res.ok) throw new Error("HTTP " + res.status);
                     return res.json();
@@ -4482,7 +4595,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         const runs = await gh("/actions/runs?per_page=30");
                         const all = runs.workflow_runs || [];
                         const pipelineRuns = all.filter((r) =>
-                            String(r.name || "").startsWith("Pipeline"),
+                            String(r.name || "").startsWith("CI/CD Pipeline"),
                         );
                         const run =
                             pipelineRuns.find(
@@ -4517,7 +4630,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         const author =
                             (commit && commit.author && commit.author.login) ||
                             (run.actor && run.actor.login) ||
-                            "—";
+                            " ";
                         if (commitEl)
                             commitEl.innerHTML =
                                 'commit <span class="hash">' +
@@ -4536,7 +4649,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
 
                         // steps: status จริงของแต่ละ job
                         // Reusable workflows make the API name look like
-                        // "Frontend — build, Trivy scan, push / build-scan-push",
+                        // "Frontend build, Trivy scan, push / build-scan-push",
                         // and the API does not guarantee workflow order.
                         const jobName = (n) =>
                             String(n || "").replace(
@@ -4544,35 +4657,35 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                                 "",
                             );
                         const jobOrder = (n) =>
-                            /Detect changed/i.test(n)
+                            /Gitleaks/i.test(n)
                                 ? 0
-                                : /Gitleaks/i.test(n)
+                                : /Detect changed/i.test(n)
                                   ? 1
-                                  : /SonarQube/i.test(n)
+                                  : /Lane/i.test(n)
                                     ? 2
-                                    : /Backend/i.test(n)
+                                    : /Deploy|promote/i.test(n)
                                       ? 3
-                                      : /Frontend/i.test(n)
-                                        ? 4
-                                        : 9;
+                                      : 9;
                         const jobDot = (n) =>
-                            /Detect changed/i.test(n)
-                                ? "⇪"
-                                : /Gitleaks|SonarQube/i.test(n)
-                                  ? "✓"
-                                  : "▣";
+                            /Gitleaks/i.test(n)
+                                ? "✓"
+                                : /Detect changed/i.test(n)
+                                  ? "⇪"
+                                  : /Lane/i.test(n)
+                                    ? "▣"
+                                    : /Deploy|promote/i.test(n)
+                                      ? "⇪"
+                                      : "▣";
                         const jobSmall = (n) =>
-                            /Detect changed/i.test(n)
-                                ? "dorny/paths-filter"
-                                : /Gitleaks/i.test(n)
-                                  ? "full history · SARIF"
-                                  : /SonarQube/i.test(n)
-                                    ? "quality gate"
-                                    : /Backend/i.test(n)
-                                      ? "GHCR + ECR"
-                                      : /Frontend/i.test(n)
-                                        ? "GHCR + S3"
-                                        : "";
+                            /Gitleaks/i.test(n)
+                                ? "HARD GATE · full history"
+                                : /Detect changed/i.test(n)
+                                  ? "build เฉพาะ service ที่เปลี่ยน"
+                                  : /Lane/i.test(n)
+                                    ? "test · SAST · Trivy · cosign"
+                                    : /Deploy|promote/i.test(n)
+                                      ? "green services only → ArgoCD"
+                                      : "";
                         const sorted = [...jobs].sort(
                             (a, b) => jobOrder(a.name) - jobOrder(b.name),
                         );
@@ -4634,6 +4747,83 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                                     : "0";
                         }
 
+                        // SECURITY GATES steps จริงของ lane job ตัวแรก:
+                        // เผย gate ระดับ DevSecOps (SAST, SCA, sign) ที่ซ่อนอยู่
+                        // ใน job "Lane: …" พร้อมสถานะและเวลาของแต่ละ gate
+                        const strip = $("#gateStrip");
+                        if (strip) {
+                            strip.innerHTML = "";
+                            const laneJob = sorted.find((j) =>
+                                /Lane/i.test(j.name),
+                            );
+                            if (laneJob) {
+                                try {
+                                    const st =
+                                        (
+                                            await gh(
+                                                `/actions/jobs/${laneJob.id}/steps?per_page=100`,
+                                            )
+                                        ).steps || [];
+                                    const gateRe = [
+                                        /Unit Test/i,
+                                        /Quality Gate/i,
+                                        /SARIF \(gate\)/i,
+                                        /Push verified/i,
+                                        /Sign image/i,
+                                    ];
+                                    const gates = st.filter((s) =>
+                                        gateRe.some((re) => re.test(s.name)),
+                                    );
+                                    const gateCls = (s) =>
+                                        s.conclusion === "success"
+                                            ? "ok"
+                                            : s.conclusion === "failure"
+                                              ? "bad"
+                                              : s.conclusion === "skipped"
+                                                ? "skip"
+                                                : "run";
+                                    const gateMark = (c) =>
+                                        c === "ok"
+                                            ? "✓"
+                                            : c === "bad"
+                                              ? "✗"
+                                              : c === "skip"
+                                                ? "⊘"
+                                                : "…";
+                                    strip.innerHTML =
+                                        '<span class="gs-label">SECURITY GATES · ' +
+                                        esc(jobName(laneJob.name)) +
+                                        "</span>" +
+                                        gates
+                                            .map((s) => {
+                                                const c = gateCls(s);
+                                                const d = fmtDur(
+                                                    durMS(
+                                                        s.started_at,
+                                                        s.completed_at,
+                                                    ),
+                                                );
+                                                return (
+                                                    '<span class="gate ' +
+                                                    c +
+                                                    '"><i>' +
+                                                    gateMark(c) +
+                                                    "</i><b>" +
+                                                    esc(s.name) +
+                                                    "</b>" +
+                                                    (c === "ok" || c === "bad"
+                                                        ? "<em>" + d + "</em>"
+                                                        : "") +
+                                                    "</span>"
+                                                );
+                                            })
+                                            .join("");
+                                } catch {
+                                    strip.innerHTML = "";
+                                }
+                            }
+                        }
+
                         // log: job-by-job + ลิงก์ run
                         logBox.innerHTML = "";
                         logLine(
@@ -4672,7 +4862,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     } catch (err) {
                         logBox.innerHTML = "";
                         logLine(
-                            "โหลดข้อมูลจาก GitHub ไม่สำเร็จ — " +
+                            "โหลดข้อมูลจาก GitHub ไม่สำเร็จ " +
                                 esc(err && err.message ? err.message : ""),
                             "err",
                         );
@@ -4817,7 +5007,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     (v) => v.toFixed(0) + " Mb/s",
                 );
 
-                /* latency — ค่าจริง: ใช้ response duration ของ initial
+                /* latency ค่าจริง: ใช้ response duration ของ initial
                    document จาก Resource Timing (fallback: HEAD ไปที่หน้าเดียวกัน) */
                 (function () {
                     const el = $("#lat");

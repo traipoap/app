@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 ---
 
 <Layout
-    title="Setting — LUMINA"
+    title="Setting · LUMINA"
     description="Manage your LUMINA account preferences and session."
 >
     <!-- Client-side route protection: signed-in users only (same as /dashboard) -->
@@ -105,7 +105,7 @@ import Layout from "../layouts/Layout.astro";
             <section class="card card-wide" id="usersCard" hidden>
                 <div class="card-head">
                     <h2>Users</h2>
-                    <p>Registered accounts — assign roles or remove access.</p>
+                    <p>Registered accounts: assign roles or remove access.</p>
                 </div>
                 <p
                     class="users-status"
@@ -211,7 +211,7 @@ import Layout from "../layouts/Layout.astro";
             window.location.href = "/signin/";
         }
 
-        // Coalesce concurrent 401s into a single refresh — the refresh token
+        // Coalesce concurrent 401s into a single refresh the refresh token
         // is rotated (single-use), so a second parallel call would fail.
         let refreshInFlight: Promise<boolean> | null = null;
 
@@ -238,7 +238,7 @@ import Layout from "../layouts/Layout.astro";
                         saveToken("refreshToken", data.refresh_token);
                     return true;
                 } catch {
-                    // Refresh failed (offline/revoked) — drop the session
+                    // Refresh failed (offline/revoked) drop the session
                     // instead of leaving a dead 401 state on the page.
                     clearTokens();
                     signout();
@@ -302,7 +302,7 @@ import Layout from "../layouts/Layout.astro";
             };
         })();
 
-        // Populate the static profile card from the session — the markup no
+        // Populate the static profile card from the session the markup no
         // longer carries hardcoded identities.
         (() => {
             const set = (id: string, value: string | undefined) => {
@@ -470,7 +470,7 @@ import Layout from "../layouts/Layout.astro";
             }
         });
 
-        // Only admins see the section — gate on the JWT role claim so
+        // Only admins see the section gate on the JWT role claim so
         // non-admins neither see the card nor fire the request.
         if (ME && ME.role === "admin") {
             if (usersCard) usersCard.hidden = false;

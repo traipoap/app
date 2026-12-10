@@ -4,17 +4,17 @@ export const ENGINES = [
     {
         id: "quickwit",
         label: "Quickwit",
-        hint: 'Quickwit / Lucene — e.g. level:ERROR AND message:"crash"',
+        hint: 'Quickwit / Lucene, e.g. level:ERROR AND message:"crash"',
     },
     {
         id: "loki",
         label: "Loki",
-        hint: 'LogQL หรือ keyword — เช่น {service_name="nginx"} หรือ "timeout"',
+        hint: 'LogQL หรือ keyword เช่น {service_name="nginx"} หรือ "timeout"',
     },
     {
         id: "elasticsearch",
         label: "Elasticsearch",
-        hint: "Lucene query_string — เช่น level:ERROR AND message:crash",
+        hint: "Lucene query_string เช่น level:ERROR AND message:crash",
     },
 ];
 
@@ -32,7 +32,7 @@ export function rememberEngine(id) {
     try {
         localStorage.setItem(ENGINE_STORAGE_KEY, id);
     } catch {
-        /* private mode — ignore */
+        /* private mode ignore */
     }
 }
 

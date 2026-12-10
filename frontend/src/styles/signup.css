@@ -135,7 +135,7 @@ body {
 .logo-icon {
     width: 64px;
     height: 64px;
-    /* white glyph needs ≥4.5:1 — dark indigo stops (5.3–5.7:1) */
+    /* white glyph needs ≥4.5:1 · dark indigo stops (5.3–5.7:1) */
     background: linear-gradient(135deg, #3d49dd, #7c3aed);
     border-radius: 16px;
     display: inline-flex;
@@ -304,7 +304,7 @@ body {
 }
 
 .checkbox-wrapper input[type="checkbox"]:checked ~ .checkmark {
-    /* white check glyph — #3d49dd gives 5.3:1 */
+    /* white check glyph · #3d49dd gives 5.3:1 */
     background: #3d49dd;
     border-color: #3d49dd;
 }
@@ -347,7 +347,7 @@ body {
 
 /* Submit Button */
 .btn-signup {
-    /* white text needs ≥4.5:1 — dark indigo stops (5.3–5.9:1) */
+    /* white text needs ≥4.5:1 · dark indigo stops (5.3–5.9:1) */
     background: linear-gradient(135deg, #3d49dd, #4a52e0);
     color: white;
     border: none;

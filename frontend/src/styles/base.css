@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   LUMINA — Base design system (shared across all pages)
+   LUMINA · Base design system (shared across all pages)
    Canonical design tokens + reset + app shell (Navbar on top,
    <main> as flex-1). Loaded by layouts/Layout.astro.
    Dark theme · indigo accent · hairline borders · Inter + JetBrains Mono
@@ -15,7 +15,7 @@
     --muted: #9aa7bd;
     --faint: #8a99b0; /* 6.0–6.8:1 over all dark surfaces (was #7d8ea6 5.2–5.9:1; #64748b failed ≈4.1:1) */
     --accent: #818cf8;
-    /* text/border/focus role on dark bg — must stay light (5.6:1 on --bg).
+    /* text/border/focus role on dark bg · must stay light (5.6:1 on --bg).
        White-text button backgrounds use #3d49dd directly in component CSS. */
     --accent-strong: #767cf8; /* was #3d49dd (3.9:1 as color on --bg) */
     --accent-2: #22d3ee;
@@ -44,7 +44,7 @@
     --text-secondary: var(--muted);
     --text-muted: var(--faint);
     --accent-blue: var(--accent);
-    --accent-blue-hover: #7478f3; /* text-on-dark role — keep light (5.4:1) */
+    --accent-blue-hover: #7478f3; /* text-on-dark role · keep light (5.4:1) */
     --accent-green: var(--success);
     --accent-red: var(--danger);
     --accent-yellow: var(--warning);

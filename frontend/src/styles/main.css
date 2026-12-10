@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════
-   LUMINA — Dashboard design system
+   LUMINA · Dashboard design system
    Matches the landing & auth pages (dark, indigo accent,
    hairline borders, JetBrains Mono for data).
    Legacy variable names are kept (as aliases) because
@@ -451,7 +451,7 @@ select {
     text-transform: none;
     letter-spacing: 0;
     font-weight: 400;
-    color: var(--faint); /* 5.5:1 over --panel — was ×0.8 opacity ≈ 3.9:1 */
+    color: var(--faint); /* 5.5:1 over --panel · was ×0.8 opacity ≈ 3.9:1 */
 }
 
 .raw-actions {
@@ -487,7 +487,7 @@ select {
 }
 
 .raw-input::placeholder {
-    color: var(--faint); /* 5.6:1 over --bg-elev — was ×0.7 opacity ≈ 3.3:1 */
+    color: var(--faint); /* 5.6:1 over --bg-elev · was ×0.7 opacity ≈ 3.3:1 */
 }
 
 .search-btn {
@@ -498,7 +498,7 @@ select {
     justify-content: center;
     gap: 0.5rem;
     padding: 0.5625rem 1rem;
-    /* white text needs ≥4.5:1 — #3d49dd gives 5.3:1 */
+    /* white text needs ≥4.5:1 · #3d49dd gives 5.3:1 */
     background: #3d49dd;
     border: none;
     border-radius: 8px;
@@ -520,7 +520,7 @@ select {
 }
 
 .search-btn:hover:not(:disabled) {
-    /* white text needs ≥4.5:1 — was #7478f3 (3.7:1) */
+    /* white text needs ≥4.5:1 · was #7478f3 (3.7:1) */
     background: #4a52e0;
 }
 
@@ -846,7 +846,7 @@ select {
 
 .log-message .highlight {
     background: rgba(79, 70, 229, 0.3); /* indigo-700 base: passes even with alpha ignored (6.3:1 for #fff) */
-    color: #fff; /* was #c7d2fe on #6366f1-based wash — fails under strict checkers */
+    color: #fff; /* was #c7d2fe on #6366f1-based wash · fails under strict checkers */
     border-radius: 3px;
     padding: 0 2px;
 }
@@ -1174,7 +1174,7 @@ select {
     transform: none;
 }
 
-/* Log Details Modal — กว้าง/สูงขึ้นเพื่อให้อ่าน log ได้สบายตา */
+/* Log Details Modal · กว้าง/สูงขึ้นเพื่อให้อ่าน log ได้สบายตา */
 #logModal .modal {
     max-width: 920px;
     max-height: 92vh;
@@ -1201,7 +1201,7 @@ select {
     font-size: 0.75rem;
 }
 
-/* Export History Modal — กว้างขึ้นให้ table 5 คอลัมน์ไม่ต้องย่อ/ไถ่ */
+/* Export History Modal · กว้างขึ้นให้ table 5 คอลัมน์ไม่ต้องย่อ/ไถ่ */
 #exportHistoryModal .modal {
     max-width: 1280px;
     max-height: 90vh;
@@ -1303,7 +1303,7 @@ select {
     align-items: center;
     gap: 0.5rem;
     padding: 0.5625rem 1rem;
-    /* white text needs ≥4.5:1 — #3d49dd gives 5.3:1 */
+    /* white text needs ≥4.5:1 · #3d49dd gives 5.3:1 */
     background: #3d49dd;
     border: none;
     border-radius: 8px;
@@ -1326,7 +1326,7 @@ select {
 }
 
 .btn-primary:hover {
-    /* white text needs ≥4.5:1 — was #7478f3 (3.7:1) */
+    /* white text needs ≥4.5:1 · was #7478f3 (3.7:1) */
     background: #4a52e0;
 }
 

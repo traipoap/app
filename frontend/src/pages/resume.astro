@@ -4,10 +4,10 @@ import "../styles/cv.css";
 ---
 
 <Layout
-    title="CV Builder — LUMINA"
+    title="CV Builder LUMINA"
     description="Build a polished, ATS-friendly CV with live A4 preview and one-click PDF export."
 >
-    <!-- Client-side route protection: admin only — non-admin sessions
+    <!-- Client-side route protection: admin only non-admin sessions
          are sent to the public resume preview (/cv). -->
     <script>
         (function protectRoute() {
@@ -52,7 +52,7 @@ import "../styles/cv.css";
                 <p class="cv-eyebrow">LUMINA · Tools</p>
                 <h1 class="cv-title">CV Builder</h1>
                 <p class="cv-sub">
-                    Fill the form — the A4 preview updates live. Export a
+                    Fill the form the A4 preview updates live. Export a
                     print-perfect PDF in one click.
                 </p>
                 <a href="/" class="cv-xlink">
@@ -120,7 +120,7 @@ import "../styles/cv.css";
                         type="button"
                         class="seg-btn"
                         data-template="ats"
-                        title="Plain single-column layout — optimized for ATS parsers & AI screening"
+                        title="Plain single-column layout optimized for ATS parsers & AI screening"
                     >
                         ATS
                     </button>
@@ -128,7 +128,7 @@ import "../styles/cv.css";
                 <select
                     id="cvVersions"
                     class="cv-select"
-                    title="Saved resume versions in your account — select to load"
+                    title="Saved resume versions in your account, select to load"
                     aria-label="Select resume version"
                 ></select>
                 <button
@@ -180,7 +180,7 @@ import "../styles/cv.css";
                     data-action="unpublish"
                     id="unpublishBtn"
                     hidden
-                    title="Unpublish — /cv will fall back to the sample data"
+                    title="Unpublish: /cv will fall back to the sample data"
                 >
                     Unpublish
                 </button>
@@ -238,7 +238,7 @@ import "../styles/cv.css";
                                 Remove
                             </button>
                             <span class="cv-photo-hint">
-                                Stored only in this browser — not sent anywhere.
+                                Stored only in this browser, not sent anywhere.
                                 The ATS template hides photos for parser
                                 compatibility.
                             </span>
@@ -369,7 +369,7 @@ import "../styles/cv.css";
                                 </span>
                             </h2>
                             <p>
-                                One line per bullet — start with a strong verb.
+                                One line per bullet: start with a strong verb.
                             </p>
                         </div>
                         <button
@@ -468,7 +468,7 @@ import "../styles/cv.css";
                         <input
                             id="skillInput"
                             type="text"
-                            placeholder="e.g. Kubernetes — then press Enter"
+                            placeholder="e.g. Kubernetes, then press Enter"
                             aria-label="Add skill"
                             autocomplete="off"
                         />
@@ -517,7 +517,7 @@ import "../styles/cv.css";
                                     0
                                 </span>
                             </h2>
-                            <p>Optional — only if they carry weight.</p>
+                            <p>Optional: only if they carry weight.</p>
                         </div>
                         <button
                             type="button"
@@ -644,7 +644,7 @@ import "../styles/cv.css";
                 summary: typeof obj.summary === "string" ? obj.summary : "",
                 photo: typeof obj.photo === "string" ? obj.photo : null,
                 // Legacy default accent (#6366f1 = indigo-600) sits on the WCAG
-                // borderline on the white sheet (4.51:1) — remap to the current
+                // borderline on the white sheet (4.51:1) remap to the current
                 // default so old saved data renders compliant (6.29:1).
                 accent:
                     obj.accent === "#6366f1"
@@ -777,7 +777,7 @@ import "../styles/cv.css";
             input.dataset.list = list;
             input.dataset.index = String(index);
             input.dataset.field = field;
-            input.setAttribute("aria-label", `${list} ${index + 1} — ${field}`);
+            input.setAttribute("aria-label", `${list} ${index + 1} ${field}`);
             if (field === "link" || field === "github" || field === "website") {
                 input.spellcheck = false;
                 input.setAttribute("autocapitalize", "off");
@@ -862,7 +862,7 @@ import "../styles/cv.css";
             renderList(
                 "experienceEntries",
                 data.experience,
-                "No positions yet — add your most recent role first.",
+                "No positions yet: add your most recent role first.",
                 (e, i) =>
                     entryShell(
                         "experience",
@@ -941,7 +941,7 @@ import "../styles/cv.css";
             renderList(
                 "projectEntries",
                 data.projects,
-                "No projects yet — OSS, side projects, or things you shipped.",
+                "No projects yet: OSS, side projects, or things you shipped.",
                 (p, i) =>
                     entryShell(
                         "projects",
@@ -984,7 +984,7 @@ import "../styles/cv.css";
             renderList(
                 "educationEntries",
                 data.education,
-                "No education yet — degree, school and period.",
+                "No education yet: degree, school and period.",
                 (e, i) =>
                     entryShell(
                         "education",
@@ -1035,7 +1035,7 @@ import "../styles/cv.css";
             renderList(
                 "languageEntries",
                 data.languages,
-                "No languages yet — add what you work in.",
+                "No languages yet: add what you work in.",
                 (l, i) => {
                     const select = document.createElement("select");
                     for (const lv of LEVELS)
@@ -1067,7 +1067,7 @@ import "../styles/cv.css";
             renderList(
                 "certEntries",
                 data.certifications,
-                "No certifications yet — add the ones that carry weight.",
+                "No certifications yet: add the ones that carry weight.",
                 (c, i) =>
                     entryShell(
                         "certifications",
@@ -1215,7 +1215,7 @@ import "../styles/cv.css";
                 const body = await res.json();
                 if (body.token) {
                     window.localStorage.setItem("authToken", body.token);
-                    // Refresh tokens are rotated (single-use) — persist the
+                    // Refresh tokens are rotated (single-use) persist the
                     // new one so the next refresh doesn't use the stale token.
                     if (body.refresh_token)
                         window.localStorage.setItem(
@@ -1226,7 +1226,7 @@ import "../styles/cv.css";
                 }
                 return false;
             } catch {
-                // Network failure / session dead — send back to sign-in.
+                // Network failure / session dead send back to sign-in.
                 clearTokens();
                 window.location.href = "/signin/";
                 return false;
@@ -1261,7 +1261,7 @@ import "../styles/cv.css";
 
         // ── Versioned CV store ─────────────────────────────────────────
         // The account blob holds every named version of the CV:
-        //   { v: 2, active: "DevOps", versions: { "DevOps": CV, ... } }
+        // { v: 2, active: "DevOps", versions: { "DevOps": CV, ... } }
         // `versions` mirrors the blob in memory; `activeName` is the
         // version the form currently works on (null = new, unsaved).
         const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
@@ -1309,7 +1309,7 @@ import "../styles/cv.css";
         }
 
         // Autosave path: only sync when the form is attached to a named
-        // version — a brand-new draft must not create ghost versions.
+        // version a brand-new draft must not create ghost versions.
         async function pushToAccount(): Promise<boolean> {
             if (!activeName) return false;
             return persist();
@@ -1356,7 +1356,7 @@ import "../styles/cv.css";
                         if (n) versions[k] = n;
                     }
                 } else {
-                    // Legacy single-CV blob — adopt it as version "Resume".
+                    // Legacy single-CV blob adopt it as version "Resume".
                     const n = normalizeDraft(blob);
                     if (n) versions.Resume = n;
                 }
@@ -1407,7 +1407,7 @@ import "../styles/cv.css";
 
         // ── Autosave ───────────────────────────────────────
         let saveTimer: number | undefined;
-        // Skip the next autosave — used right after an explicit "delete" so
+        // Skip the next autosave used right after an explicit "delete" so
         // the cleared form doesn't get re-pushed to the account.
         let suppressAutosave = false;
         function scheduleSave() {
@@ -1429,11 +1429,11 @@ import "../styles/cv.css";
                     );
                     localOk = true;
                 } catch {
-                    // Storage full or blocked — the account copy below still saves.
+                    // Storage full or blocked the account copy below still saves.
                 }
                 if (!activeName) {
                     draftStatus.style.color = "";
-                    draftStatus.textContent = `Saved locally at ${t} — new version: press "Save" to store it in your account.`;
+                    draftStatus.textContent = `Saved locally at ${t} new version: press "Save" to store it in your account.`;
                     return;
                 }
                 draftStatus.style.color = "";
@@ -1444,11 +1444,11 @@ import "../styles/cv.css";
                     draftStatus.textContent = `Saved to your account as "${activeName}" at ${t}. In the print dialog choose “Save as PDF”.`;
                 } else if (localOk) {
                     draftStatus.style.color = "";
-                    draftStatus.textContent = `Saved locally at ${t} — couldn't reach your account (check connection).`;
+                    draftStatus.textContent = `Saved locally at ${t} couldn't reach your account (check connection).`;
                 } else {
                     draftStatus.style.color = "var(--danger)";
                     draftStatus.textContent =
-                        "Could not save the draft — storage blocked and account sync failed.";
+                        "Could not save the draft: storage blocked and account sync failed.";
                 }
             }, 400);
         }
@@ -1798,7 +1798,7 @@ import "../styles/cv.css";
                         versions[name] &&
                         activeName !== name &&
                         !window.confirm(
-                            `Version "${name}" already exists — overwrite?`,
+                            `Version "${name}" already exists, overwrite?`,
                         )
                     )
                         return;
@@ -1817,14 +1817,14 @@ import "../styles/cv.css";
                         draftStatus.textContent = `Saved as version "${name}" at ${t}`;
                     } else {
                         draftStatus.style.color = "var(--danger)";
-                        draftStatus.textContent = "Save failed — try again";
+                        draftStatus.textContent = "Save failed, try again";
                     }
                 } else if (action === "load") {
                     const keys = Object.keys(versions);
                     if (!keys.length) {
                         draftStatus.style.color = "var(--danger)";
                         draftStatus.textContent =
-                            'No saved versions yet — press "Save" first';
+                            'No saved versions yet: press "Save" first';
                         return;
                     }
                     let name =
@@ -1883,7 +1883,7 @@ import "../styles/cv.css";
                             activeName === null &&
                             !Object.keys(versions).length
                         ) {
-                            // No versions left — drop the offline cache too so a
+                            // No versions left drop the offline cache too so a
                             // stale local draft can't resurrect on next boot.
                             try {
                                 window.localStorage.removeItem(DRAFT_KEY);
@@ -1898,14 +1898,14 @@ import "../styles/cv.css";
                     } else {
                         syncVersionUI();
                         draftStatus.style.color = "var(--danger)";
-                        draftStatus.textContent = "Delete failed — try again";
+                        draftStatus.textContent = "Delete failed, try again";
                     }
                 } else if (action === "publish") {
                     const keys = Object.keys(versions);
                     if (!keys.length) {
                         draftStatus.style.color = "var(--danger)";
                         draftStatus.textContent =
-                            'No saved versions yet — press "Save" for at least one version (e.g. EN, TH) first, then Publish';
+                            'No saved versions yet: press "Save" for at least one version (e.g. EN, TH) first, then Publish';
                         return;
                     }
                     if (
@@ -1932,10 +1932,10 @@ import "../styles/cv.css";
                             minute: "2-digit",
                         });
                         draftStatus.style.color = "";
-                        draftStatus.textContent = `Published at ${t} — view at portfolio.traipoap.com/cv`;
+                        draftStatus.textContent = `Published at ${t} view at portfolio.traipoap.com/cv`;
                     } else {
                         draftStatus.style.color = "var(--danger)";
-                        draftStatus.textContent = "Publish failed — try again";
+                        draftStatus.textContent = "Publish failed, try again";
                     }
                 } else if (action === "unpublish") {
                     if (
@@ -1954,11 +1954,10 @@ import "../styles/cv.css";
                         setPublishedState(false);
                         draftStatus.style.color = "";
                         draftStatus.textContent =
-                            "Unpublished — /cv now uses the sample data";
+                            "Unpublished: /cv now uses the sample data";
                     } else {
                         draftStatus.style.color = "var(--danger)";
-                        draftStatus.textContent =
-                            "Unpublish failed — try again";
+                        draftStatus.textContent = "Unpublish failed, try again";
                     }
                 } else if (action === "sample-en") {
                     if (
@@ -2012,7 +2011,7 @@ import "../styles/cv.css";
                 const res = await fetch("/api/resume/published");
                 setPublishedState(res.ok);
             } catch {
-                // Backend unreachable — assume unpublished.
+                // Backend unreachable assume unpublished.
             }
 
             const fromAccount = await loadAccountStore();
@@ -2216,7 +2215,7 @@ import "../styles/cv.css";
         }
 
         /* Control scale (inputs · selects · textareas) lives in the
-           is:global block — it must also reach JS-created fields. */
+           is:global block it must also reach JS-created fields. */
 
         .cv-entries {
             display: flex;

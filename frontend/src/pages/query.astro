@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import "../styles/main.css";
 ---
 
-<Layout title="Query — LUMINA">
+<Layout title="Query · LUMINA">
     <!-- Client-side route protection: admin-only page; user-role accounts go to /resume -->
     <script>
         (function protectRoute() {
@@ -120,7 +120,7 @@ import "../styles/main.css";
             <label for="rawQueryInput">
                 Raw Query
                 <span class="raw-hint">
-                    Quickwit / Lucene — applies on top of the date range
+                    Quickwit / Lucene applies on top of the date range
                 </span>
             </label>
             <div class="raw-actions">
@@ -140,7 +140,7 @@ import "../styles/main.css";
             id="rawQueryInput"
             class="raw-input"
             spellcheck="false"
-            placeholder='e.g.  level:ERROR AND message:"crash"   —   when not empty, this replaces the Message / Source / Host filters'
+            placeholder='e.g. level:ERROR AND message:"crash" when not empty, this replaces the Message / Source / Host filters'
         ></textarea>
     </div>
 
@@ -166,7 +166,7 @@ import "../styles/main.css";
                     type="text"
                     class="search-input"
                     id="searchInput"
-                    placeholder="Search logs — message, service, trace, span…"
+                    placeholder="Search logs: message, service, trace, span…"
                     oninput="debounceSearch()"
                 />
             </div>
@@ -516,16 +516,16 @@ import "../styles/main.css";
 
         /* ── log-generator (inlined; was src/scripts/log-generator.js) ── */
         // ═══════════════════════════════════════════════════════════
-        // LUMINA — Log Generator Module
+        // LUMINA Log Generator Module
         // Sample data generator (platform-themed: Kubernetes GitOps stack on Proxmox).
-        // ES module — imported by dashboard.js (Vite/Astro bundles it).
+        // ES module imported by dashboard.js (Vite/Astro bundles it).
         //
         // Public API:
-        //   createLogs(count?)       → pure: returns a sorted array of sample logs
-        //   generateLogEntry(ts?)    → one sample log entry
-        //   weightedRandom(arr, ws)  → weighted random pick helper
-        //   LogGenerator             → namespace { sources, hosts, levels,
-        //                                          levelWeights, messages, ... }
+        // createLogs(count?) → pure: returns a sorted array of sample logs
+        // generateLogEntry(ts?) → one sample log entry
+        // weightedRandom(arr, ws) → weighted random pick helper
+        // LogGenerator → namespace { sources, hosts, levels,
+        // levelWeights, messages, ... }
         // ═══════════════════════════════════════════════════════════
 
         // Sample data generators (platform-themed: Kubernetes GitOps stack on Proxmox)
@@ -560,7 +560,7 @@ import "../styles/main.css";
                 "Failed to sync Application app: repo unreachable (upstream error)",
                 "etcd: failed to commit transaction: timeout",
                 "Istio proxy: upstream connect error or disconnect/reset before headers",
-                "Vector: component crash — batch send failed (retry 5/5)",
+                "Vector: component crash, batch send failed (retry 5/5)",
                 "kubelet: Container runtime network not ready",
                 "Garage: shard quorum lost for bucket logs (1/3 peers)",
                 "HAProxy: backend kubernetes-apiserver down (L7Check fail)",
@@ -608,12 +608,12 @@ import "../styles/main.css";
                 "Kubernetes control plane unreachable from all workers for 60s",
                 "Vector pipeline halted: disk full on /var/log (99% used)",
                 "Quickwit: segment corruption detected in index syslogs",
-                "Garage: data loss risk — 2/3 shards offline for bucket logs",
+                "Garage: data loss risk, 2/3 shards offline for bucket logs",
                 "HAProxy: no healthy backends for vserver kubernetes-apiserver",
                 "Kernel: Out of memory: killed process 1421 (vector)",
-                "ArgoCD: sync failing for 30 min — all applications",
+                "ArgoCD: sync failing for 30 min, all applications",
                 "Istio: sidecar crashloop detected in 4 pods (lumina)",
-                "NFS: server 10.10.16.5 not responding — mounts stale",
+                "NFS: server 10.10.16.5 not responding, mounts stale",
             ],
         };
 
@@ -682,7 +682,7 @@ import "../styles/main.css";
         };
 
         /* ── dashboard (inlined; was src/scripts/dashboard.js) ── */
-        // (LogGenerator / createLogs are inlined above — see log-generator section)
+        // (LogGenerator / createLogs are inlined above see log-generator section)
 
         // State
         let allLogs = [];
@@ -706,7 +706,7 @@ import "../styles/main.css";
 
         // Use SAME-ORIGIN relative /api/* URLs. The Vite dev proxy (astro.config.mjs)
         // forwards these to http://localhost:8080 locally, and the production
-        // reverse proxy does the same at frontend.example.com — so no CORS and no
+        // reverse proxy does the same at frontend.example.com so no CORS and no
         // need for import.meta.env. (This file loads as a plain <script>, NOT a
         // module, so import.meta is unavailable and would throw.)
         const API_BASE = "";
@@ -811,7 +811,7 @@ import "../styles/main.css";
             const hint = document.querySelector(".raw-hint");
             if (hint && e)
                 hint.textContent =
-                    e.label + " — applies on top of the date range";
+                    e.label + ": applies on top of the date range";
         }
 
         // โหลดรายการ index ตาม engine (shape เดิม: [{index_config:{index_id}}])
@@ -821,7 +821,7 @@ import "../styles/main.css";
             );
 
             if (res.status === 403) {
-                // 403 = valid session without the admin role — keep the session.
+                // 403 = valid session without the admin role keep the session.
                 window.location.href = "/cv/";
                 return;
             }
@@ -831,7 +831,7 @@ import "../styles/main.css";
                 const errText = await res.text().catch(() => "");
                 console.error(`API error (${res.status}):`, errText);
                 select.innerHTML =
-                    '<option value="">(unavailable — check engine URL)</option>';
+                    '<option value="">(unavailable: check engine URL)</option>';
                 return;
             }
 
@@ -848,7 +848,7 @@ import "../styles/main.css";
 
         async function loadEngine() {
             try {
-                // 1. engineSelect — Quickwit / Loki / Elasticsearch (จำค่าจากการเลือกครั้งก่อน)
+                // 1. engineSelect Quickwit / Loki / Elasticsearch (จำค่าจากการเลือกครั้งก่อน)
                 const saved = savedEngine();
                 document.getElementById("engineSelect").innerHTML = ENGINES.map(
                     (e) =>
@@ -871,7 +871,7 @@ import "../styles/main.css";
                 const localISOTime = `${year}-${month}-${day}T${hours}:${minutes}`;
                 document.getElementById("dateTo").value = localISOTime;
 
-                // 4. ดึงข้อมูลครั้งแรก — เพื่อให้ dropdown Source/Host ถูก populate จากข้อมูลจริง
+                // 4. ดึงข้อมูลครั้งแรก เพื่อให้ dropdown Source/Host ถูก populate จากข้อมูลจริง
                 runSearch();
             } catch (err) {
                 console.error("Fetch failed:", err);
@@ -1198,7 +1198,7 @@ import "../styles/main.css";
             if (TENANT && TENANT.slug) params.set("tenant", TENANT.slug);
 
             // 3. เพิ่ม Query: ถ้ามี Raw Query ให้ส่ง raw_query (backend จะใช้แทน message/source_ip)
-            //    ไม่งั้นใช้ field filters ปกติ
+            // ไม่งั้นใช้ field filters ปกติ
             const rawQueryEl = document.getElementById("rawQueryInput");
             const rawQuery = rawQueryEl ? rawQueryEl.value.trim() : "";
             if (rawQuery) {
@@ -1233,7 +1233,7 @@ import "../styles/main.css";
                 );
 
                 if (res.status === 403) {
-                    // 403 = valid session without the admin role — keep the session.
+                    // 403 = valid session without the admin role keep the session.
                     window.location.href = "/cv/";
                     return;
                 }
@@ -1245,7 +1245,7 @@ import "../styles/main.css";
                 // 7. อัปเดตข้อมูล (ใช้ mapQuickwitHits ที่เราคุยกันก่อนหน้า)
                 allLogs = mapQuickwitHits(data.hits || []);
 
-                // 8. อัปเดต Dropdown Source/Host — ใช้ค่าเดียวกับที่ applyFilters เปรียบเทียบ (log.source/log.host)
+                // 8. อัปเดต Dropdown Source/Host ใช้ค่าเดียวกับที่ applyFilters เปรียบเทียบ (log.source/log.host)
                 const schema = currentSchema();
                 const uniqueSources = allLogs
                     .map((l) => l.source)
@@ -1335,9 +1335,9 @@ import "../styles/main.css";
 
         // ── Index schemas (column layout per index type) ────────────────
         // Field extraction follows standard conventions:
-        //   syslogs      → timestamp, level, source, host, message, pid
-        //   otel-logs    → timestamp, severityText, body, resource.service.name, trace_id, span_id
-        //   otel-traces  → startTime, name, service.name, kind, duration, status, trace_id
+        // syslogs → timestamp, level, source, host, message, pid
+        // otel-logs → timestamp, severityText, body, resource.service.name, trace_id, span_id
+        // otel-traces → startTime, name, service.name, kind, duration, status, trace_id
 
         function sevRank(level) {
             const order = { critical: 0, error: 1, warn: 2, info: 3, debug: 4 };
@@ -1382,7 +1382,7 @@ import "../styles/main.css";
 
         function formatDuration(d) {
             const num = Number(d);
-            if (d == null || d === "" || !isFinite(num) || num <= 0) return "—";
+            if (d == null || d === "" || !isFinite(num) || num <= 0) return "";
             let ms;
             if (num > 1e12)
                 ms = num / 1e6; // ns → ms
@@ -1405,7 +1405,7 @@ import "../styles/main.css";
         }
 
         function traceCell(log) {
-            if (!log.traceId) return '<span class="dim">—</span>';
+            if (!log.traceId) return '<span class="dim"></span>';
             const id = String(log.traceId);
             const short =
                 id.length > 16 ? id.slice(0, 8) + "…" + id.slice(-4) : id;
@@ -1648,7 +1648,7 @@ import "../styles/main.css";
         }
 
         function renderCell(log, col) {
-            const dash = '<span class="dim">—</span>';
+            const dash = '<span class="dim"></span>';
             switch (col.type) {
                 case "time": {
                     const d = log.timestamp;
@@ -2005,7 +2005,7 @@ import "../styles/main.css";
                     v === "" ||
                     (typeof v === "number" && !isFinite(v))
                 ) {
-                    valueHtml = '<span class="dim">—</span>';
+                    valueHtml = '<span class="dim"></span>';
                 } else if (col.type === "level") {
                     valueHtml = `<span class="log-level-badge ${String(log.level).toLowerCase()}">${String(log.level).toLowerCase()}</span>`;
                 } else if (col.type === "status") {
@@ -2171,7 +2171,7 @@ import "../styles/main.css";
         }
 
         function downloadExport(fileName) {
-            // Native browser download (progress bar, streamed — no whole-file
+            // Native browser download (progress bar, streamed no whole-file
             // blob buffering). A plain navigation can't send an Authorization
             // header, so the JWT goes via ?token= (accepted by JWTAuth).
             const token = getAuthToken();
@@ -2476,7 +2476,7 @@ import "../styles/main.css";
         function resetRawQuery() {
             const el = document.getElementById("rawQueryInput");
             if (el) el.value = "";
-            showToast("Raw query cleared — using field filters");
+            showToast("Raw query cleared, using field filters");
         }
 
         // Attach ไปยัง window object

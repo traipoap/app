@@ -3,7 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import "../styles/main.css";
 ---
 
-<Layout title="Dashboard — LUMINA">
+<Layout title="Dashboard · LUMINA">
     <!-- Client-side route protection: admin-only page; user-role accounts go to /resume -->
     <script>
         (function protectRoute() {
@@ -56,8 +56,8 @@ import "../styles/main.css";
                     <h1>Dashboard</h1>
                 </div>
                 <p>
-                    Cluster log overview — totals &amp; time series come from
-                    live count queries (Quickwit / Loki / Elasticsearch);
+                    Cluster log overview totals &amp; time series come from live
+                    count queries (Quickwit / Loki / Elasticsearch);
                     level/source breakdowns are sampled from the latest 500 logs
                     in range.
                 </p>
@@ -260,12 +260,12 @@ import "../styles/main.css";
         } from "../lib/engines.js";
 
         // ─────────────────────────────────────────────────────────────────────────────
-        // LUMINA — Dashboard (stats) page script
+        // LUMINA Dashboard (stats) page script
         //
         // ทุกตัวเลขมาจาก query จริงต่อ Quickwit ผ่าน backend /api/search:
-        //   • Total Logs, Logs Over Time (24 buckets)  → count queries (max_hits=0, total ถูกต้อง)
-        //   • Errors / Warnings / Error Rate / Sources → sample จาก 500 logs ล่าสุดใน range
-        //     (backend ยังไม่ expose aggregation group-by จึงใช้ sample แทน)
+        // • Total Logs, Logs Over Time (24 buckets) → count queries (max_hits=0, total ถูกต้อง)
+        // • Errors / Warnings / Error Rate / Sources → sample จาก 500 logs ล่าสุดใน range
+        // (backend ยังไม่ expose aggregation group-by จึงใช้ sample แทน)
         // ─────────────────────────────────────────────────────────────────────────────
 
         const API_BASE = "";
@@ -322,7 +322,7 @@ import "../styles/main.css";
                 const data = await res.json();
                 if (data.token) {
                     window.localStorage.setItem("authToken", data.token);
-                    // Refresh tokens are rotated (single-use) — persist the
+                    // Refresh tokens are rotated (single-use) persist the
                     // new one so the next refresh doesn't use the stale token.
                     if (data.refresh_token) {
                         window.localStorage.setItem(
@@ -399,7 +399,7 @@ import "../styles/main.css";
             return (sel && sel.value) || "quickwit";
         }
 
-        // Sub-label ของ Total Logs — Loki นับแบบ approx (limit ≤5k/bucket), engine อื่น count จริง
+        // Sub-label ของ Total Logs Loki นับแบบ approx (limit ≤5k/bucket), engine อื่น count จริง
         function totalSubLabel(key) {
             return dashEngine() === "loki"
                 ? `approximate count (≤5k/bucket) · last ${key}`
@@ -412,7 +412,7 @@ import "../styles/main.css";
                 `${API_BASE}/api/search?${params.toString()}`,
             );
             if (res.status === 403) {
-                // 403 = valid session without the admin role — keep the session,
+                // 403 = valid session without the admin role keep the session,
                 // don't wipe it (that was the "bounced back to login" bug).
                 window.location.href = "/cv/";
                 throw new Error("forbidden");
@@ -421,7 +421,7 @@ import "../styles/main.css";
             return res.json();
         }
 
-        // Count query — ต้องการแค่ total (max_hits=0)
+        // Count query ต้องการแค่ total (max_hits=0)
         // Quickwit/ES ให้จำนวนที่ถูกต้อง; Loki เป็นค่าประมาณ (สูงสุด 5,000 ต่อ bucket)
         async function countQuery(from, to, rawQuery = null) {
             const params = withTenant(
@@ -438,7 +438,7 @@ import "../styles/main.css";
             return Number(data.total || 0);
         }
 
-        // Sample query — ดึง hits ≤ 500 สำหรับ breakdown ระดับ/แหล่งที่มา
+        // Sample query ดึง hits ≤ 500 สำหรับ breakdown ระดับ/แหล่งที่มา
         async function fetchSample(from, to) {
             const params = withTenant(
                 new URLSearchParams({
@@ -514,11 +514,11 @@ import "../styles/main.css";
             const [from, to] = rangeTimes();
 
             try {
-                // 1) Total — count query (ถูกต้องตามจำนวนจริง)
+                // 1) Total count query (ถูกต้องตามจำนวนจริง)
                 const total = await countQuery(from, to);
                 setEl("dashTotal", total.toLocaleString());
 
-                // 2) Time series — 24 buckets ของ count queries
+                // 2) Time series 24 buckets ของ count queries
                 const BUCKETS = 24;
                 const span = to - from;
                 const bucketSize = span / BUCKETS;
@@ -533,12 +533,12 @@ import "../styles/main.css";
                 renderTimeChart(bucketCounts, from, bucketSize);
                 renderPeak(bucketCounts, from, bucketSize);
 
-                // 3) Sample ≤ 500 — ระดับ / error rate / sources
+                // 3) Sample ≤ 500 ระดับ / error rate / sources
                 const sample = await fetchSample(from, to);
                 renderSample(sample);
 
                 showToast(
-                    `Dashboard updated — ${total.toLocaleString()} logs in range`,
+                    `Dashboard updated: ${total.toLocaleString()} logs in range`,
                 );
             } catch (err) {
                 console.error("Dashboard stats error:", err);
@@ -567,7 +567,7 @@ import "../styles/main.css";
                     return `
         <div class="bar-group">
           <div class="bar" style="height: ${height}px; background: var(--accent);"
-               title="${label} — ${count.toLocaleString()} logs"></div>
+               title="${label}: ${count.toLocaleString()} logs"</div>
           <span class="bar-label">${label}</span>
         </div>`;
                 })
@@ -589,7 +589,7 @@ import "../styles/main.css";
             });
             const peakCount = bucketCounts[maxIdx];
             if (!peakCount) {
-                setEl("dashPeak", "—");
+                setEl("dashPeak", " ");
                 return;
             }
             const t = new Date(from + maxIdx * bucketSize);
@@ -754,7 +754,7 @@ import "../styles/main.css";
             if (select)
                 select.addEventListener("change", () => loadDashStats());
 
-            // engine selector — จำค่าจากการเลือกครั้งก่อน (sync กับหน้า Query ผ่าน localStorage)
+            // engine selector จำค่าจากการเลือกครั้งก่อน (sync กับหน้า Query ผ่าน localStorage)
             const engineSelect = document.getElementById("dashEngine");
             if (engineSelect) {
                 const saved = savedEngine();

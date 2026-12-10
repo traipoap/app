@@ -1,4 +1,4 @@
-/* Shared CV styles — used by the builder (/resume) and the public
+/* Shared CV styles · used by the builder (/resume) and the public
    preview (/cv). Includes the page chrome, the A4 sheet, the
    dynamic form controls, and the print rules. */
 
@@ -224,7 +224,7 @@
 
 /* ═══════════ A4 sheet (screen) ═══════════ */
 .cv-sheet {
-    --cv-accent: #4f46e5; /* accent is also TEXT on the white sheet — #4f46e5 = 6.3:1 (was #6366f1 = 4.51:1 borderline) */
+    --cv-accent: #4f46e5; /* accent is also TEXT on the white sheet · #4f46e5 = 6.3:1 (was #6366f1 = 4.51:1 borderline) */
     width: 210mm;
     color: #1f2937;
     font-family:
@@ -241,7 +241,7 @@
     position: relative;
 }
 
-/* One card per printed A4 page — the preview is the print.
+/* One card per printed A4 page · the preview is the print.
    (named .cv-a4 to avoid clashing with the outer .cv-page layout) */
 .cv-a4 {
     position: relative;
@@ -367,7 +367,7 @@
     font-size: 11px;
 }
 
-/* ═══════════ ATS / AI template — plain, parser-friendly ═══════════ */
+/* ═══════════ ATS / AI template · plain, parser-friendly ═══════════ */
 .cv-sheet.ats {
     --cv-accent: #111827;
     font-size: 13.5px;

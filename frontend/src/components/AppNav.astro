@@ -1,5 +1,5 @@
 ---
-// Global app navigation — vertical rail on the left (desktop),
+// Global app navigation vertical rail on the left (desktop),
 // top bar + slide-in drawer on mobile.
 const path = Astro.url.pathname;
 
@@ -93,7 +93,7 @@ const isActive = (href: string) =>
 
     <!-- Navigation rail (desktop) / drawer (mobile) -->
     <aside class="nav-panel" id="navPanel">
-        <a href="/app/" class="nav-brand" aria-label="LUMINA — app landing">
+        <a href="/app/" class="nav-brand" aria-label="LUMINA app landing">
             <span class="brand-mark">
                 <svg
                     viewBox="0 0 24 24"
@@ -254,7 +254,7 @@ const isActive = (href: string) =>
         if (e.matches) closeNav();
     });
 
-    // ── Collapse / expand the rail (desktop only) — persist choice ──
+    // ── Collapse / expand the rail (desktop only) persist choice ──
     const collapseBtn = nav?.querySelector<HTMLElement>(".nav-collapse");
     const NAV_KEY = "lumina.navCollapsed";
     const isCollapsed = () => nav?.classList.contains("collapsed") ?? false;
@@ -267,7 +267,7 @@ const isActive = (href: string) =>
         try {
             localStorage.setItem(NAV_KEY, v ? "1" : "0");
         } catch {
-            /* private mode — ignore */
+            /* private mode ignore */
         }
     };
     try {

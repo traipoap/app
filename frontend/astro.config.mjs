@@ -10,14 +10,14 @@ import { defineConfig } from 'astro/config';
 //   3. default     : http://localhost:8080
 //
 // NOTE: astro.config.mjs is evaluated before Vite loads .env into
-// import.meta.env — so we load it explicitly here. We resolve the file
+// import.meta.env · so we load it explicitly here. We resolve the file
 // against this config file's own directory (not process.cwd()) so it
 // works even if dev is started from the repo root or elsewhere.
 
 dotenv.config({ path: resolve(dirname(fileURLToPath(import.meta.url)), '.env') });
 
 // http-proxy appends the request path to the target's path, so only the
-// origin (scheme + host + port) is valid here — a trailing path such as
+// origin (scheme + host + port) is valid here · a trailing path such as
 // /api/auth/login would break every proxied request.
 const API_PROXY_TARGET = (() => {
   const raw = process.env.API_PROXY_TARGET || 'http://localhost:8080';
@@ -42,7 +42,7 @@ export default defineConfig({
   // Routes are always generated with a trailing slash: /app/, /signin/, /cv/, ...
   // The dev server redirects slash-less URLs (/signin -> /signin/) automatically.
   //trailingSlash: 'always',
-  // /api/* is forwarded to the Go backend (dev/preview only — in production
+  // /api/* is forwarded to the Go backend (dev/preview only · in production
   // the frontend is static and the Go backend serves the API directly,
   // with CORS_ORIGINS covering the frontend origin).
   vite: {

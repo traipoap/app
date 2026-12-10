@@ -8,7 +8,7 @@ interface Props {
 const { redirect = "/dashboard/" } = Astro.props;
 ---
 
-<Layout title="Sign Up — LUMINA" bodyClass="auth">
+<Layout title="Sign Up LUMINA" bodyClass="auth">
     <a href="/" class="back-link">
         <svg
             viewBox="0 0 24 24"
@@ -26,7 +26,7 @@ const { redirect = "/dashboard/" } = Astro.props;
     <main class="auth-card">
         <!-- Logo Section -->
         <div class="auth-header">
-            <a href="/" class="logo" aria-label="LUMINA — home">
+            <a href="/" class="logo" aria-label="LUMINA home">
                 <span class="logo-mark">
                     <svg
                         viewBox="0 0 24 24"
@@ -403,7 +403,7 @@ const { redirect = "/dashboard/" } = Astro.props;
     <p class="auth-note">Kubernetes GitOps Log Platform · self-hosted</p>
 
     <script is:inline>
-        // Toggle สำหรับ field ที่ถูกกดเท่านั้น — ปลอดภัยกว่าและตอบสนองได้ดีกว่า
+        // Toggle สำหรับ field ที่ถูกกดเท่านั้น ปลอดภัยกว่าและตอบสนองได้ดีกว่า
         function togglePasswordVisibility(btn) {
             if (!btn) return;
             const wrapper = btn.closest(".password-wrapper");
@@ -497,7 +497,7 @@ const { redirect = "/dashboard/" } = Astro.props;
 
             try {
                 // 1) Create the account. Role is intentionally NOT sent:
-                //    the server forces "user" (self-signup cannot escalate).
+                // the server forces "user" (self-signup cannot escalate).
                 const regController = new AbortController();
                 const regTimer = setTimeout(
                     () => regController.abort(),
@@ -517,27 +517,27 @@ const { redirect = "/dashboard/" } = Astro.props;
 
                 if (reg.status === 409) {
                     showError(
-                        "This email is already registered — try signing in instead",
+                        "This email is already registered, try signing in instead",
                     );
                     return;
                 }
                 if (reg.status === 404) {
                     // Backend is running old code without the register route.
                     showError(
-                        "Backend has no /api/auth/register endpoint — restart/redeploy the Go backend with the latest code",
+                        "Backend has no /api/auth/register endpoint: restart/redeploy the Go backend with the latest code",
                     );
                     return;
                 }
                 if (!reg.ok) {
                     showError(
                         (await apiErrorMessage(reg)) ||
-                            "Registration failed — please try again",
+                            "Registration failed, please try again",
                     );
                     return;
                 }
 
                 // 2) Auto-login with the same contract as /signin
-                //    (Basic auth header → JWT access + refresh tokens).
+                // (Basic auth header → JWT access + refresh tokens).
                 const loginController = new AbortController();
                 const loginTimer = setTimeout(
                     () => loginController.abort(),
@@ -559,7 +559,7 @@ const { redirect = "/dashboard/" } = Astro.props;
                 }
 
                 if (!login.ok) {
-                    // Account exists now — send the user to sign in manually.
+                    // Account exists now send the user to sign in manually.
                     const why = (await apiErrorMessage(login)) || "";
                     successEl.textContent = `Account created, but sign-in failed (${why}). Please sign in.`;
                     successEl.style.display = "block";
@@ -577,7 +577,7 @@ const { redirect = "/dashboard/" } = Astro.props;
 
                 // Success → redirect
                 successEl.textContent =
-                    "Account created successfully — signing you in…";
+                    "Account created successfully, signing you in…";
                 successEl.style.display = "block";
                 setTimeout(() => {
                     window.location.href = `${redirect}?from=${encodeURIComponent(window.location.pathname + window.location.search)}`;
@@ -585,8 +585,8 @@ const { redirect = "/dashboard/" } = Astro.props;
             } catch (err) {
                 showError(
                     err?.name === "AbortError"
-                        ? "Request timed out — check your connection and try again"
-                        : "Could not reach the server — is the backend running?",
+                        ? "Request timed out, check your connection and try again"
+                        : "Could not reach the server: is the backend running?",
                 );
             } finally {
                 setLoading(false);
@@ -956,7 +956,7 @@ const { redirect = "/dashboard/" } = Astro.props;
         }
 
         .checkbox-wrapper input[type="checkbox"]:checked ~ .checkmark {
-            /* white check glyph — #3d49dd gives 5.3:1 */
+            /* white check glyph #3d49dd gives 5.3:1 */
             background: #3d49dd;
             border-color: #3d49dd;
         }
@@ -991,7 +991,7 @@ const { redirect = "/dashboard/" } = Astro.props;
             padding: 0.8125rem 1.5rem;
             border: none;
             border-radius: 10px;
-            /* white text needs ≥4.5:1 — #3d49dd gives 5.3:1 */
+            /* white text needs ≥4.5:1 #3d49dd gives 5.3:1 */
             background: #3d49dd;
             color: #fff;
             font-size: 0.9375rem;

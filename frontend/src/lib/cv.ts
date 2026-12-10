@@ -62,7 +62,7 @@ export const SHEET_W = (210 / 25.4) * 96; // A4 width @96dpi ≈ 793.7
 export const PAGE_CAP = (269 / 25.4) * 96 - 4; // A4 content height (297 − 28mm) − 4px slack
 
 // uid mints ids for CV list items (DOM keying only, never security-sensitive).
-// WebCrypto throughout — Math.random() is deliberately not used.
+// WebCrypto throughout (Math.random() is deliberately not used).
 export const uid = (): string => {
     if (typeof crypto === "undefined") {
         throw new TypeError("WebCrypto is unavailable");
@@ -181,7 +181,7 @@ function needsBreakBefore(
 // Greedy A4 pagination with the same keep-together rules as print:
 // headings stay with their first item, entries/pairs are not split.
 // `used` always includes the last box's trailing margin (collapsed
-// against the next), matching how the browser sizes a page — this
+// against the next), matching how the browser sizes a page, this
 // keeps the final line away from the printed page edge.
 function paginate(
     ms: Measured[],
@@ -242,7 +242,7 @@ function pageCost(ms: Measured[]): number {
 }
 
 // A final page carrying only a sliver of content reads as an
-// accident — pull it back when the previous page genuinely has room.
+// accident. Pull it back when the previous page genuinely has room.
 function rescueOrphan(
     pages: Measured[][],
     cap: number,
@@ -267,7 +267,7 @@ function rescueOrphan(
 }
 
 // A section split across pages so that only its last item lands on
-// the new page reads as an accident — move the whole section there
+// the new page reads as an accident. Move the whole section there
 // (heading + items stay together).
 function pullSplitSection(pages: Measured[][]): Measured[][] {
     for (let p = pages.length - 1; p >= 1; p--) {
@@ -275,7 +275,7 @@ function pullSplitSection(pages: Measured[][]): Measured[][] {
         const prev = pages[p - 1];
         if (!page.length || !prev.length) continue;
         const first = page[0];
-        if (first.heading) continue; // section starts fresh — fine
+        if (first.heading) continue; // section starts fresh: fine
         if (page.length !== 1) continue; // more content follows
         const idx = prev.findIndex((u) => u.section === first.section);
         if (idx === -1) continue;
@@ -553,7 +553,7 @@ function buildSkills(data: CVData): Sec | null {
 function buildLanguages(data: CVData): Sec | null {
     const items = data.languages.filter((l) => l.name || l.level);
     if (!items.length) return null;
-    const pairs: Node[] = items.map((l) => pairRow(l.name || "—", l.level || null));
+    const pairs: Node[] = items.map((l) => pairRow(l.name || "", l.level || null));
     return mkSec("side", "Languages", "pair", pairs);
 }
 
@@ -566,7 +566,7 @@ function buildCertifications(data: CVData): Sec | null {
         const parts = [c.issuer, c.year].filter(Boolean);
         return parts.length ? parts.join(" · ") : null;
     };
-    const pairs: Node[] = items.map((c) => pairRow(c.name || "—", certMeta(c)));
+    const pairs: Node[] = items.map((c) => pairRow(c.name || "", certMeta(c)));
     return mkSec("side", "Licenses & Certifications", "pair", pairs);
 }
 
@@ -726,7 +726,7 @@ function renderEmptySheet(sheet: HTMLElement): void {
 /**
  * Accent → contrast-safe equivalent on the white sheet.
  * The old default #6366f1 (indigo-600) sits exactly on the WCAG 4.5:1
- * borderline (4.51:1), which strict auditors flag — remap any saved data
+ * borderline (4.51:1), which strict auditors flag. Remap any saved data
  * still carrying it to the current default (#4f46e5 = 6.29:1).
  */
 const LEGACY_ACCENT: Record<string, string> = {
@@ -788,7 +788,7 @@ export function renderSheetInto(sheet: HTMLElement, data: CVData): void {
     );
     renderPages(sheet, headNode, modern, mainPages, sidePages);
 }
-// ── Preset: Traipoap Hunthong ("Load my data") — EN / TH versions ──
+// ── Preset: Traipoap Hunthong ("Load my data") EN / TH versions ──
 export function presetShared(): Pick<
     CVData,
     | "email"
@@ -810,16 +810,17 @@ export function presetShared(): Pick<
         github: "github.com/traipoap",
         linkedin: "linkedin.com/in/traipoap",
         skills: [
-            "Kubernetes", "K8s", "K3s",
+            "Kubernetes (K8s · K3s)",
             "Helm", "Kustomize", "ArgoCD",
-            "Istio", "Kiali", "Gateway API",
-            "External Secrets Operator",
-            "Terraform", "Ansible",
-            "Proxmox VE", "OpenStack", "VPC", "VPN", "ELB", "ACL", "Security Groups", "NAT", "EIP",
-            "VMware (NSX", "Avi", "Load Balancing)",
-            "Cisco (L2/L3, BGP, VLAN, IP)",
-            "AWS", "CloudFront", "Lambda", "ECR", "S3", "IAM", "ACM", "Secrets Manager", "GHCR", "CCE",
-            "GitHub Actions", "Docker", "Docker Compose",
+            "Istio", "Kiali", "Gateway API", "External Secrets Operator",
+            "Terraform", "Ansible", "Proxmox VE",
+            "OpenStack (VPC · VPN · ELB · ACL · Security Groups · NAT · EIP)",
+            "VMware (NSX · Avi · Load Balancing)",
+            "Cisco (L2/L3 · BGP · VLAN)",
+            "AWS (CloudFront · Lambda · ECR · S3 · IAM · ACM · Secrets Manager)",
+            "GHCR", "CCE",
+            "GitHub Actions", "Docker (Compose · Buildx)",
+            "cosign", "Sigstore",
             "Vector", "Quickwit", "Loki",
             "OTel Collector", "Grafana Tempo",
             "Prometheus", "Grafana", "Zabbix",
@@ -827,9 +828,8 @@ export function presetShared(): Pick<
             "HAProxy", "Keepalived", "WAF",
             "NFS", "Garage (S3)",
             "Cloudflare Tunnel", "Tailscale",
-            "Go", "Python", "Bash",
-            "Incident investigation & root-cause analysis",
-            "Linux", "Debian", "Ubuntu",
+            "Python", "Bash",
+            "Linux (Debian · Ubuntu)",
         ],
         certifications: [
             {
@@ -886,7 +886,7 @@ export function sampleDataEN(): CVData {
                 end: "",
                 current: true,
                 description:
-                    "Owned the private-cloud network layer in day-2 operations: VMware NSX and VCF networking (NSX, Avi, IPsec VPN), and Cisco L2/L3 VLAN, routing (BGP), load balancing, IPv6 with configuration backups on every change.\nRan day-2 support for user-facing OpenStack services via a multi-tenant self-service portal (one per government agency): VPC, VPN, ELB, ACL, security groups, NAT, EIP.\nDelivered 99.99% hybrid-cloud and 99.95% multi-cloud uptime SLAs across GIN (Government Information Network), Public, and Private/VPN access, 24×7.\nOwned Tier-2 incident escalation, with root-cause analysis, vendor/team coordination to keep SLAs.\nManaged the Zabbix stack, including patching against published CVEs; proactive north-south monitoring catches issues east-west alerts miss, reducing MTTR.\nAutomated PSU (power supply) checks for network switches with Ansible, replacing daily manual checks.\nBuilt a scheduled hardware lifecycle automation (Google Apps Script): parses CSV license/EOL records, flags expirations, alerts via Telegram.\nResolved IPv6 policy conflicts by disabling auto-configuration (the IPv6 default) and restoring firewall compliance.\nWorked with the customer on integrating their systems with the cloud Load Balancer.\nTrained Tier-1 staff and prepared monthly utilization reports for NT.",
+                    "Tier-2 (L2) Network support: resolved incidents escalated from L1, analyzed root causes with network-related data, and coordinated with L1 support and L3 vendors (3rd party) to deliver work under service SLAs.\nOwned the private-cloud network layer in day-2 operations: VMware NSX and VCF networking (NSX, Avi, IPsec VPN), and Cisco L2/L3 VLAN, BGP routing, load balancing, IPv6, 99.99% hybrid-cloud uptime SLA across GIN, Public, and Private/VPN access, 24×7.\nExecuted Change/Service Requests such as adding or reconfiguring VLANs, and kept device configuration backups accurate and up to date on every change.\nSupported user-facing OpenStack day-2 services via a multi-tenant self-service portal (one per government agency): VPC, VPN, ELB, ACL, security groups, NAT, EIP.\nTrained L1 (Tier-1) staff and shared network knowledge to raise the team's first-response efficiency; prepared monthly utilization reports for NT.\nManaged the Zabbix stack, including patching against published CVEs; automated PSU checks for network switches with Ansible and a scheduled hardware lifecycle (license/EOL) tracker that flags expirations via Telegram.\nResolved an IPv6 policy conflict by disabling auto-configuration (the IPv6 default) to restore firewall compliance.",
             },
             {
                 id: uid(),
@@ -898,16 +898,23 @@ export function sampleDataEN(): CVData {
                 end: "Dec 2021",
                 current: false,
                 description:
-                    "Monitored a 5,000+ VM production environment across System, Network, and Security.\nHandled 85–100 tickets daily in a 24×7 support model: initial troubleshooting and root-cause identification, resolving where possible and escalating the rest to the Tier-2 Administrator.",
+                    "Monitored System, Network, and Security across a 5,000+ VM production environment.\nIncident management: initial troubleshooting and root-cause identification, resolving where possible and escalating to Tier-2 Engineers when needed.\nRequest Fulfillment following standard procedures via the ticketing system 85–100 tickets daily in a 3-shift (24×7) rotation.\nPrepared operational reports as assigned.",
             },
         ],
         projects: [
             {
                 id: uid(),
-                name: "Cloud-native Infrastructure Engineering",
-                link: "github.com/traipoap/infra · github.com/traipoap/app · github.com/traipoap/argocd-bootstrap · portfolio.traipoap.com",
+                name: "DevSecOps CI/CD Google Microservices Demo (12 services)",
+                link: "github.com/traipoap/microservices-demo",
                 description:
-                    "End-to-end cloud-native platform built and run in a self-managed, production-like homelab environment: IaaS → Kubernetes → GitOps → CI/CD → observability → multi-region DR.\nK3s HA on Proxmox, fully automated with Terraform (VM templates, HCP remote state) + Ansible (6 idempotent playbooks): super-node (HAProxy L7, NFS, S3), 3 control-plane (etcd quorum), 3 workers provisioned from scratch in under an hour; repeatable, torn down via terraform destroy.\nGitOps: Argo CD as the single source of truth, correcting drift; Istio ambient mesh + Gateway API; External Secrets Operator (AWS Secrets Manager) so credentials never live in Git.\nCI/CD: GitHub Actions, Gitleaks, SonarQube SAST gate, Trivy vulnerability scan (CRITICAL/HIGH), GHCR publish, Argo CD auto-deploy; runs Google microservices-demo (10 services) as a real multi-service workload.\nContainerized the Go/GIN API, Astro dashboard, and portfolio with multi-stage Dockerfiles, Trivy-scanned images published to GHCR, deployed via Argo CD.\nObservability: Prometheus + Grafana, logs via Otel → Loki.\nMulti-region DR: K3s as primary CloudFront origin, failing over on 4xx/5xx to a S3 static site across ap-southeast-1/7, validated with monthly failover drills.",
+                    "Production-style DevSecOps pipeline on GitHub Actions for a 12-service, 5-language microservices app (Go, C#, Node.js, Python, Java) every stage security-gated before it reaches the registry.\nHard gates: Gitleaks (full history) blocks every build · SonarQube SAST quality gate per service · Trivy FS (vuln + misconfig + secret) + image scan CRITICAL blocks release; SARIF to GitHub code scanning even on failure.\nEfficiency: per-service change detection (only changed services build, parallel lanes), Go/NuGet/buildx caching, least-privilege permissions, concurrency + superseded-PR cancellation.\nRelease: SHA-tagged image → GHCR (GITHUB_TOKEN) → keyless cosign (Sigstore OIDC) → fan-in promotes green services only: develop→main, tag bump in one commit, Argo CD auto-sync (GitOps).",
+            },
+            {
+                id: uid(),
+                name: "Cloud-native Infrastructure Engineering",
+                link: "traipoap/infra · argocd-bootstrap · portfolio.traipoap.com",
+                description:
+                    "End-to-end cloud-native platform in a self-managed, production-like homelab: IaaS → Kubernetes → GitOps → CI/CD → observability → multi-region DR.\nK3s HA on Proxmox, fully automated: Terraform (VM templates, HCP remote state) + Ansible (6 idempotent playbooks): super-node (HAProxy L7, NFS, S3), 3 control-plane (etcd quorum), 3 workers; up in under an hour, torn down via terraform destroy.\nGitOps: Argo CD as the single source of truth, correcting drift; Istio ambient mesh + Gateway API; External Secrets Operator (AWS Secrets Manager) so credentials never live in Git.\nCI/CD: multi-stage non-root images for the Go/GIN API, Astro dashboard and portfolio: GitHub Actions + Gitleaks + SonarQube SAST gate + Trivy (CRITICAL) + GHCR + cosign, Argo CD auto-deploy; the same gate set applied to the 12-service Google microservices-demo (see above).\nObservability: Prometheus + Grafana, logs via Otel → Loki.\nMulti-region DR: K3s as primary CloudFront origin, failing over on 4xx/5xx to a S3 static site across ap-southeast-1/7, validated with monthly failover drills.",
             },
         ],
         education: [

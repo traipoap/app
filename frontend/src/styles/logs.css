@@ -259,7 +259,7 @@
 }
 
 .page-btn.active {
-  /* white text needs ≥4.5:1 — #3d49dd gives 5.3:1 */
+  /* white text needs ≥4.5:1 · #3d49dd gives 5.3:1 */
   background: #3d49dd;
   color: white;
   border-color: #3d49dd;
