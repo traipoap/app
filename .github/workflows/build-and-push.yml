@@ -44,7 +44,7 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v7
 
-      # IMAGE_TAG = first 7 chars of the commit SHA — content-addressable: the
+      # IMAGE_TAG = first 7 chars of the commit SHA · content-addressable: the
       # tag identifies the exact code it was built from (a run_number tag would
       # differ on every re-run of the same commit). GitHub expressions have no
       # string slicing, so trim the SHA in the shell instead.
@@ -60,7 +60,7 @@ jobs:
       - name: Build image
         run: docker build -t "$GHCR_IMAGE:$IMAGE_TAG" --provenance=true --sbom=true --platform linux/amd64 --build-arg VERSION=$IMAGE_TAG -f ${{ inputs.dockerfile }} .
 
-      # Scan local image before push — if the gate fails, push is skipped.
+      # Scan local image before push · if the gate fails, push is skipped.
       - name: Run Trivy vulnerability scanner (local image mode)
         uses: aquasecurity/trivy-action@v0.36.0
         with:

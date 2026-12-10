@@ -6,7 +6,7 @@
 #   Variable : SONAR_HOST_URL, AWS_ECR, AWS_S3_BUCKET
 #   Secret   : SONAR_TOKEN, AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_S3_REGION
 #   Project key: committed sonar-project.properties (not a secret)
-#   GHCR uses the built-in GITHUB_TOKEN (packages: write) — no PAT required.
+#   GHCR uses the built-in GITHUB_TOKEN (packages: write) · no PAT required.
 
 name: Pipeline (Security → Build → Trivy → Push)
 
@@ -64,7 +64,7 @@ jobs:
               - 'docker/frontend/**'
 
   gitleaks:
-    name: Gitleaks — secret scan
+    name: Gitleaks · secret scan
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -83,7 +83,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   sonarqube:
-    name: SonarQube — code quality & security
+    name: SonarQube · code quality & security
     runs-on: ubuntu-latest
     timeout-minutes: 15
     # Dependabot and fork PRs run with a read-only token and no repo secrets,
@@ -117,7 +117,7 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
   build-backend:
-    name: Backend — build, Trivy scan, push
+    name: Backend · build, Trivy scan, push
     # The caller's token is the ceiling for the reusable workflow.
     permissions:
       contents: read
@@ -146,7 +146,7 @@ jobs:
       AWS_S3_REGION: ${{ secrets.AWS_S3_REGION }}
 
   build-frontend:
-    name: Frontend — build, Trivy scan, push
+    name: Frontend · build, Trivy scan, push
     # The caller's token is the ceiling for the reusable workflow.
     permissions:
       contents: read
