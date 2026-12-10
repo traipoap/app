@@ -36,13 +36,13 @@ def check(name, cond, extra=""):
     global passed, failed
     if cond:
         passed += 1
-        print(f"  PASS  {name}")
+        print(f" PASS {name}")
     else:
         failed += 1
-        print(f"  FAIL  {name}  {extra}")
+        print(f" FAIL {name} {extra}")
 
 
-# 1) register (client tries to smuggle role=admin — must be ignored)
+# 1) register (client tries to smuggle role=admin · must be ignored)
 s, d = req("POST", "/api/auth/register", {
     "username": "e2e-user@example.com",
     "password": "secret123",
@@ -70,14 +70,14 @@ s, d = req("POST", "/api/auth/register", {
 check("weak password → 400", s == 400, f"got {s} {d}")
 
 # 5) Role escalation must be blocked: new self-registered user must NOT
-#    pass the admin-only /api/admin guard (i.e. role stayed "user").
+# pass the admin-only /api/admin guard (i.e. role stayed "user").
 s, d = req("GET", "/api/profile", headers={"Authorization": f"Bearer {token}"})
 check("profile → 200", s == 200, f"got {s} {d}")
 s, d = req("GET", "/api/admin", headers={"Authorization": f"Bearer {token}"})
 check(
     "role escalation blocked (/api/admin → 403)",
     s == 403,
-    f"got {s} {d}  ⚠️ if 200 the user is admin!"
+    f"got {s} {d} ⚠️ if 200 the user is admin!"
 )
 
 # 6) user role cannot use admin-only API
