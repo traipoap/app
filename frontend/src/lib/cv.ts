@@ -512,7 +512,7 @@ function buildProjects(data: CVData): Sec | null {
     if (!items.length) return null;
     const list: Node[] = [];
     for (const p of items) list.push(buildProjectItem(p));
-    return mkSec("main", "Selected Projects: Self-Managed Cloud-Native Platform", "entry", list);
+    return mkSec("main", "Selected Projects", "entry", list);
 }
 
 function buildEducation(data: CVData): Sec | null {
@@ -545,8 +545,21 @@ function buildEducation(data: CVData): Sec | null {
 function buildSkills(data: CVData): Sec | null {
     if (!data.skills.length) return null;
     const chips = el("div", { class: "cv-chips" });
-    for (const s of data.skills)
-        chips.append(el("span", { class: "cv-chip" }, s));
+    for (const s of data.skills) {
+        const colon = s.indexOf(":");
+        if (colon > 0) {
+            chips.append(
+                el(
+                    "span",
+                    { class: "cv-chip cv-chip-group" },
+                    el("b", { class: "cv-chip-label" }, s.slice(0, colon + 1)),
+                    s.slice(colon + 1),
+                ),
+            );
+        } else {
+            chips.append(el("span", { class: "cv-chip" }, s));
+        }
+    }
     return mkSec("side", "Skills", "single", [chips]);
 }
 
@@ -759,7 +772,7 @@ export function renderSheetInto(sheet: HTMLElement, data: CVData): void {
             "Summary": 0,
             "Experience": 1,
             Skills: 2,
-            "Selected Projects: Self-Managed Cloud-Native Platform": 3,
+            "Selected Projects": 3,
             Certifications: 4,
             "Licenses & Certifications": 4,
             Education: 5,
@@ -810,21 +823,13 @@ export function presetShared(): Pick<
         github: "github.com/traipoap",
         linkedin: "linkedin.com/in/traipoap",
         skills: [
-            "AWS (CloudFront · Lambda · ECR · S3 · IAM · ACM · Secrets Manager)",
-            "VMware (NSX · Load Balancing · NAT)",
-            "OpenStack (VPC · VPN · ELB · ACL · Security Groups · NAT · EIP · CCE)",
-            "External Secrets Operator", "Terraform",
-            "Docker (Compose · Buildx)", "SonarQube",
-            "Kubernetes (K8s · K3s)", "Kustomize","Python", "GHCR", "NFS", "Loki",
-            "Cisco (L2/L3 · BGP · VLAN)", "Zabbix",
-            "Gateway API", "Proxmox VE", "Helm", "Bash",
-            "Linux (Debian · Ubuntu)", "cosign",
-            "GitHub Actions", "Grafana Tempo",
-            "Cloudflare Tunnel", "OTel Collector",
-            "Ansible", "Sigstore", "Prometheus",
-            "Garage (S3)", "Gitleaks", "Istio",
-            "HAProxy", "Grafana", "Trivy",
-            "Vector", "Quickwit", "ArgoCD",
+          "Cloud & Infrastructure: AWS (CloudFront, Lambda, ECR, S3, IAM, ACM, Secrets Manager), VMware NSX, OpenStack, Proxmox VE",
+          "Kubernetes & Platform: Kubernetes, K3s, Docker, Docker Compose, Helm, Kustomize, Argo CD, Istio, Gateway API, External Secrets Operator",
+          "CI/CD & DevSecOps: GitHub Actions, SonarQube, Gitleaks, Trivy, cosign, Sigstore, GHCR",
+          "Infrastructure as Code & Automation: Terraform, Ansible, Bash, Python",
+          "Observability: Prometheus, Grafana, Loki, OpenTelemetry Collector, Zabbix, Vector, Quickwit, Tempo",
+          "Networking & Storage: Cisco L2/L3, BGP, VLAN, IPv4/IPv6, HAProxy, NFS, Garage S3, Cloudflare Tunnel",
+          "Operating Systems: Linux (Debian, Ubuntu)",
         ],
         certifications: [
             {
@@ -881,7 +886,7 @@ export function sampleDataEN(): CVData {
                 end: "",
                 current: true,
                 description:
-                    "Tier-2 (L2) Network support: resolved incidents escalated from L1, analyzed root causes with network-related data, and coordinated with L1 support and L3 vendors (3rd party) to deliver work under service SLAs.\nOwned the private-cloud network layer in day-2 operations: VMware NSX networking (load balancing, NAT), and Cisco L2/L3 VLAN, BGP routing, IPv4-6, 99.99% hybrid-cloud uptime SLA across GIN, Public, and Private/VPN access, 24×7.\nExecuted Change/Service Requests such as adding or reconfiguring VLANs, and kept device configuration backups accurate and up to date on every change.\nSupported user-facing OpenStack day-2 services via a multi-tenant self-service portal (one per government agency): VPC, VPN, ELB, ACL, security groups, NAT, EIP.\nTrained L1 (Tier-1) staff and shared network knowledge to raise the team's first-response efficiency; prepared monthly utilization reports for NT.\nManaged the Zabbix stack, including patching against published CVEs; automated PSU checks for network switches with Ansible and a scheduled hardware lifecycle (license/EOL) tracker that flags expirations via Telegram.\nResolved an IPv6 policy conflict by disabling auto-configuration (the IPv6 default) to restore firewall compliance.",
+                    "Provided Tier-2 network support, resolving L1 escalations, analyzing incident data, performing root-cause investigations, and coordinating with L1 teams and L3 vendors under service SLAs.\nOperated the private-cloud network layer in day-2 operations, supporting VMware NSX networking (load balancing and NAT) and Cisco L2/L3 infrastructure (VLAN, BGP, IPv4/IPv6) for hybrid-cloud services operating under a 99.99% availability SLA.\nExecuted network Change and Service Requests, including VLAN provisioning and reconfiguration, and maintained device configuration backups after changes.\nSupported multi-tenant OpenStack cloud services through a self-service portal, including VPC, VPN, ELB, ACL, security groups, NAT, and EIP.\nTrained Tier-1 engineers on network troubleshooting and operational procedures; prepared monthly infrastructure utilization reports.\nMaintained the Zabbix monitoring stack and applied security patches for published CVEs. Automated network-switch PSU checks with Ansible and built a scheduled license/EOL tracking workflow with Telegram notifications.\nResolved an IPv6 policy conflict by disabling IPv6 auto-configuration where required, restoring firewall policy compliance.",
             },
             {
                 id: uid(),
@@ -893,23 +898,23 @@ export function sampleDataEN(): CVData {
                 end: "Dec 2021",
                 current: false,
                 description:
-                    "Monitored System, Network, and Security across a 5,000+ VM production environment.\nIncident management: initial troubleshooting and root-cause identification, resolving where possible and escalating to Tier-2 Engineers when needed.\nRequest Fulfillment following standard procedures via the ticketing system 85–100 tickets daily in a 3-shift (24×7) rotation.\nPrepared operational reports as assigned.",
+                    "Monitored systems, networks, and security infrastructure across a 5,000+ VM production environment.\nIncident management: initial troubleshooting and root-cause identification, resolving where possible and escalating to Tier-2 Engineers when needed.\nRequest Fulfillment following standard procedures via the Processed 85–100 service tickets daily through a ticketing system in a 24×7, three-shift operation.\nPrepared operational reports as assigned.",
             },
         ],
         projects: [
             {
                 id: uid(),
                 name: "DevSecOps CI/CD Google Microservices Demo (12 services)",
-                link: "github.com/traipoap/microservices-demo",
+                link: "github.com/traipoap/microservices-demo · microservices-demo.traipoap.com",
                 description:
-                    "Production-style DevSecOps pipeline on GitHub Actions for a 12-service, 5-language microservices app (Go, C#, Node.js, Python, Java) every stage security-gated before it reaches the registry.\nHard gates: Gitleaks (full history) blocks every build · SonarQube SAST quality gate per service · Trivy FS (vuln + misconfig + secret) + image scan CRITICAL blocks release; SARIF to GitHub code scanning even on failure.\nEfficiency: per-service change detection (only changed services build, parallel lanes), Go/NuGet/buildx caching, least-privilege permissions, concurrency + superseded-PR cancellation.\nRelease: SHA-tagged image → GHCR (GITHUB_TOKEN) → keyless cosign (Sigstore OIDC) → fan-in promotes green services only: develop→main, tag bump in one commit, Argo CD auto-sync (GitOps).",
+                    "Production-style DevSecOps pipeline on GitHub Actions for a 12-service, 5-language microservices app (Go, C#, Node.js, Python, Java) every stage security-gated before it reaches the registry.\nHard gates: Gitleaks (full history) blocks every build · SonarQube SAST quality gate per service · Trivy FS (vuln + misconfig + secret) + image scan CRITICAL,HIGH blocks release; SARIF to GitHub code scanning even on failure.\nEfficiency: per-service change detection (only changed services build, parallel lanes), Go/NuGet/buildx caching, least-privilege permissions, concurrency + superseded-PR cancellation.\nRelease: SHA-tagged image → GHCR (GITHUB_TOKEN) → keyless cosign (Sigstore OIDC) → fan-in promotes green services only: develop→main, tag bump in one commit, Argo CD auto-sync (GitOps).",
             },
             {
                 id: uid(),
-                name: "Cloud-native Infrastructure Engineering",
+                name: "Cloud-Native Infrastructure Platform — Self-Managed Homelab",
                 link: "traipoap/infra · argocd-bootstrap · portfolio.traipoap.com",
                 description:
-                    "End-to-end cloud-native platform in a self-managed, production-like homelab: IaaS → Kubernetes → GitOps → CI/CD → observability → multi-region DR.\nK3s HA on Proxmox, fully automated: Terraform (VM templates, HCP remote state) + Ansible (6 idempotent playbooks): super-node (HAProxy L7, NFS, S3), 3 control-plane (etcd quorum), 3 workers; up in under an hour, torn down via terraform destroy.\nGitOps: Argo CD as the single source of truth, correcting drift; Istio ambient mesh + Gateway API; External Secrets Operator (AWS Secrets Manager) so credentials never live in Git.\nCI/CD: multi-stage non-root images for the Go/GIN API, Astro dashboard and portfolio: GitHub Actions + Gitleaks + SonarQube SAST gate + Trivy (CRITICAL) + GHCR + cosign, Argo CD auto-deploy; the same gate set applied to the 12-service Google microservices-demo (see above).\nObservability: Prometheus + Grafana, logs via Otel → Loki.\nMulti-region DR: K3s as primary CloudFront origin, failing over on 4xx/5xx to a S3 static site across ap-southeast-1/7, validated with monthly failover drills.",
+                    "End-to-end cloud-native platform in a self-managed, production-like homelab: IaaS → Kubernetes → GitOps → CI/CD → observability → multi-region DR.\nK3s HA on Proxmox, fully automated: Terraform (VM templates, HCP remote state) + Ansible (6 idempotent playbooks): super-node (HAProxy L7, NFS, S3), 3 control-plane (etcd quorum), 3 workers; up in under an hour, torn down via terraform destroy.\nGitOps: Argo CD as the single source of truth, correcting drift; Istio ambient mesh + Gateway API; External Secrets Operator (AWS Secrets Manager) so credentials never live in Git.\nCI/CD: multi-stage non-root images for the Go/GIN API, Astro dashboard and portfolio: GitHub Actions + Gitleaks + SonarQube SAST gate + Trivy (CRITICAL,HIGH) + GHCR + cosign, Argo CD auto-deploy; the same gate set applied to the 12-service Google microservices-demo (see above).\nObservability: Prometheus + Grafana, logs via Otel → Loki.\nMulti-region DR: K3s as primary CloudFront origin, failing over on 4xx/5xx to a S3 static site across ap-southeast-1/7, validated with monthly failover drills.",
             },
         ],
         education: [

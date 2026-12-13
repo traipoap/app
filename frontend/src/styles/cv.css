@@ -531,6 +531,22 @@
     color: #1e293b;
 }
 
+/* Grouped skills ("Category: item, item") render as full-width rows,
+   not pill capsules: bold accent label + regular-weight items. */
+.cv-chips .cv-chip-group {
+    flex-basis: 100%;
+    background: none;
+    border: none;
+    border-radius: 0;
+    padding: 0;
+    font-weight: 400;
+}
+
+.cv-chip-label {
+    font-weight: 600;
+    color: var(--cv-accent);
+}
+
 .cv-pairgrid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
