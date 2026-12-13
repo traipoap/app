@@ -836,13 +836,13 @@ export function presetShared(): Pick<
                 id: uid(),
                 name: "CKA: Certified Kubernetes Administrator",
                 issuer: "Linux Foundation",
-                year: "2026 – 2028",
+                year: "Issued 2026 · Expires 2028",
             },
             {
                 id: uid(),
                 name: "CKAD: Certified Kubernetes Application Developer",
                 issuer: "Linux Foundation",
-                year: "2026 – 2028",
+                year: "Issued 2026 · Expires 2028",
             },
         ],
         accent: "#4f46e5",
@@ -874,7 +874,7 @@ export function sampleDataEN(): CVData {
         title: "Infrastructure Engineer | Cloud-Native Platforms | DevSecOps",
         location: "Nonthaburi, Thailand",
         summary:
-            "Infrastructure and Network Operations Engineer with 6+ years of experience in production infrastructure operations, private cloud networking, incident management, and automation. CKA and CKAD certified, with hands-on experience building highly available Kubernetes platforms using Terraform, Ansible, and K3s.\nExperienced in building GitOps workflows, CI/CD pipelines with integrated security scanning, containerized applications, and cloud-native monitoring and logging through self-managed infrastructure projects. Strong foundation in Linux, networking, hybrid cloud infrastructure, and troubleshooting, with a focus on DevSecOps and Infrastructure Platform Engineering.",
+            "Infrastructure and Network Operations Engineer with 6+ years of experience in production infrastructure, private cloud networking, incident management, and automation. CKA and CKAD certified, with hands-on experience engineering highly available Kubernetes platforms using Terraform, Ansible, and K3s.\nExperienced in implementing GitOps workflows, CI/CD pipelines with integrated security controls, containerized applications, and cloud-native monitoring through self-managed projects. Strong foundation in Linux, networking, hybrid cloud infrastructure, and troubleshooting, with a focus on DevSecOps and Infrastructure Platform Engineering.",
         experience: [
             {
                 id: uid(),
@@ -898,29 +898,29 @@ export function sampleDataEN(): CVData {
                 end: "Dec 2021",
                 current: false,
                 description:
-                    "Monitored systems, networks, and security infrastructure across a 5,000+ VM production environment.\nIncident management: initial troubleshooting and root-cause identification, resolving where possible and escalating to Tier-2 Engineers when needed.\nRequest Fulfillment following standard procedures via the Processed 85–100 service tickets daily through a ticketing system in a 24×7, three-shift operation.\nPrepared operational reports as assigned.",
+                    "Monitored systems, networks, and security infrastructure across a 5,000+ VM production environment.\nIncident management: initial troubleshooting and root-cause identification, resolving where possible and escalating to Tier-2 Engineers when needed.\Processed 85–100 service requests daily through a ticketing system, following standard operating procedures in a 24×7, three-shift operation.\nPrepared operational reports as assigned.",
             },
         ],
         projects: [
             {
                 id: uid(),
-                name: "DevSecOps CI/CD Google Microservices Demo (12 services)",
-                link: "github.com/traipoap/microservices-demo · microservices-demo.traipoap.com",
+                name: "DevSecOps CI/CD · Google Microservices Demo (12 services)",
+                link: "Repo: microservices-demo",
                 description:
-                    "Production-style DevSecOps pipeline on GitHub Actions for a 12-service, 5-language microservices app (Go, C#, Node.js, Python, Java) every stage security-gated before it reaches the registry.\nHard gates: Gitleaks (full history) blocks every build · SonarQube SAST quality gate per service · Trivy FS (vuln + misconfig + secret) + image scan CRITICAL,HIGH blocks release; SARIF to GitHub code scanning even on failure.\nEfficiency: per-service change detection (only changed services build, parallel lanes), Go/NuGet/buildx caching, least-privilege permissions, concurrency + superseded-PR cancellation.\nRelease: SHA-tagged image → GHCR (GITHUB_TOKEN) → keyless cosign (Sigstore OIDC) → fan-in promotes green services only: develop→main, tag bump in one commit, Argo CD auto-sync (GitOps).",
+                    "Built a production-style DevSecOps pipeline using GitHub Actions for a 12-service, 5-language microservices application (Go, C#, Node.js, Python, and Java).\nSecurity gates: Gitleaks full-history scanning, per-service SonarQube SAST quality gates, and Trivy filesystem and container image scanning for vulnerabilities, misconfigurations, and secrets. Blocked releases according to defined CRITICAL/HIGH severity policies and uploaded SARIF results to GitHub Code Scanning.\nPipeline optimization: implemented per-service change detection, parallel builds, Go/NuGet/Buildx caching, least-privilege permissions, and concurrency controls with superseded workflow cancellation.\nRelease automation: built SHA-tagged images and pushed them to GHCR using GitHub Actions GITHUB_TOKEN; signed images using keyless cosign with Sigstore OIDC. Promoted successfully validated service versions through a GitOps workflow, with Argo CD automatic synchronization.",
             },
             {
                 id: uid(),
-                name: "Cloud-Native Infrastructure Platform — Self-Managed Homelab",
-                link: "traipoap/infra · argocd-bootstrap · portfolio.traipoap.com",
+                name: "Cloud-Native Infrastructure Platform · Self-Managed Homelab",
+                link: "Repo: infra · argocd-bootstrap",
                 description:
-                    "End-to-end cloud-native platform in a self-managed, production-like homelab: IaaS → Kubernetes → GitOps → CI/CD → observability → multi-region DR.\nK3s HA on Proxmox, fully automated: Terraform (VM templates, HCP remote state) + Ansible (6 idempotent playbooks): super-node (HAProxy L7, NFS, S3), 3 control-plane (etcd quorum), 3 workers; up in under an hour, torn down via terraform destroy.\nGitOps: Argo CD as the single source of truth, correcting drift; Istio ambient mesh + Gateway API; External Secrets Operator (AWS Secrets Manager) so credentials never live in Git.\nCI/CD: multi-stage non-root images for the Go/GIN API, Astro dashboard and portfolio: GitHub Actions + Gitleaks + SonarQube SAST gate + Trivy (CRITICAL,HIGH) + GHCR + cosign, Argo CD auto-deploy; the same gate set applied to the 12-service Google microservices-demo (see above).\nObservability: Prometheus + Grafana, logs via Otel → Loki.\nMulti-region DR: K3s as primary CloudFront origin, failing over on 4xx/5xx to a S3 static site across ap-southeast-1/7, validated with monthly failover drills.",
+                    "Engineered an end-to-end cloud-native platform spanning infrastructure provisioning, Kubernetes, GitOps, CI/CD, observability, and disaster recovery in a self-managed, production-like homelab.\nAutomated K3s high availability infrastructure on Proxmox using Terraform (VM templates and HCP remote state) and six idempotent Ansible playbooks. Provisioned a super-node (HAProxy L7, NFS, and S3), three control-plane nodes with an etcd quorum, and three worker nodes in under one hour.\nImplemented GitOps using Argo CD as the source of truth, with automated drift reconciliation; integrated Istio ambient mesh, Gateway API, and External Secrets Operator with AWS Secrets Manager.\nBuilt CI/CD pipelines for Go/Gin APIs, an Astro dashboard, and portfolio applications using multi-stage non-root Docker images, GitHub Actions, Gitleaks, SonarQube, Trivy, GHCR, and cosign, with automated Argo CD deployments.\nImplemented observability using Prometheus and Grafana for metrics, OpenTelemetry Collector and Loki for logs, and Tempo for distributed tracing.\nDesigned and tested multi-region disaster recovery using CloudFront, a primary Kubernetes-backed origin, and S3 static-site fallback across AWS regions, with monthly failover exercises.",
             },
         ],
         education: [
             {
                 id: uid(),
-                degree: "B.Sc. Computer Science",
+                degree: "B.Sc. in Computer Science",
                 school: "Rajamangala University of Technology Phranakorn",
                 start: "Aug 2014",
                 end: "May 2018",
