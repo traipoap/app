@@ -823,8 +823,8 @@ export function presetShared(): Pick<
         github: "github.com/traipoap",
         linkedin: "linkedin.com/in/traipoap",
         skills: [
-          "Cloud & Infrastructure: AWS (CloudFront, Lambda, ECR, S3, IAM, ACM, Secrets Manager), VMware NSX, OpenStack, Proxmox VE",
-          "Kubernetes & Platform: Kubernetes, K3s, Docker, Docker Compose, Helm, Kustomize, Argo CD, Istio, Gateway API, External Secrets Operator",
+          "Cloud & Infrastructure: AWS (CloudFront, S3, IAM, ACM, Secrets Manager), VMware NSX, OpenStack, Proxmox VE",
+          "Kubernetes & Platform: Kubernetes, K3s, Docker, Helm, Kustomize, Argo CD, Istio, Gateway API, External Secrets Operator",
           "CI/CD & DevSecOps: GitHub Actions, SonarQube, Gitleaks, Trivy, cosign, Sigstore, GHCR",
           "Infrastructure as Code & Automation: Terraform, Ansible, Bash, Python",
           "Observability: Prometheus, Grafana, Loki, OpenTelemetry Collector, Zabbix, Vector, Quickwit, Tempo",
@@ -931,7 +931,7 @@ export function sampleDataEN(): CVData {
             {
                 id: uid(),
                 name: "English",
-                level: "Working proficiency",
+                level: "Basic",
             },
         ],
     });
