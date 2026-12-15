@@ -5,7 +5,7 @@
 # which machine builds it (e.g. an Apple Silicon Mac).
 ARG BUILDPLATFORM=linux/amd64
 
-FROM --platform=$BUILDPLATFORM node:26.14.0-alpine3.24 AS builder
+FROM --platform=$BUILDPLATFORM node:26.15.0-alpine3.24 AS builder
 
 WORKDIR /app
 
