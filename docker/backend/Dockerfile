@@ -1,6 +1,6 @@
 ARG BUILDPLATFORM=linux/amd64
 
-FROM --platform=$BUILDPLATFORM golang:1.27.4-alpine3.24 AS backend-builder
+FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine3.24 AS backend-builder
 
 WORKDIR /src
 
