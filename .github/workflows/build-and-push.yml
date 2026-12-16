@@ -104,18 +104,19 @@ jobs:
         run: docker push "$GHCR_IMAGE:$IMAGE_TAG"
 
       # ECR: backend + frontend · S3: frontend only
+      # Region must match the AWS_ECR variable (repositories live in ap-southeast-7).
       - name: Set up AWS CLI
         if: success() && inputs.push
         uses: aws-actions/configure-aws-credentials@v6
         with:
           aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
           aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ap-southeast-1
+          aws-region: ap-southeast-7
 
       - name: Log in to AWS ECR
         if: success() && inputs.push
         run: |
-          aws ecr get-login-password --region ap-southeast-1 \
+          aws ecr get-login-password --region ap-southeast-7 \
             | docker login --username AWS --password-stdin ${{ vars.AWS_ECR }}
 
       - name: Tag image to AWS ECR
