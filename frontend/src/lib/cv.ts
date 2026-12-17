@@ -821,7 +821,7 @@ export function presetShared(): Pick<
         phone: "+66 80 638 0921",
         website: "portfolio.traipoap.com",
         github: "github.com/traipoap",
-        linkedin: "linkedin.com/in/traipoap",
+        linkedin: "linkedin.com/in/traipoap-hunthong",
         skills: [
           "Cloud & Infrastructure: AWS (CloudFront, S3, IAM, ACM, Secrets Manager), VMware NSX, OpenStack, Proxmox VE",
           "Kubernetes & Platform: Kubernetes, K3s, Docker, Helm, Kustomize, Argo CD, Istio, Gateway API, External Secrets Operator",
