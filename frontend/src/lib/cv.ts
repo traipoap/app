@@ -823,7 +823,7 @@ export function presetShared(): Pick<
         github: "github.com/traipoap",
         linkedin: "linkedin.com/in/traipoap-hunthong",
         skills: [
-          "Cloud & Infrastructure: AWS (CloudFront, S3, IAM, ACM, Secrets Manager), VMware NSX, OpenStack, Proxmox VE",
+          "Cloud & Infrastructure: AWS (CloudFront, S3, IAM, ACM, Secrets Manager, VPC), VMware NSX, OpenStack, Proxmox VE",
           "Kubernetes & Platform: Kubernetes, K3s, Docker, Helm, Kustomize, Argo CD, Istio, Gateway API, External Secrets Operator",
           "CI/CD & DevSecOps: GitHub Actions, SonarQube, Gitleaks, Trivy, cosign, Sigstore, GHCR",
           "Infrastructure as Code & Automation: Terraform, Ansible, Bash, Python",
