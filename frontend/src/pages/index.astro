@@ -2,6 +2,22 @@
 import fs from "node:fs";
 import path from "node:path";
 import Layout from "../layouts/Layout.astro";
+import { sampleDataEN } from "../lib/cv";
+
+// เมนู "Projects" ใน nav ใช้ข้อมูลชุดเดียวกับ Resume (single source of truth)
+const projects = sampleDataEN().projects;
+
+// แตกฟิลด์ link ด้วย "·" และดึง URL ที่คลิกได้ (live demo links) ออกมาแยก
+function linkParts(link: string) {
+    return link
+        .split("·")
+        .map((s) => s.trim())
+        .filter(Boolean)
+        .map((s) => {
+            const href = /https?:\/\/\S+/.exec(s)?.[0] ?? null;
+            return { label: href ? s.replace(href, "").trim() : s, href };
+        });
+}
 
 // เวลา build จริงสำหรับแสดงใน footer หน้า static ถูก generate ตอนรัน
 // build/dev ดังนั้น new Date() ใน frontmatter คือเวลาตอน generate พอดี
@@ -62,9 +78,51 @@ function shotSrc(name: string): string | null {
                 <a href="#learn">เรียนรู้</a>
                 <a href="/methodology/">Mindset</a>
                 <a href="#contact">ติดต่อ</a>
-                <a href="/app/" style="color:var(--grn)">
-                    ← LUMINA
-                </a>
+                <button
+                    type="button"
+                    class="nav-proj-btn"
+                    id="projMenuBtn"
+                    aria-expanded="false"
+                    aria-controls="projMenuPanel"
+                >
+                    Projects <span class="nav-proj-caret">▾</span>
+                </button>
+            </div>
+            <div class="nav-proj-panel" id="projMenuPanel" hidden>
+                {projects.map((p) => (
+                    <div class="nav-proj-item">
+                        <div class="nav-proj-name">{p.name}</div>
+                        <ul class="nav-proj-desc">
+                            {p.description
+                                .split("\n")
+                                .filter(Boolean)
+                                .map((line) => (
+                                    <li>{line}</li>
+                                ))}
+                        </ul>
+                        {p.link && (
+                            <div class="nav-proj-link mono">
+                                {linkParts(p.link).map((part, i, arr) => (
+                                    <>
+                                        {part.label && (
+                                            <span>{part.label} </span>
+                                        )}
+                                        {part.href && (
+                                            <a
+                                                href={part.href}
+                                                target="_blank"
+                                                rel="noopener"
+                                            >
+                                                {part.href}
+                                            </a>
+                                        )}
+                                        {i < arr.length - 1 && " · "}
+                                    </>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                ))}
             </div>
             <span class="clock" id="clock">
                 <b>--:--:--</b> ICT
@@ -2331,6 +2389,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
             display: flex;
             align-items: center;
             gap: 20px;
+            position: relative;
         }
         .brand {
             font-family: var(--mono);
@@ -2369,6 +2428,86 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
         .nav-links a.cur {
             color: var(--grn);
             background: rgba(52, 211, 153, 0.09);
+        }
+        .nav-proj-btn {
+            font-family: var(--mono);
+            font-size: 11.5px;
+            color: var(--grn);
+            padding: 7px 10px;
+            border-radius: 4px;
+            white-space: nowrap;
+            transition: 0.2s;
+            letter-spacing: 0.03em;
+            background: transparent;
+            border: 0;
+            cursor: pointer;
+        }
+        .nav-proj-btn:hover {
+            background: rgba(140, 190, 210, 0.08);
+        }
+        .nav-proj-btn[aria-expanded="true"] {
+            background: rgba(52, 211, 153, 0.09);
+        }
+        .nav-proj-caret {
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+        .nav-proj-btn[aria-expanded="true"] .nav-proj-caret {
+            transform: rotate(180deg);
+        }
+        .nav-proj-panel {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            width: min(640px, calc(100vw - 24px));
+            max-height: min(70vh, 620px);
+            overflow-y: auto;
+            background: var(--panel);
+            border: 1px solid var(--line2);
+            border-radius: 8px;
+            box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+            padding: 10px;
+            z-index: 60;
+        }
+        .nav-proj-panel[hidden] {
+            display: none;
+        }
+        .nav-proj-item {
+            padding: 12px;
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: var(--bg2);
+        }
+        .nav-proj-item + .nav-proj-item {
+            margin-top: 8px;
+        }
+        .nav-proj-name {
+            font-family: var(--mono);
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--grn);
+            margin-bottom: 6px;
+        }
+        .nav-proj-desc {
+            margin: 0;
+            padding-left: 18px;
+            color: var(--mut);
+            font-size: 12px;
+            line-height: 1.6;
+        }
+        .nav-proj-desc li + li {
+            margin-top: 4px;
+        }
+        .nav-proj-link {
+            margin-top: 8px;
+            font-size: 11px;
+            color: var(--dim);
+        }
+        .nav-proj-link a {
+            color: var(--grn);
+        }
+        .nav-proj-link a:hover {
+            text-decoration: underline;
         }
         .clock {
             font-family: var(--mono);
@@ -4338,6 +4477,25 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     () => nav.classList.toggle("scrolled", scrollY > 10),
                     { passive: true },
                 );
+
+                /* projects dropdown menu */
+                const projBtn = $("#projMenuBtn");
+                const projPanel = $("#projMenuPanel");
+                const setProjMenu = (open) => {
+                    projPanel.hidden = !open;
+                    projBtn.setAttribute("aria-expanded", String(open));
+                };
+                projBtn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    setProjMenu(projPanel.hidden);
+                });
+                document.addEventListener("click", (e) => {
+                    if (!projPanel.hidden && !projPanel.contains(e.target))
+                        setProjMenu(false);
+                });
+                document.addEventListener("keydown", (e) => {
+                    if (e.key === "Escape") setProjMenu(false);
+                });
                 const secObs = new IntersectionObserver(
                     (es) => {
                         es.forEach((e) => {
