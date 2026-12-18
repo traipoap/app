@@ -905,7 +905,8 @@ export function sampleDataEN(): CVData {
             {
                 id: uid(),
                 name: "DevSecOps CI/CD · Google Microservices Demo (12 services)",
-                link: "Repo: microservices-demo",
+                link:
+                    "Live: https://microservices-demo.traipoap.com/ · Repo: microservices-demo",
                 description:
                     "Built a production-style DevSecOps pipeline using GitHub Actions for a 12-service, 5-language microservices application (Go, C#, Node.js, Python, and Java).\nSecurity gates: Gitleaks full-history scanning, per-service SonarQube SAST quality gates, and Trivy filesystem and container image scanning for vulnerabilities, misconfigurations, and secrets. Blocked releases according to defined CRITICAL/HIGH severity policies and uploaded SARIF results to GitHub Code Scanning.\nPipeline optimization: implemented per-service change detection, parallel builds, Go/NuGet/Buildx caching, least-privilege permissions, and concurrency controls with superseded workflow cancellation.\nRelease automation: built SHA-tagged images and pushed them to GHCR using GitHub Actions GITHUB_TOKEN; signed images using keyless cosign with Sigstore OIDC. Promoted successfully validated service versions through a GitOps workflow, with Argo CD automatic synchronization.",
             },
@@ -915,6 +916,14 @@ export function sampleDataEN(): CVData {
                 link: "Repo: infra · argocd-bootstrap",
                 description:
                     "Engineered an end-to-end cloud-native platform spanning infrastructure provisioning, Kubernetes, GitOps, CI/CD, observability, and disaster recovery in a self-managed, production-like homelab.\nAutomated K3s high availability infrastructure on Proxmox using Terraform (VM templates and HCP remote state) and six idempotent Ansible playbooks. Provisioned a super-node (HAProxy L7, NFS, and S3), three control-plane nodes with an etcd quorum, and three worker nodes in under one hour.\nImplemented GitOps using Argo CD as the source of truth, with automated drift reconciliation; integrated Istio ambient mesh, Gateway API, and External Secrets Operator with AWS Secrets Manager.\nBuilt CI/CD pipelines for Go/Gin APIs, an Astro dashboard, and portfolio applications using multi-stage non-root Docker images, GitHub Actions, Gitleaks, SonarQube, Trivy, GHCR, and cosign, with automated Argo CD deployments.\nImplemented observability using Prometheus and Grafana for metrics, OpenTelemetry Collector and Loki for logs, and Tempo for distributed tracing.\nDesigned and tested multi-region disaster recovery using CloudFront, a primary Kubernetes-backed origin, and S3 static-site fallback across AWS regions, with monthly failover exercises.",
+          },
+            {
+                id: uid(),
+                name: "Cluster-Aware AI Agent · Self-Hosted Local LLM on Kubernetes",
+                link:
+                    "Live: https://agent.traipoap.com/ · Repo: local-k8s-ai-agent",
+                description:
+                    "Built a cluster-aware, read-only AI agent on Kubernetes that reads live pods, events, and logs (RAG pattern) to deliver grounded diagnostics of the actual cluster state, powered by a fully self-hosted local LLM (Qwen3.5 4B via Ollama) no API keys, no data leaving the cluster.\nEnforced least-privilege security with a read-only ServiceAccount RBAC (get/list only): the agent can observe but never modify the cluster, even if the model hallucinates.\nAutomated the full GitOps pipeline: GitHub Actions multi-arch builds (amd64/arm64) → ArgoCD Image Updater writes image tags back to Git → ArgoCD auto-syncs the cluster, exposed via FastAPI REST endpoints (/ask, /diagnose) and a chat UI.",
             },
         ],
         education: [
