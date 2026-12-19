@@ -9,13 +9,16 @@
 //
 // Usage:
 //   <Mermaid chart={src} caption="..." theme="dark" config={{ ... }} />
+import type { MermaidConfig } from "mermaid";
+
 interface Props {
     /** Mermaid chart source (the text that would sit between ``` fences). */
     chart: string;
     /** Optional caption rendered under the diagram. */
     caption?: string;
-    /** Mermaid built-in theme; "dark" matches the portfolio palette. */
-    theme?: "default" | "dark" | "neutral" | "forest" | "base";
+    /** Mermaid theme; defaults to "dark" to match the portfolio palette.
+     *  Typed against mermaid's own union so library upgrades never break us. */
+    theme?: MermaidConfig["theme"];
     /** Extra mermaid config merged over the theme (e.g. themeVariables).
      *  Must be JSON-serialisable — it travels through a data attribute. */
     config?: Record<string, unknown>;
@@ -89,7 +92,9 @@ const settings = JSON.stringify({ theme, config });
             if (fig.dataset.renderQueued === "true") return;
             fig.dataset.renderQueued = "true";
             queue = queue.then(async () => {
-                const pre = fig.querySelector("pre.mermaid");
+                // Generic matters: plain querySelector() yields Element,
+                // which has no .dataset.
+                const pre = fig.querySelector<HTMLPreElement>("pre.mermaid");
                 if (!pre || pre.dataset.processed === "true") return;
                 try {
                     const mermaid = await loadMermaid();
