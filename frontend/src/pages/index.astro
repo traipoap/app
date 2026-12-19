@@ -2,10 +2,21 @@
 import fs from "node:fs";
 import path from "node:path";
 import Layout from "../layouts/Layout.astro";
+import Mermaid from "../components/Mermaid.astro";
 import { sampleDataEN } from "../lib/cv";
 
 // เมนู "Projects" ใน nav ใช้ข้อมูลชุดเดียวกับ Resume (single source of truth)
 const projects = sampleDataEN().projects;
+
+// ไดอะแกรม GitOps loop ใน section #gitops (Mermaid.astro render ฝั่ง client)
+const gitopsLoopChart = `flowchart LR
+    dev([" Developer"]) -->|"git push"| repo[("Git repo<br/>single source of truth")]
+    repo -->|"watch / poll"| argo["Argo CD"]
+    argo -->|"diff vs cluster"| reconcile{"drift?"}
+    reconcile -->|"yes"| sync["auto-sync<br/>apply to cluster"]
+    reconcile -->|"no"| ok(["HEALTHY · SYNCED"])
+    sync --> cluster[("K3s cluster")]
+    cluster -.->|"status"| argo`;
 
 // แตกฟิลด์ link ด้วย "·" และดึง URL ที่คลิกได้ (live demo links) ออกมาแยก
 function linkParts(link: string) {
@@ -1348,6 +1359,27 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         </div>
                     </div>
                 </div>
+            </div>
+            <div style="margin-top:36px">
+                <Mermaid
+                    chart={gitopsLoopChart}
+                    theme="base"
+                    config={{
+                        themeVariables: {
+                            background: "transparent",
+                            primaryColor: "#0f1925",
+                            primaryBorderColor: "#34d399",
+                            primaryTextColor: "#dce7ef",
+                            lineColor: "#34d399",
+                            fontFamily: '"JetBrains Mono", ui-monospace, monospace',
+                            fontSize: "13px",
+                            edgeLabelBackground: "#0a1016",
+                            clusterBkg: "#0c141d",
+                            textColor: "#dce7ef",
+                        },
+                    }}
+                    caption="วงจร GitOps · ArgoCD เฝ้าดู git repo แล้ว reconcile เข้าคลัสเตอร์อัตโนมัติ เมื่อพบ drift"
+                />
             </div>
         </div>
     </section>

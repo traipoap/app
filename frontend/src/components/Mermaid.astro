@@ -1,0 +1,138 @@
+---
+// Mermaid.astro — renders a Mermaid diagram client-side.
+//
+// The chart source ships as a <pre class="mermaid"> block, so the page
+// degrades gracefully without JavaScript (the raw source stays visible
+// in a dashed code-style box). The mermaid bundle itself is heavy, so
+// it is imported lazily — only when a diagram scrolls near the viewport
+// — and pages without diagrams never pay for it.
+//
+// Usage:
+//   <Mermaid chart={src} caption="..." theme="dark" config={{ ... }} />
+interface Props {
+    /** Mermaid chart source (the text that would sit between ``` fences). */
+    chart: string;
+    /** Optional caption rendered under the diagram. */
+    caption?: string;
+    /** Mermaid built-in theme; "dark" matches the portfolio palette. */
+    theme?: "default" | "dark" | "neutral" | "forest" | "base";
+    /** Extra mermaid config merged over the theme (e.g. themeVariables).
+     *  Must be JSON-serialisable — it travels through a data attribute. */
+    config?: Record<string, unknown>;
+}
+
+const { chart, caption, theme = "dark", config = {} } = Astro.props;
+const settings = JSON.stringify({ theme, config });
+---
+
+<figure class="mermaid-figure" data-mermaid={settings}>
+    <pre class="mermaid">{chart}</pre>
+    {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+    /* Raw-source fallback (no JS / before render): dashed code box. */
+    pre.mermaid {
+        margin: 0;
+        padding: 16px 18px;
+        overflow-x: auto;
+        font-family: var(--mono, ui-monospace, monospace);
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--mut, #7e93a4);
+        border: 1px dashed var(--line2, rgba(140, 190, 210, 0.26));
+        border-radius: 10px;
+        white-space: pre;
+    }
+    /* Once mermaid swaps the source for an SVG, drop the code box. */
+    pre.mermaid[data-processed] {
+        padding: 0;
+        border: 0;
+        overflow: visible;
+    }
+    figcaption {
+        margin-top: 10px;
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--mut, #7e93a4);
+        text-align: center;
+    }
+</style>
+
+<style is:global>
+    /* The SVG is injected at runtime, so it never carries the scoped
+       component attribute — this rule has to be global, namespaced by
+       .mermaid-figure. */
+    .mermaid-figure svg {
+        max-width: 100%;
+        height: auto;
+    }
+</style>
+
+<script>
+    import type { InitializeConfig, Mermaid } from "mermaid";
+
+    const figures = Array.from(
+        document.querySelectorAll<HTMLElement>(".mermaid-figure"),
+    );
+
+    if (figures.length > 0) {
+        let mermaidPromise: Promise<Mermaid> | null = null;
+        const loadMermaid = (): Promise<Mermaid> =>
+            (mermaidPromise ??= import("mermaid").then((m) => m.default));
+
+        // Serialise renders: mermaid.initialize() mutates global state,
+        // so two figures with different configs must never race.
+        let queue: Promise<void> = Promise.resolve();
+
+        const renderFigure = (fig: HTMLElement): void => {
+            if (fig.dataset.renderQueued === "true") return;
+            fig.dataset.renderQueued = "true";
+            queue = queue.then(async () => {
+                const pre = fig.querySelector("pre.mermaid");
+                if (!pre || pre.dataset.processed === "true") return;
+                try {
+                    const mermaid = await loadMermaid();
+                    const { theme, config } = JSON.parse(
+                        fig.dataset.mermaid ?? "{}",
+                    ) as {
+                        theme?: InitializeConfig["theme"];
+                        config?: Partial<InitializeConfig>;
+                    };
+                    mermaid.initialize({
+                        startOnLoad: false,
+                        securityLevel: "strict",
+                        theme: theme ?? "dark",
+                        ...config,
+                    });
+                    await mermaid.run({ nodes: [pre] });
+                    fig.dataset.rendered = "true";
+                } catch (err) {
+                    fig.dataset.renderError = "true";
+                    console.error("[Mermaid] render failed:", err);
+                }
+            });
+        };
+
+        if ("IntersectionObserver" in window) {
+            const io = new IntersectionObserver(
+                (entries, obs) => {
+                    for (const entry of entries) {
+                        if (!entry.isIntersecting) continue;
+                        obs.unobserve(entry.target);
+                        renderFigure(entry.target as HTMLElement);
+                    }
+                },
+                { rootMargin: "240px 0px" },
+            );
+            figures.forEach((fig) => io.observe(fig));
+        } else {
+            figures.forEach(renderFigure);
+        }
+
+        // Print / save-as-PDF: render figures that were never scrolled to.
+        window.addEventListener("beforeprint", () => {
+            figures.forEach(renderFigure);
+        });
+    }
+</script>

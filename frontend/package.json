@@ -17,6 +17,7 @@
     "devalue": "^6.0.2",
     "dotenv": "^17.4.2",
     "ip-address": "^10.7.1",
+    "mermaid": "^13.0.0",
     "nanoid": "^6.0.1",
     "postcss": "^8.5.28",
     "svgo": "^4.1.0",
