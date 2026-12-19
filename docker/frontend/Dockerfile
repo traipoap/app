@@ -23,9 +23,14 @@ FROM --platform=$BUILDPLATFORM nginx:1.31-alpine3.24-slim
 # so Trivy's scan gate passes).
 RUN apk update && apk upgrade --no-cache
 
-COPY --from=builder /app/dist /usr/share/nginx/html
-COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:1.1.0 /lambda-adapter /opt/extensions/lambda-adapter
+# Forward nginx access/error logs to stdout/stderr so the container log
+# collector (docker logs / ECS awslogs / CloudWatch via Lambda adapter)
+# captures them. The base image already ships these symlinks; re-declaring
+# them here keeps the intent explicit and survives base-image changes.
+RUN ln -sf /dev/stdout /var/log/nginx/access.log && \
+    ln -sf /dev/stderr /var/log/nginx/error.log
 
+COPY --from=builder /app/dist /usr/share/nginx/html
 # COPY nginx-proxy.conf /etc/nginx/conf.d/default.conf
 
 USER nginx
