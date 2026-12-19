@@ -4,7 +4,7 @@ FROM --platform=$BUILDPLATFORM golang:1.27.5-alpine3.24 AS backend-builder
 
 WORKDIR /src
 
-RUN apk add --no-cache gcc musl-dev sqlite-dev
+RUN apk update && apk add --no-cache gcc musl-dev sqlite-dev
 
 COPY backend/go.mod backend/go.sum ./
 
@@ -26,7 +26,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 
 FROM --platform=$BUILDPLATFORM alpine:3.25.0
 
-RUN apk add --no-cache ca-certificates sqlite-libs tzdata \
+RUN apk update && apk add --no-cache ca-certificates sqlite-libs tzdata \
  && addgroup -g 10001 app \
  && adduser -u 10001 -G app -s /sbin/nologin -D app \
  && mkdir -p /backend/data /backend/exports \
