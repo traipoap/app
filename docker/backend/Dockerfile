@@ -26,7 +26,9 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 
 FROM --platform=$BUILDPLATFORM alpine:3.25.0
 
-RUN apk update && apk add --no-cache ca-certificates sqlite-libs tzdata \
+RUN apk update \
+ && apk upgrade --no-cache \
+ && apk add --no-cache ca-certificates sqlite-libs tzdata \
  && addgroup -g 10001 app \
  && adduser -u 10001 -G app -s /sbin/nologin -D app \
  && mkdir -p /backend/data /backend/exports \
