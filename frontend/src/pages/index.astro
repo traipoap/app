@@ -15,7 +15,7 @@ const gitopsLoopChart = `flowchart LR
     argo -->|"diff vs cluster"| reconcile{"drift?"}
     reconcile -->|"yes"| sync["auto-sync<br/>apply to cluster"]
     reconcile -->|"no"| ok(["HEALTHY · SYNCED"])
-    sync --> cluster[("K3s cluster")]
+    sync --> cluster[("Kubernetes cluster")]
     cluster -.->|"status"| argo`;
 
 // แตกฟิลด์ link ด้วย "·" และดึง URL ที่คลิกได้ (live demo links) ออกมาแยก
@@ -56,7 +56,7 @@ function shotSrc(name: string): string | null {
 
 <Layout
     title="TRAIPOAP HUNTHONG DevOps Engineer Portfolio"
-    description="พอร์ตโฟลิโอ DevOps: K3s cluster บน Proxmox, GitOps ด้วย ArgoCD, CI/CD และ AWS DR"
+    description="พอร์ตโฟลิโอ DevOps: Kubernetes cluster บน Proxmox, GitOps ด้วย ArgoCD, CI/CD และ AWS DR"
     lang="th"
     bodyClass="pf"
 >
@@ -73,7 +73,7 @@ function shotSrc(name: string): string | null {
     <nav id="nav">
         <div class="nav-in">
             <span class="brand">
-                <span class="sysdot"></span>k3s-home: <b>READY</b> ·{" "}
+                <span class="sysdot"></span>k8s-home: <b>READY</b> ·{" "}
                 <b>~/traipoap</b>
             </span>
             <div class="nav-links">
@@ -154,7 +154,7 @@ function shotSrc(name: string): string | null {
                     GitOps
                 </div>
                 <p class="lead">
-                    หน้านี้เสิร์ฟจาก K3s cluster ในบ้านที่ผมสร้างเอง ตั้งแต่ Provision VM
+                    หน้านี้เสิร์ฟจาก Kubernetes cluster ในบ้านที่ผมสร้างเอง ตั้งแต่ Provision VM
                     และตั้งค่าโหนด จนถึง GitOps ที่ deploy แอปนี้ขึ้น
                     <strong>production จริง</strong>
                 </p>
@@ -208,10 +208,10 @@ function shotSrc(name: string): string | null {
                         <i></i>super-node · HAProxy L7 + NFS + Garage
                     </span>
                     <span class="nchip">
-                        <i></i>k3s-cp ×3 · etcd quorum
+                        <i></i>k8s-cp ×3 · etcd quorum
                     </span>
                     <span class="nchip">
-                        <i></i>k3s-worker ×3 · crun/youki
+                        <i></i>k8s-worker ×3 · crun/youki
                     </span>
                 </div>
             </div>
@@ -225,12 +225,12 @@ function shotSrc(name: string): string | null {
                 <div class="term-body" id="term">
                     <div class="tl-cmd">kubectl get nodes</div>
                     <pre class="tl-out">NAME             STATUS   ROLES                 AGE   VERSION
-controlplane-1   Ready    control-plane,etcd    88d   v1.37.2+k3s1
-controlplane-2   Ready    control-plane,etcd    88d   v1.37.2+k3s1
-controlplane-3   Ready    control-plane,etcd    88d   v1.37.2+k3s1
-worker-1         Ready    worker                88d   v1.37.2+k3s1
-worker-2         Ready    worker                88d   v1.37.2+k3s1
-worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
+controlplane-1   Ready    control-plane,etcd    88d   v1.37.2
+controlplane-2   Ready    control-plane,etcd    88d   v1.37.2
+controlplane-3   Ready    control-plane,etcd    88d   v1.37.2
+worker-1         Ready    worker                88d   v1.37.2
+worker-2         Ready    worker                88d   v1.37.2
+worker-3         Ready    worker                88d   v1.37.2</pre>
                     <div class="tl-cmd">
                         kubectl get pods -A --no-headers | grep -c Running
                     </div>
@@ -251,7 +251,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
     <div class="marquee" aria-hidden="true">
         <div class="mq-track" id="mq">
             <span>
-                PROXMOX VE<b>◆</b>TERRAFORM<b>◆</b>ANSIBLE<b>◆</b>K3S<b>◆</b>
+                PROXMOX VE<b>◆</b>TERRAFORM<b>◆</b>ANSIBLE<b>◆</b>K8S<b>◆</b>
                 ISTIO<b>◆</b>ARGOCD<b>◆</b>GITHUB ACTIONS<b>◆</b>QUICKWIT
                 <b>◆</b>
                 VECTOR<b>◆</b>TRIVY<b>◆</b>SONARQUBE<b>◆</b>GITLEAKS<b>◆</b>
@@ -259,7 +259,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                 <b>◆</b>AWS<b>◆</b>COSIGN<b>◆</b>GO<b>◆</b>ASTRO<b>◆</b>
             </span>
             <span>
-                PROXMOX VE<b>◆</b>TERRAFORM<b>◆</b>ANSIBLE<b>◆</b>K3S<b>◆</b>
+                PROXMOX VE<b>◆</b>TERRAFORM<b>◆</b>ANSIBLE<b>◆</b>K8S<b>◆</b>
                 ISTIO<b>◆</b>ARGOCD<b>◆</b>GITHUB ACTIONS<b>◆</b>QUICKWIT
                 <b>◆</b>
                 VECTOR<b>◆</b>TRIVY<b>◆</b>SONARQUBE<b>◆</b>GITLEAKS<b>◆</b>
@@ -391,7 +391,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                                     y="192"
                                     text-anchor="middle"
                                 >
-                                    behaviors · main → k3s-origin · DR → S3
+                                    behaviors · main → k8s-origin · DR → S3
                                 </text>
                             </g>
                             <path
@@ -512,7 +512,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                                     rx="9"
                                 />
                                 <text class="sub" x="76" y="424">
-                                    K3S CLUSTER: 3 CP (ETCD QUORUM) + 3 WORKERS
+                                    K8S CLUSTER: 3 CP (ETCD QUORUM) + 3 WORKERS
                                 </text>
                                 <rect
                                     class="node"
@@ -775,7 +775,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         <p>
                             Cloudflare resolve portfolio.traipoap.com แล้วส่งเข้า
                             CloudFront ซึ่งแยกทางตาม behavior: request ปกติไปที่
-                            k3s-origin ผ่าน Cloudflare Tunnel ส่วน DR ไปที่ static
+                            k8s-origin ผ่าน Cloudflare Tunnel ส่วน DR ไปที่ static
                             site บน S3 + Lambda
                         </p>
                         <ul>
@@ -806,7 +806,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         <p>Super-node เป็นด่านหน้าและจุดเดียวที่ต่อเข้าคลัสเตอร์ใน lab</p>
                         <ul>
                             <li>
-                                <b>HAProxy</b> รับ L7 load balancing หน้า K3s
+                                <b>HAProxy</b> รับ L7 load balancing หน้า Kubernetes
                                 nodes
                             </li>
                             <li>
@@ -820,7 +820,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                             Compute <span class="mono">LAYER 03</span>
                         </h3>
                         <p>
-                            K3s 6 โหนดบน VM ของ Proxmox: 3 control-plane (etcd
+                            Kubernetes 6 โหนดบน VM ของ Proxmox: 3 control-plane (etcd
                             quorum) + 3 worker, Terraform clone จาก template และ
                             scale จำนวนโหนดด้วยตัวแปร count จากนั้น teardown
                             ทั้งระบบด้วย terraform destroy
@@ -832,7 +832,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                             </li>
                             <li>
                                 <b>6 Ansible playbooks</b> ที่รันซ้ำได้ ตั้งแต่ kernel
-                                tuning ถึง K3s bootstrap
+                                tuning ถึง Kubernetes bootstrap
                             </li>
                             <li>
                                 สร้างใหม่จากศูนย์ได้ในเวลา
@@ -1001,7 +1001,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                                 <b>Ansible: ปรับค่าโหนดให้ตรงกันทุกเครื่อง</b>
                                 <p>
                                     SSH hardening, ติดตั้ง containerd, bootstrap
-                                    K3s ทั้ง control-plane และ worker ในรอบเดียว
+                                    Kubernetes ทั้ง control-plane และ worker ในรอบเดียว
                                 </p>
                             </div>
                         </li>
@@ -1054,9 +1054,9 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     <div class="codebox">
                         <div class="codep on" data-p="tf">
                             <pre><span class="c"># proxmox/cluster.tf clone VM จาก template แล้ว scale ด้วยตัวแปรเดียว</span>
-<span class="k">resource</span> <span class="f">"proxmox_virtual_environment_vm"</span> <span class="v">"k3s_node"</span> &#123;
+<span class="k">resource</span> <span class="f">"proxmox_virtual_environment_vm"</span> <span class="v">"k8s_node"</span> &#123;
   count = <span class="v">var.node_count</span> <span class="c"># 3 cp + 3 workers</span>
-  name = <span class="s">"k3s-&#36;&#123;count.index + 1&#125;"</span>
+  name = <span class="s">"k8s-&#36;&#123;count.index + 1&#125;"</span>
 
   clone &#123;
     template_id = <span class="s">"local:100"</span> <span class="c"># base template</span>
@@ -1074,13 +1074,13 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         </div>
                         <div class="codep" data-p="an">
                             <pre><span class="c"># site.yml ปรับโหนดให้เหมือนกันทุกเครื่องแบบทำซ้ำได้</span>
-- <span class="k">hosts</span>: k3s_cluster
+- <span class="k">hosts</span>: k8s_cluster
   <span class="k">become</span>: <span class="s">true</span>
   <span class="k">roles</span>:
     - common <span class="c"># timezone, ssh hardening, fail2ban</span>
     - containerd
-    - &#123; <span class="k">role</span>: k3s_control_plane, <span class="k">when</span>: <span class="s">"'cp' in group_names"</span> &#125;
-    - &#123; <span class="k">role</span>: k3s_agent, <span class="k">when</span>: <span class="s">"'worker' in group_names"</span> &#125;
+    - &#123; <span class="k">role</span>: k8s_control_plane, <span class="k">when</span>: <span class="s">"'cp' in group_names"</span> &#125;
+    - &#123; <span class="k">role</span>: k8s_agent, <span class="k">when</span>: <span class="s">"'worker' in group_names"</span> &#125;
 
   <span class="k">tasks</span>:
     - <span class="k">name</span>: ติด label ให้ scheduler
@@ -1506,7 +1506,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         <time>10:02:00</time>
                         <b>Primary origin ล่ม</b>
                         <p>
-                            จำลอง K3s origin ของ portfolio.traipoap.com ตอบ 5xx
+                            จำลอง Kubernetes origin ของ portfolio.traipoap.com ตอบ 5xx
                             ต่อเนื่อง
                         </p>
                     </div>
@@ -1598,7 +1598,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         <div class="tool">ANSIBLE · 6 PLAYBOOKS</div>
                         <p>
                             6 playbooks ที่รันซ้ำได้ ตั้งแต่ kernel tuning, SSH
-                            hardening ถึงการ bootstrap K3s ทั้ง control-plane และ
+                            hardening ถึงการ bootstrap Kubernetes ทั้ง control-plane และ
                             worker
                         </p>
                     </div>
@@ -1744,7 +1744,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         {shotSrc("03-k8s") ? (
                             <img
                                 src={shotSrc("03-k8s")}
-                                alt="Kiali service map หรือสถานะโหนดของคลัสเตอร์ K3s"
+                                alt="Kiali service map หรือสถานะโหนดของคลัสเตอร์ Kubernetes"
                                 loading="lazy"
                             />
                         ) : (
@@ -1757,9 +1757,9 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     </div>
                     <div class="ev-body">
                         <span class="ev-tag">03 · KUBERNETES PLATFORM</span>
-                        <h3>K3s HA ที่รัน workload จริงบน platform นี้</h3>
+                        <h3>Kubernetes HA ที่รัน workload จริงบน platform นี้</h3>
                         <p>
-                            K3s แบบ HA (etcd quorum 3 โหนด) + Istio ambient +
+                            Kubernetes แบบ HA (etcd quorum 3 โหนด) + Istio ambient +
                             Gateway API รันทั้ง log platform และ Google
                             microservices-demo (10 services) บน platform เดียวกัน
                             สร้างทั้งหมดจากโค้ด
@@ -1837,7 +1837,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                             Terraform modules (CloudFront · ECR · IAM · S3 ·
                             ACM) + CloudFront Function จัดการ clean-URL routing +
                             OAC/SigV4 เข้าถึง S3 แบบส่วนตัว · CloudFront origin
-                            groups failover จาก K3s ไปยัง Go API บน Lambda (ECR)
+                            groups failover จาก Kubernetes ไปยัง Go API บน Lambda (ECR)
                             และ static site บน S3 ข้าม ap-southeast-1 / 7
                             portfolio.traipoap.com ไม่หยุดแม้ region หลักขัดข้อง
                         </p>
@@ -2030,7 +2030,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                                 ในส่วนของ DevOps ผมได้รับการรับรอง CKA และ CKAD จาก
                                 Linux Foundation และได้ลงมือออกแบบและสร้าง
                                 Kubernetes Platform ใน Lab ส่วนตัว โดยใช้
-                                Terraform, Ansible, K3s HA และ Argo CD
+                                Terraform, Ansible, Kubernetes HA และ Argo CD
                             </p>
                             <p>
                                 ผมยังได้ทดลอง Deploy Microservices Application ที่มี
@@ -2248,7 +2248,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                     <span class="arr">→</span>
                     <span class="mono">GITHUB</span>
                     <b>github.com/traipoap</b>
-                    <span>IaC ทั้งหมดของ K3s platform และ AWS DR</span>
+                    <span>IaC ทั้งหมดของ Kubernetes platform และ AWS DR</span>
                 </a>
                 <a
                     class="ccard rv"
@@ -2273,7 +2273,7 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
         <div class="wrap foot-row">
             <span>build {buildStamp} น.</span>
             <span>
-                rendered by <span class="grn">k3s @ home</span> · RTT
+                rendered by <span class="grn">k8s @ home</span> · RTT
                 จากเบราว์เซอร์คุณ <b id="lat">…</b>
             </span>
             <span>ผลิตโดย Traipoap Hunthong + AI · © 2569</span>
@@ -4652,27 +4652,27 @@ worker-3         Ready    worker                88d   v1.37.2+k3s1</pre>
                         ],
                         [
                             "out",
-                            "controlplane-1   Ready    control-plane,etcd    88d   v1.37.2+k3s1",
+                            "controlplane-1   Ready    control-plane,etcd    88d   v1.37.2",
                         ],
                         [
                             "out",
-                            "controlplane-2   Ready    control-plane,etcd    88d   v1.37.2+k3s1",
+                            "controlplane-2   Ready    control-plane,etcd    88d   v1.37.2",
                         ],
                         [
                             "out",
-                            "controlplane-3   Ready    control-plane,etcd    88d   v1.37.2+k3s1",
+                            "controlplane-3   Ready    control-plane,etcd    88d   v1.37.2",
                         ],
                         [
                             "out",
-                            "worker-1         Ready    worker                88d   v1.37.2+k3s1",
+                            "worker-1         Ready    worker                88d   v1.37.2",
                         ],
                         [
                             "out",
-                            "worker-2         Ready    worker                88d   v1.37.2+k3s1",
+                            "worker-2         Ready    worker                88d   v1.37.2",
                         ],
                         [
                             "out",
-                            "worker-3         Ready    worker                88d   v1.37.2+k3s1",
+                            "worker-3         Ready    worker                88d   v1.37.2",
                         ],
                         [
                             "cmd",

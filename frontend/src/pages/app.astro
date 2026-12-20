@@ -499,8 +499,8 @@ import Layout from "../layouts/Layout.astro";
                         <h2>How it all fits together</h2>
                         <p class="section-sub">
                             One Proxmox host, one Git repo, zero manual steps.
-                            Terraform and Ansible provision the nodes; K3s (HA,
-                            embedded etcd) runs the workloads behind Istio
+                            Terraform and Ansible provision the nodes; Kubernetes (HA,
+                            stacked etcd) runs the workloads behind Istio
                             ambient mTLS; Vector streams every node and pod into
                             Quickwit; ArgoCD reconciles it all from Git, and
                             GitHub Actions builds and ships the app itself.
@@ -552,7 +552,7 @@ import Layout from "../layouts/Layout.astro";
                         <svg
                             viewBox="0 0 960 480"
                             role="img"
-                            aria-label="Architecture diagram. Proxmox VE hosts a K3s cluster (3 control-planes with HA etcd, 2 workers) provisioned by Terraform and Ansible. The cluster runs Vector into Quickwit, Istio ambient mTLS, and cert-manager, serving the LUMINA API and dashboard. Garage S3 and NFS provide shared storage. GitHub reconciles the cluster through ArgoCD and ships images via GitHub Actions and GHCR."
+                            aria-label="Architecture diagram. Proxmox VE hosts a Kubernetes cluster (3 control-planes with HA etcd, 2 workers) provisioned by Terraform and Ansible. The cluster runs Vector into Quickwit, Istio ambient mTLS, and cert-manager, serving the LUMINA API and dashboard. Garage S3 and NFS provide shared storage. GitHub reconciles the cluster through ArgoCD and ships images via GitHub Actions and GHCR."
                         >
                             <defs>
                                 <marker
@@ -711,7 +711,7 @@ import Layout from "../layouts/Layout.astro";
                                 y="60"
                                 text-anchor="middle"
                             >
-                                K3s cluster
+                                Kubernetes cluster
                             </text>
                             <text
                                 class="arch-sub"
@@ -892,7 +892,7 @@ import Layout from "../layouts/Layout.astro";
                             <span class="stat-num gradient">&lt; 1 hr</span>
                             <p>
                                 Full platform provisioned from zero (Terraform →
-                                Ansible → K3s → Istio → ArgoCD). Repeatable;{" "}
+                                Ansible → Kubernetes → Istio → ArgoCD). Repeatable;{" "}
                                 <code>terraform destroy</code> tears it down.
                             </p>
                         </article>
