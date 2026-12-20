@@ -824,11 +824,11 @@ export function presetShared(): Pick<
         linkedin: "linkedin.com/in/traipoap-hunthong",
         skills: [
           "Cloud & Infrastructure: AWS (CloudFront, S3, IAM, ACM, Secrets Manager, VPC), VMware NSX, OpenStack, Proxmox VE",
-          "Kubernetes & Platform: Kubernetes, K3s, Docker, Helm, Kustomize, Argo CD, Istio, Gateway API, External Secrets Operator",
+          "Kubernetes & Platform: Kubernetes, K3s, Cilium CNI, Docker, Helm, Kustomize, Argo CD, Istio CNI, Gateway API, External Secrets Operator",
           "CI/CD & DevSecOps: GitHub Actions, SonarQube, Gitleaks, Trivy, cosign, Sigstore, GHCR",
           "Infrastructure as Code & Automation: Terraform, Ansible, Bash, Python",
           "Observability: Prometheus, Grafana, Loki, OpenTelemetry Collector, Zabbix, Vector, Quickwit, Tempo",
-          "Networking & Storage: Cisco L2/L3, BGP, VLAN, IPv4/IPv6, HAProxy, NFS, Garage S3, Cloudflare Tunnel",
+          "Networking & Storage: OSI model, Cisco L2/L3, BGP, VLAN, IPv4/IPv6, HAProxy, NFS, Garage S3, Cloudflare Tunnel",
           "Operating Systems: Linux (Debian, Ubuntu)",
         ],
         certifications: [
@@ -915,7 +915,7 @@ export function sampleDataEN(): CVData {
                 name: "Cloud-Native Infrastructure Platform · Self-Managed Homelab",
                 link: "Repo: infra · argocd-bootstrap",
                 description:
-                    "Engineered an end-to-end cloud-native platform spanning infrastructure provisioning, Kubernetes, GitOps, CI/CD, observability, and disaster recovery in a self-managed, production-like homelab.\nAutomated Kubernetes high availability infrastructure on Proxmox using Terraform (VM templates and HCP remote state) and six idempotent Ansible playbooks. Provisioned a super-node (HAProxy L7, NFS, and S3), three control-plane nodes with an etcd quorum, and three worker nodes in under one hour.\nImplemented GitOps using Argo CD as the source of truth, with automated drift reconciliation; integrated Istio ambient mesh, Gateway API, and External Secrets Operator with AWS Secrets Manager.\nBuilt CI/CD pipelines for Go/Gin APIs, an Astro dashboard, and portfolio applications using multi-stage non-root Docker images, GitHub Actions, Gitleaks, SonarQube, Trivy, GHCR, and cosign, with automated Argo CD deployments.\nImplemented observability using Prometheus and Grafana for metrics, OpenTelemetry Collector and Loki for logs, and Tempo for distributed tracing.\nDesigned and tested multi-region disaster recovery using CloudFront, a primary Kubernetes-backed origin, and S3 static-site fallback across AWS regions, with monthly failover exercises.",
+                    "Engineered an end-to-end cloud-native platform spanning infrastructure provisioning, Kubernetes, GitOps, CI/CD, observability, and disaster recovery in a self-managed, production-like homelab.\nAutomated Kubernetes high availability infrastructure on Proxmox using Terraform (VM templates and HCP remote state) and six idempotent Ansible playbooks. Provisioned a super-node (HAProxy L7, NFS, and S3), three control-plane nodes with an etcd quorum, and three worker nodes in under one hour.\nImplemented GitOps using Argo CD as the source of truth, with automated drift reconciliation; integrated Cilium CNI, Istio ambient mesh, Istio CNI, Gateway API, and External Secrets Operator with AWS Secrets Manager.\nBuilt CI/CD pipelines for Go/Gin APIs, an Astro dashboard, and portfolio applications using multi-stage non-root Docker images, GitHub Actions, Gitleaks, SonarQube, Trivy, GHCR, and cosign, with automated Argo CD deployments.\nImplemented observability using Prometheus and Grafana for metrics, OpenTelemetry Collector and Loki for logs, and Tempo for distributed tracing.\nDesigned and tested multi-region disaster recovery using CloudFront, a primary Kubernetes-backed origin, and S3 static-site fallback across AWS regions, with monthly failover exercises.",
           },
             {
                 id: uid(),

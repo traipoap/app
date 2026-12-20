@@ -224,13 +224,13 @@ function shotSrc(name: string): string | null {
                 </div>
                 <div class="term-body" id="term">
                     <div class="tl-cmd">kubectl get nodes</div>
-                    <pre class="tl-out">NAME             STATUS   ROLES                 AGE   VERSION
-controlplane-1   Ready    control-plane,etcd    88d   v1.37.2
-controlplane-2   Ready    control-plane,etcd    88d   v1.37.2
-controlplane-3   Ready    control-plane,etcd    88d   v1.37.2
-worker-1         Ready    worker                88d   v1.37.2
-worker-2         Ready    worker                88d   v1.37.2
-worker-3         Ready    worker                88d   v1.37.2</pre>
+                    <pre class="tl-out">NAME             STATUS   ROLES           AGE   VERSION
+controlplan-01   Ready    control-plane   9h    v1.38.0
+controlplan-02   Ready    control-plane   8h    v1.38.0
+controlplan-03   Ready    control-plane   8h    v1.38.0
+workernode-01    Ready    &lt;none&gt;          8h    v1.38.0
+workernode-02    Ready    &lt;none&gt;          8h    v1.38.0
+workernode-03    Ready    &lt;none&gt;          8h    v1.38.0</pre>
                     <div class="tl-cmd">
                         kubectl get pods -A --no-headers | grep -c Running
                     </div>
@@ -833,6 +833,9 @@ worker-3         Ready    worker                88d   v1.37.2</pre>
                             <li>
                                 <b>6 Ansible playbooks</b> ที่รันซ้ำได้ ตั้งแต่ kernel
                                 tuning ถึง Kubernetes bootstrap
+                            </li>
+                            <li>
+                                <b>Cilium CNI + Istio CNI</b> เป็น CNI stack ของคลัสเตอร์และ mesh
                             </li>
                             <li>
                                 สร้างใหม่จากศูนย์ได้ในเวลา
@@ -1947,11 +1950,12 @@ worker-3         Ready    worker                88d   v1.37.2</pre>
                         <div class="chips">
                             <span class="chip">Kubernetes</span>
                             <span class="chip">K3s</span>
+                            <span class="chip">Cilium CNI</span>
                             <span class="chip">Docker</span>
                             <span class="chip">Helm</span>
                             <span class="chip">Kustomize</span>
                             <span class="chip">Argo CD</span>
-                            <span class="chip">Istio</span>
+                            <span class="chip">Istio CNI</span>
                             <span class="chip">Gateway API</span>
                             <span class="chip">External Secrets Operator</span>
                         </div>
@@ -1995,6 +1999,7 @@ worker-3         Ready    worker                88d   v1.37.2</pre>
                     <div class="sg">
                         <h3 class="sg-h">Networking &amp; Storage</h3>
                         <div class="chips">
+                            <span class="chip">OSI model</span>
                             <span class="chip">Cisco L2/L3</span>
                             <span class="chip">BGP</span>
                             <span class="chip">VLAN</span>
@@ -4648,31 +4653,31 @@ worker-3         Ready    worker                88d   v1.37.2</pre>
                         ["cmd", "kubectl get nodes"],
                         [
                             "out",
-                            "NAME             STATUS   ROLES                 AGE   VERSION",
+                            "NAME             STATUS   ROLES           AGE   VERSION",
                         ],
                         [
                             "out",
-                            "controlplane-1   Ready    control-plane,etcd    88d   v1.37.2",
+                            "controlplan-01   Ready    control-plane   9h    v1.38.0",
                         ],
                         [
                             "out",
-                            "controlplane-2   Ready    control-plane,etcd    88d   v1.37.2",
+                            "controlplan-02   Ready    control-plane   8h    v1.38.0",
                         ],
                         [
                             "out",
-                            "controlplane-3   Ready    control-plane,etcd    88d   v1.37.2",
+                            "controlplan-03   Ready    control-plane   8h    v1.38.0",
                         ],
                         [
                             "out",
-                            "worker-1         Ready    worker                88d   v1.37.2",
+                            "workernode-01    Ready    <none>          8h    v1.38.0",
                         ],
                         [
                             "out",
-                            "worker-2         Ready    worker                88d   v1.37.2",
+                            "workernode-02    Ready    <none>          8h    v1.38.0",
                         ],
                         [
                             "out",
-                            "worker-3         Ready    worker                88d   v1.37.2",
+                            "workernode-03    Ready    <none>          8h    v1.38.0",
                         ],
                         [
                             "cmd",

@@ -500,9 +500,9 @@ import Layout from "../layouts/Layout.astro";
                         <p class="section-sub">
                             One Proxmox host, one Git repo, zero manual steps.
                             Terraform and Ansible provision the nodes; Kubernetes (HA,
-                            stacked etcd) runs the workloads behind Istio
-                            ambient mTLS; Vector streams every node and pod into
-                            Quickwit; ArgoCD reconciles it all from Git, and
+                            stacked etcd, Cilium CNI) runs the workloads behind Istio
+                            ambient mTLS with Istio CNI; Vector streams every node and
+                            pod into Quickwit; ArgoCD reconciles it all from Git, and
                             GitHub Actions builds and ships the app itself.
                         </p>
                     </div>
@@ -552,7 +552,7 @@ import Layout from "../layouts/Layout.astro";
                         <svg
                             viewBox="0 0 960 480"
                             role="img"
-                            aria-label="Architecture diagram. Proxmox VE hosts a Kubernetes cluster (3 control-planes with HA etcd, 2 workers) provisioned by Terraform and Ansible. The cluster runs Vector into Quickwit, Istio ambient mTLS, and cert-manager, serving the LUMINA API and dashboard. Garage S3 and NFS provide shared storage. GitHub reconciles the cluster through ArgoCD and ships images via GitHub Actions and GHCR."
+                            aria-label="Architecture diagram. Proxmox VE hosts a Kubernetes cluster (3 control-planes with HA etcd, 3 workers) provisioned by Terraform and Ansible. The cluster runs Cilium CNI, Vector into Quickwit, Istio ambient mTLS with Istio CNI, and cert-manager, serving the LUMINA API and dashboard. Garage S3 and NFS provide shared storage. GitHub reconciles the cluster through ArgoCD and ships images via GitHub Actions and GHCR."
                         >
                             <defs>
                                 <marker
@@ -719,7 +719,7 @@ import Layout from "../layouts/Layout.astro";
                                 y="82"
                                 text-anchor="middle"
                             >
-                                3 cp · 2 workers · HA etcd
+                                3 cp · 3 workers · HA etcd
                             </text>
 
                             <rect
