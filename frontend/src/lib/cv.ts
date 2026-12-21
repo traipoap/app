@@ -824,7 +824,7 @@ export function presetShared(): Pick<
         linkedin: "linkedin.com/in/traipoap-hunthong",
         skills: [
           "Cloud & Infrastructure: AWS (CloudFront, S3, IAM, ACM, Secrets Manager, VPC), VMware NSX, OpenStack, Proxmox VE",
-          "Kubernetes & Platform: Kubernetes, K3s, Cilium CNI, Docker, Helm, Kustomize, Argo CD, Istio CNI, Gateway API, External Secrets Operator",
+          "Kubernetes & Platform: Kubernetes, Cilium, Docker, Helm, Kustomize, Argo CD, Istio, Gateway API, External Secrets Operator",
           "CI/CD & DevSecOps: GitHub Actions, SonarQube, Gitleaks, Trivy, cosign, Sigstore, GHCR",
           "Infrastructure as Code & Automation: Terraform, Ansible, Bash, Python",
           "Observability: Prometheus, Grafana, Loki, OpenTelemetry Collector, Zabbix, Vector, Quickwit, Tempo",
@@ -906,7 +906,7 @@ export function sampleDataEN(): CVData {
                 id: uid(),
                 name: "DevSecOps CI/CD · Google Microservices Demo (12 services)",
                 link:
-                    "Live: https://microservices-demo.traipoap.com/ · Repo: microservices-demo",
+                    "Repo: microservices-demo",
                 description:
                     "Built a production-style DevSecOps pipeline using GitHub Actions for a 12-service, 5-language microservices application (Go, C#, Node.js, Python, and Java).\nSecurity gates: Gitleaks full-history scanning, per-service SonarQube SAST quality gates, and Trivy filesystem and container image scanning for vulnerabilities, misconfigurations, and secrets. Blocked releases according to defined CRITICAL/HIGH severity policies and uploaded SARIF results to GitHub Code Scanning.\nPipeline optimization: implemented per-service change detection, parallel builds, Go/NuGet/Buildx caching, least-privilege permissions, and concurrency controls with superseded workflow cancellation.\nRelease automation: built SHA-tagged images and pushed them to GHCR via GitHub Actions; signed images using keyless cosign with Sigstore OIDC. Promoted successfully validated service versions through a GitOps workflow, with Argo CD automatic synchronization.",
             },
@@ -921,9 +921,9 @@ export function sampleDataEN(): CVData {
                 id: uid(),
                 name: "Cluster-Aware AI Agent · Self-Hosted Local LLM on Kubernetes",
                 link:
-                    "Live: https://agent.traipoap.com/ · Repo: local-k8s-ai-agent",
+                    "Repo: local-k8s-ai-agent",
                 description:
-                    "Built a cluster-aware, read-only AI agent on Kubernetes that reads live pods, events, and logs (RAG pattern) to deliver grounded diagnostics of the actual cluster state, powered by a fully self-hosted local LLM (Qwen3.5 4B via Ollama) no API keys, no data leaving the cluster.\nEnforced least-privilege security with a read-only ServiceAccount RBAC (get/list only): the agent can observe but never modify the cluster, even if the model hallucinates.\nAutomated the full GitOps pipeline: GitHub Actions container builds → ArgoCD Image Updater writes image tags back to Git → ArgoCD auto-syncs the cluster, exposed via FastAPI REST endpoints (/ask, /diagnose) and a chat UI.",
+                    "Built a cluster-aware, read-only AI agent on Kubernetes that reads live pods, events, and logs to deliver grounded diagnostics of the actual cluster state, powered by a fully self-hosted local LLM no API keys, no data leaving the cluster.\nEnforced least-privilege security with a read-only ServiceAccount RBAC : the agent can observe but never modify the cluster, even if the model hallucinates.\nAutomated the full GitOps pipeline: GitHub Actions container builds → ArgoCD Image Updater writes image tags back to Git → ArgoCD auto-syncs the cluster, exposed via FastAPI REST endpoints and a chat UI.",
             },
         ],
         education: [
