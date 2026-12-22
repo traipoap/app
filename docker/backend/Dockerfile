@@ -24,7 +24,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
 
 # =====================================================
 
-FROM --platform=$BUILDPLATFORM alpine:3.25.0
+FROM --platform=$BUILDPLATFORM alpine:3.25.1
 
 RUN apk update \
  && apk upgrade --no-cache \
