@@ -102,7 +102,7 @@ jobs:
           fetch-depth: 0 # full history for new-code analysis
 
       - name: Analyze with SonarQube
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_HOST_URL: ${{ vars.SONAR_HOST_URL }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
